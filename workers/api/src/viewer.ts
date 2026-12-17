@@ -35,22 +35,43 @@ const IMAGES = new Set(["man", "woman", "unwrap", "pint", "loaf", "owl", "thumb"
 // Stories shared before the new name can ask for pictures that have gone.
 const RENAMED: Record<string, string> = { hands: "unwrap", gift: "bubble" };
 
+// Cards are drawn on a 360 x 640 canvas and scaled with the card's width (var(--u) is one canvas pixel),
+// so the picture zone and the text zone never overlap and text is sized to fit, not cut off.
+const INNER = 312;
+export function fit(text: string, max: number, min: number, height: number, k: number, lh: number): number {
+  const len = Math.max(text.length, 1);
+  for (let s = max; s > min; s -= 2) {
+    const lines = Math.ceil((len * k * s * 1.12) / INNER);
+    if (lines * s * lh <= height) return s;
+  }
+  return min;
+}
+const px = (n: number) => `calc(${n} * var(--u))`;
+const DISPLAY = 0.62; // average character width of Shrikhand, in ems
+const BODY = 0.5; // and of Figtree
+
 function cardHtml(c: Card, i: number, total: number): string {
   const image = RENAMED[c.image ?? ""] ?? c.image;
-  const img = image && IMAGES.has(image) ? `<img class="cut" src="${ASSET}/img/${image}.webp" alt="">` : "";
+  const img = image && IMAGES.has(image) ? `<img src="${ASSET}/img/${image}.webp" alt="">` : "";
   let body = "";
   if (c.kind === "cover") {
-    body = `<p class="num">${esc(c.number)}</p><p class="label">${esc(c.label)}</p><h2 class="head">${esc(c.title)}</h2>`;
+    const num = c.number ?? "";
+    const numPx = Math.min(104, Math.floor(INNER / (Math.max(num.length, 1) * 0.66)));
+    const titlePx = fit(c.title ?? "", 40, 22, 150, DISPLAY, 1.06);
+    body = `<p class="num" style="font-size:${px(numPx)}">${esc(num)}</p><p class="label">${esc(c.label)}</p><h2 class="head" style="font-size:${px(titlePx)}">${esc(c.title)}</h2>`;
   } else if (c.kind === "pun") {
-    body = `<p class="label">${esc(c.kicker)}</p><p class="note">${c.quote?.speaker ? `${esc(c.quote.speaker)}: ` : ""}${esc(c.quote?.text)}</p><p class="pun">${esc(c.punchline)}</p>`;
+    const size = fit(c.punchline ?? "", 44, 22, 250, DISPLAY, 1.06);
+    body = `${c.kicker ? `<p class="label one">${esc(c.kicker)}</p>` : ""}<p class="pun" style="font-size:${px(size)}">${esc(c.punchline)}</p>`;
   } else if (c.kind === "persona" && c.persona) {
     const p = c.persona;
-    body = `<p class="head" style="color:var(--custard)">${esc(p.archetype)}</p><p class="label">${esc(p.person)}</p><p class="pun">${esc(p.story)}</p><p class="label" style="color:var(--violet)">${esc(p.toast)}</p>`;
+    const text = [p.story, p.toast].filter(Boolean).join(" ");
+    const size = fit(text, 24, 15, 230, BODY, 1.3);
+    body = `<p class="head" style="color:var(--custard);font-size:${px(fit(p.archetype, 40, 24, 50, DISPLAY, 1.06))}">${esc(p.archetype)}</p><p class="label">${esc(p.person)}</p><p class="toast" style="font-size:${px(size)}">${esc(text)}</p>`;
   } else if (c.kind === "share") {
     const tiles = (c.tiles ?? []).map((t) => `<li><b>${esc(t.value)}</b> ${esc(t.label)}</li>`).join("");
-    body = `<h2 class="head">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul><p class="end"><a class="pill" href="${SITE}/">Wrap your own chat</a></p><p class="end"><a class="plain" href="${SITE}/">build40for40.com/wrapsody</a></p>`;
+    body = `<h2 class="head" style="font-size:${px(fit(c.title ?? "", 40, 24, 100, DISPLAY, 1.06))}">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul><p class="end"><a class="pill" href="${SITE}/">Wrap your own chat</a></p><p class="end"><a class="plain" href="${SITE}/">build40for40.com/wrapsody</a></p>`;
   }
-  return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" aria-label="${esc(c.alt)}" data-i="${i}"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody" width="96">${img}${body}<span class="n">${i + 1}/${total}</span></section>`;
+  return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" aria-label="${esc(c.alt)}" data-i="${i}"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody"><span class="n">${i + 1}/${total}</span><div class="pic">${img}</div><div class="txt">${body}</div></div></section>`;
 }
 
 const PAGE_CSS = `
@@ -58,15 +79,19 @@ const PAGE_CSS = `
 main{padding:var(--space-5)}
 .rail{display:flex;gap:var(--space-3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:var(--space-4)}
 .rail::-webkit-scrollbar{display:none}
-.card{position:relative;flex:0 0 78%;max-width:320px;aspect-ratio:9/16;scroll-snap-align:start;padding:var(--space-5);display:flex;flex-direction:column;justify-content:flex-end;gap:var(--space-2);overflow:hidden;border-radius:var(--radius-block)}
-.logo{position:absolute;top:var(--space-4);left:var(--space-4)}
-.cut{position:absolute;top:56px;right:0;width:70%;max-height:40%;object-fit:contain;object-position:right top}
-.num{font:var(--text-number);margin:0}.head{font:var(--text-headline);margin:0}.pun{font:var(--text-pun);margin:0}
-.label{font:var(--text-label);margin:0}.note{font:var(--text-note);margin:0}.n{position:absolute;top:var(--space-4);right:var(--space-4);font:var(--text-note)}
-.tiles{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2)}.tiles li{background:var(--tissue);color:var(--port);padding:var(--space-3);font:var(--text-label)}
+.card{position:relative;flex:0 0 78%;max-width:320px;aspect-ratio:9/16;scroll-snap-align:start;overflow:hidden;border-radius:var(--radius-block);container-type:inline-size}
+.in{--u:calc(100cqw / 360);position:absolute;inset:0;padding:calc(24 * var(--u));display:flex;flex-direction:column}
+.logo{position:absolute;top:calc(24 * var(--u));left:calc(24 * var(--u));width:calc(96 * var(--u))}
+.pic{flex:1 1 0;min-height:0;margin-top:calc(40 * var(--u));display:flex;justify-content:flex-end;align-items:flex-start}
+.pic img{max-width:100%;max-height:100%;object-fit:contain;object-position:right top}
+.txt{flex:none;margin-top:calc(12 * var(--u));display:flex;flex-direction:column;gap:calc(8 * var(--u))}
+.num{font-family:var(--font-display);font-weight:400;line-height:.9;margin:0;white-space:nowrap}.head{font-family:var(--font-display);font-weight:400;line-height:1.06;margin:0}.pun{font-family:var(--font-display);font-weight:400;line-height:1.06;margin:0}
+.toast{font-family:var(--font-body);font-weight:600;line-height:1.3;margin:0}
+.label{font:600 calc(19 * var(--u))/1.2 var(--font-body);margin:0}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.n{position:absolute;top:calc(24 * var(--u));right:calc(24 * var(--u));font:500 calc(13 * var(--u))/1.35 var(--font-body)}
+.tiles{list-style:none;margin:0;padding:0;display:grid;gap:calc(8 * var(--u))}.tiles li{background:var(--tissue);color:var(--port);padding:calc(12 * var(--u));font:600 calc(19 * var(--u))/1.2 var(--font-body)}
 .end{margin:0;text-align:center}.pill,.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:var(--radius-pill);font:var(--text-button);text-decoration:none;background:var(--port);color:var(--paper);border:2px solid var(--port);width:100%;cursor:pointer}
 .btn.sec{background:var(--paper);color:var(--port)}.btn:disabled{background:var(--tissue);color:var(--port-faded);border-color:var(--tissue)}
-.plain{color:inherit;font:var(--text-note)}
+.plain{color:inherit;font:500 calc(13 * var(--u))/1.35 var(--font-body)}
 .bar{display:flex;flex-direction:column;gap:var(--space-3);margin-top:var(--space-4)}
 footer{background:var(--port);padding:var(--space-5)}
 .gone{background:var(--custard);padding:var(--space-5);min-height:60vh;display:flex;flex-direction:column;justify-content:flex-end}

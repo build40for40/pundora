@@ -326,6 +326,27 @@ class RecapCardView extends StatelessWidget {
   );
 }
 
+/// The biggest font size, from [max] down to [min], at which [text] fits in [height] on a
+/// 312 wide card. The same sums as the shared story page, so a card looks the same in both.
+double fitSize(
+  String text, {
+  required double max,
+  required double min,
+  required double height,
+  required double k,
+  required double lh,
+}) {
+  final len = text.isEmpty ? 1 : text.length;
+  for (var s = max; s > min; s -= 2) {
+    final lines = (len * k * s * 1.12 / 312).ceil();
+    if (lines * s * lh <= height) return s;
+  }
+  return min;
+}
+
+const _displayWidth = 0.62; // average character width of Shrikhand, in ems
+const _bodyWidth = 0.5; // and of Figtree
+
 class _Canvas extends StatelessWidget {
   const _Canvas(this.card);
   final RecapCard card;
@@ -348,20 +369,29 @@ class _Canvas extends StatelessWidget {
               excludeFromSemantics: true,
             ),
           ),
-          if (card.image != null)
-            Positioned(
-              top: 40,
-              right: -24,
-              width: 250,
-              height: 250,
-              child: Image.asset(
-                'assets/imagery/${card.image}.webp',
-                fit: BoxFit.contain,
-                alignment: Alignment.topRight,
-                errorBuilder: (_, _, _) => const SizedBox(),
-              ),
+          // The picture has its own zone above the words, so the two never overlap.
+          Positioned.fill(
+            child: Column(
+              children: [
+                const SizedBox(height: 40),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.topRight,
+                    child: card.image == null
+                        ? const SizedBox()
+                        : Image.asset(
+                            'assets/imagery/${card.image}.webp',
+                            fit: BoxFit.contain,
+                            alignment: Alignment.topRight,
+                            errorBuilder: (_, _, _) => const SizedBox(),
+                          ),
+                  ),
+                ),
+                const SizedBox(height: Brand.space3),
+                Align(alignment: Alignment.bottomLeft, child: _body(ink)),
+              ],
             ),
-          Align(alignment: Alignment.bottomLeft, child: _body(ink)),
+          ),
         ],
       ),
     );
@@ -371,55 +401,112 @@ class _Canvas extends StatelessWidget {
     switch (card.kind) {
       case 'cover':
         final t = card.title ?? '';
+        final n = card.number ?? '';
+        final numSize = (312 / ((n.isEmpty ? 1 : n.length) * 0.66))
+            .floorToDouble()
+            .clamp(40.0, 104.0);
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(card.number ?? '', style: Brand.number(Brand.custard)),
+            Text(
+              n,
+              maxLines: 1,
+              softWrap: false,
+              style: Brand.display(numSize, Brand.custard),
+            ),
             Text(card.label ?? '', style: Brand.label(ink)),
             const SizedBox(height: Brand.space3),
             Text(
               t,
-              maxLines: 4,
-              style: Brand.display(t.length > 18 ? 32 : 40, ink),
+              style: Brand.display(
+                fitSize(
+                  t,
+                  max: 40,
+                  min: 22,
+                  height: 150,
+                  k: _displayWidth,
+                  lh: 1.06,
+                ),
+                ink,
+              ),
             ),
           ],
         );
       case 'pun':
-        final q = card.quote;
+        final line = card.punchline ?? '';
+        final tag = card.kicker ?? '';
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(card.kicker ?? '', style: Brand.label(ink)),
-            const SizedBox(height: Brand.space2),
-            if (q != null)
+            if (tag.isNotEmpty)
               Text(
-                '${q['speaker']}: ${q['text']}',
-                maxLines: 4,
+                tag,
+                maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Brand.note(ink),
+                style: Brand.label(ink),
               ),
-            const SizedBox(height: Brand.space4),
-            Text(card.punchline ?? '', maxLines: 4, style: Brand.pun(ink)),
+            const SizedBox(height: Brand.space2),
+            Text(
+              line,
+              style: Brand.display(
+                fitSize(
+                  line,
+                  max: 44,
+                  min: 22,
+                  height: 250,
+                  k: _displayWidth,
+                  lh: 1.06,
+                ),
+                ink,
+              ),
+            ),
           ],
         );
       case 'persona':
         final p = card.persona ?? {};
+        final text = [
+          '${p['story'] ?? ''}',
+          '${p['toast'] ?? ''}',
+        ].where((x) => x.isNotEmpty).join(' ');
+        final who = '${p['archetype']}';
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '${p['archetype']}',
-              maxLines: 3,
-              style: Brand.headline(Brand.custard),
+              who,
+              maxLines: 1,
+              style: Brand.display(
+                fitSize(
+                  who,
+                  max: 40,
+                  min: 24,
+                  height: 50,
+                  k: _displayWidth,
+                  lh: 1.06,
+                ),
+                Brand.custard,
+              ),
             ),
-            Text('${p['person']}', style: Brand.label(Brand.paper)),
+            Text('${p['person']}', style: Brand.label(ink)),
             const SizedBox(height: Brand.space3),
-            Text('${p['story']}', maxLines: 4, style: Brand.pun(Brand.paper)),
-            const SizedBox(height: Brand.space3),
-            Text('${p['toast']}', style: Brand.label(Brand.violet)),
+            Text(
+              text,
+              style: Brand.body(
+                fitSize(
+                  text,
+                  max: 24,
+                  min: 15,
+                  height: 230,
+                  k: _bodyWidth,
+                  lh: 1.3,
+                ),
+                ink,
+                weight: 600,
+              ).copyWith(height: 1.3),
+            ),
           ],
         );
       default:

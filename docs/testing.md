@@ -89,5 +89,6 @@ The app no longer calls `POST /generate`. It starts a recap job (`POST /pundora/
 
 - With no key the rig runs the **fake** story engine (`RECAP_MODEL=fake`), so the output is canned but the plumbing is real.
 - The real engine takes a few minutes, so the app shows its three stage segments while it waits, and gives up after 12 minutes.
-- Cards that carry a pun become pun cards; number cards show as big number cards; toasts that name a person become persona cards; the poem is not shown yet.
+- A wrap is about 11 cards: the cover, up to 4 pun cards, 1 number card, up to 3 people toasts, a group toast ("Cheers") and the share card. A pun card is the one line and nothing else (no setup, no quote). The toasts show a glass (the pint picture stands in until the brand has someone cheersing). The poem is not shown.
+- Cards are drawn on a 360 x 640 canvas with a picture zone above a text zone, and the text is sized to fit (`fit()` in `viewer.ts`, `fitSize()` in `widgets.dart`, same sums), so nothing runs off a card or sits under a picture.
 - `scripts/try-chat.sh local-chats/yourchat.txt` runs the same flow from the terminal.

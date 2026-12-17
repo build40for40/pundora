@@ -12,10 +12,15 @@ const recap: StoredRecap = {
     { beat: "moments", label: "bin saga", big: "Dougal", title: "Three weeks of arguing about the bins.", body: "Dougal said it best.", pun: "Someone has to refuse.", people: ["Dougal"] },
     { beat: "moments", label: "too long", big: "", title: "x", body: "y", pun: "one two three four five six seven eight nine ten eleven twelve thirteen", people: [] },
     { beat: "people", label: "Night messages", big: "212", title: "The quiet hours.", body: "z", pun: "", people: ["Priya"] },
+    { beat: "moments", label: "more", big: "9", title: "Another number.", body: "z", pun: "", people: [] },
   ],
   toasts: [
     { person: "Priya", archetype: "night_owl", text: "Priya, thank you for being our night owl." },
-    { text: "Three wishes." },
+    { person: "Dougal", archetype: "host", text: "Dougal, you ran it." },
+    { person: "Priya", archetype: "heart", text: "Priya again." },
+    { person: "Mo", archetype: "joker", text: "Mo, the jokes." },
+    { person: "Sam", archetype: "planner", text: "Sam, the plans." },
+    { person: "Everyone", archetype: "the_room", text: "Three wishes for next year." },
   ],
   poem: { title: "Ode", verses: ["Verse **one**."] },
 };
@@ -28,18 +33,27 @@ describe("recapToCards", () => {
     expect(cards.at(-1)!.kind).toBe("share");
   });
 
-  it("makes pun cards only from puns of 12 words or fewer, and number cards from the rest", () => {
+  it("makes pun cards that are the pun alone, and one number card", () => {
     const puns = cards.filter((c) => c.kind === "pun");
     expect(puns.map((c) => c.punchline)).toEqual(["Someone has to refuse."]);
-    expect(cards.some((c) => c.kind === "cover" && c.number === "212")).toBe(true);
+    expect(puns[0]!.kicker).toBe("Dougal");
+    expect(puns[0]!.quote).toBeUndefined();
+    expect(puns[0]!.setup).toBeUndefined();
+    expect(cards.filter((c) => c.kind === "cover" && c.number === "212")).toHaveLength(1);
+    expect(cards.some((c) => c.number === "9")).toBe(false);
     expect(JSON.stringify(cards)).not.toContain("thirteen");
   });
 
-  it("turns a toast that names a person into a persona card, and skips the anonymous one", () => {
-    const p = cards.filter((c) => c.kind === "persona");
-    expect(p).toHaveLength(1);
-    expect(p[0]!.persona).toMatchObject({ archetype: "Night owl", person: "Priya" });
-    expect(p[0]!.image).toBe("owl");
+  it("ends with up to three different people toasting, then the room, all with a glass in hand", () => {
+    const toasts = cards.filter((c) => c.kind === "persona");
+    expect(toasts.map((c) => c.persona!.person)).toEqual(["Priya", "Dougal", "Mo", "Everyone"]);
+    expect(toasts.at(-1)!.persona!.archetype).toBe("Cheers");
+    expect(toasts.every((c) => c.image === "pint")).toBe(true);
+    expect(cards.at(-2)).toBe(toasts.at(-1));
+  });
+
+  it("stays short", () => {
+    expect(cards.length).toBeLessThanOrEqual(12);
   });
 
   it("passes the publish check", () => {

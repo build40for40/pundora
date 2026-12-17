@@ -13,14 +13,21 @@ import type { Licence, StoredRecap } from "./types.ts";
  * The poem is not carried over yet: the app has no card for it.
  */
 export const STORY_ENGINE_VERSION = "story-engine-v1";
-export const MAX_APP_CARDS = 20;
+
+/** A wrap is about eleven cards: cover, a few puns, one number, the toasts, then the share card. */
+export const MAX_PUNS = 4;
+export const MAX_NUMBERS = 1;
+export const MAX_PERSON_TOASTS = 3;
 
 const COLOURS: CardColour[] = ["baize", "custard", "violet", "port"];
 const IMAGES = ["man", "pint", "owl", "loaf", "thumb", "woman", "wave", "unwrap"];
+// Stands in for someone holding up a glass until the brand has that picture.
+const CHEERS_IMAGE = "pint";
 
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const clean = (s: string) => s.replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
 const archetypeName = (a: string) => a.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+const isNumber = (s: string) => /\d/.test(s) && s.length <= 12;
 
 export function recapToCards(recap: StoredRecap): AppCard[] {
   const out: AppCard[] = [];
@@ -36,27 +43,29 @@ export function recapToCards(recap: StoredRecap): AppCard[] {
     alt: `${clean(recap.title)}. ${first ? clean(first.title) : ""}`.trim(),
   });
 
+  // The pun has to land on its own, so a pun card is the pun and nothing else: no setup, no quote.
   let n = 0;
+  let puns = 0;
+  let numbers = 0;
   for (const c of recap.cards) {
-    if (out.length >= MAX_APP_CARDS - 5) break;
     if (c === first) continue;
+    const pun = clean(c.pun);
     const colour = COLOURS[(n + 1) % COLOURS.length]!;
     const image = IMAGES[(n + 1) % IMAGES.length];
-    const pun = clean(c.pun);
-    const who = c.people[0] ?? "";
     if (pun && words(pun) <= 12) {
+      if (puns >= MAX_PUNS) continue;
+      puns++;
       out.push({
         id: `s${++n}`,
         kind: "pun",
         colour,
         image,
-        kicker: clean(c.label),
-        setup: clean(c.title),
+        kicker: c.people[0] ? clean(c.people[0]) : undefined,
         punchline: pun,
-        quote: { speaker: who, text: clean(c.body), when: "" },
-        alt: `${clean(c.title)} ${pun}`,
+        alt: `${pun} ${clean(c.title)}`,
       });
-    } else if (c.big) {
+    } else if (!pun && numbers < MAX_NUMBERS && isNumber(clean(c.big))) {
+      numbers++;
       out.push({
         id: `s${++n}`,
         kind: "cover",
@@ -70,23 +79,37 @@ export function recapToCards(recap: StoredRecap): AppCard[] {
     }
   }
 
+  // The ending is a toast to the year: a few people, then the whole room, all with a glass in hand.
+  const seen = new Set<string>();
+  const group = recap.toasts.find((t) => !t.person || !t.archetype || t.person.toLowerCase() === "everyone");
   let p = 0;
   for (const t of recap.toasts) {
-    if (p === 3) break;
-    if (!t.person || !t.archetype) continue;
+    if (p === MAX_PERSON_TOASTS) break;
+    if (t === group || !t.person || !t.archetype || seen.has(t.person)) continue;
+    seen.add(t.person);
     p++;
     out.push({
-      id: `persona${p}`,
+      id: `toast${p}`,
       kind: "persona",
-      colour: "port",
-      image: t.archetype === "night_owl" ? "owl" : undefined,
+      colour: p % 2 ? "port" : "violet",
+      image: CHEERS_IMAGE,
       persona: { archetype: archetypeName(t.archetype), person: t.person, story: clean(t.text), toast: "", figures: [] },
       alt: `${archetypeName(t.archetype)}: ${t.person}. ${clean(t.text)}`,
     });
   }
+  if (group) {
+    out.push({
+      id: "toast-room",
+      kind: "persona",
+      colour: "custard",
+      image: CHEERS_IMAGE,
+      persona: { archetype: "Cheers", person: "Everyone", story: clean(group.text), toast: "", figures: [] },
+      alt: `Cheers, everyone. ${clean(group.text)}`,
+    });
+  }
 
   const tiles = recap.cards
-    .filter((c) => c.big && c.big.length <= 12)
+    .filter((c) => isNumber(clean(c.big)))
     .slice(0, 4)
     .map((c) => ({ label: clean(c.label), value: clean(c.big) }));
   out.push({
