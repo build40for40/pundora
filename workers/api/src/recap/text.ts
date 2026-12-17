@@ -40,6 +40,12 @@ export function domainOf(url: string): string | null {
 }
 
 export const minutes = (a: string, b: string) => Math.abs(new Date(b).getTime() - new Date(a).getTime()) / 60_000;
+/** The first `n` characters, never splitting an emoji (a lone half would make the API reject the whole request). */
+export function cut(text: string, n: number): string {
+  const chars = Array.from(text);
+  return chars.length <= n ? text : chars.slice(0, n).join("");
+}
+
 export const dayOf = (ts: string) => ts.slice(0, 10);
 export const hourOf = (ts: string) => new Date(ts).getUTCHours();
 export const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];

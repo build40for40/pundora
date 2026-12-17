@@ -8,7 +8,7 @@ import { callJson, type ModelClient } from "./model.ts";
 import { type PunClient, judgePuns, mapLimit } from "./pun.ts";
 import { findCandidates, packCandidates } from "./signals.ts";
 import { computeStats, statNumbers } from "./stats.ts";
-import { normaliseForMatch } from "./text.ts";
+import { cut, normaliseForMatch } from "./text.ts";
 import {
   type Candidate,
   type Cut,
@@ -206,7 +206,7 @@ function messageForModel(m: Message) {
     id: m.id,
     at: m.ts.slice(0, 16).replace("T", " "),
     from: m.author,
-    text: m.text.length > 300 ? `${m.text.slice(0, 300)}…` : m.text,
+    text: Array.from(m.text).length > 300 ? `${cut(m.text, 300)}…` : m.text,
     ...(media.length ? { media } : {}),
     ...(reacts ? { reactions: reacts } : {}),
   };
