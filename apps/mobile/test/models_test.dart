@@ -36,6 +36,31 @@ void main() {
     expect(c.text, contains('A: hi'));
   });
 
+  test(
+    'decodeExport reads Markdown, and a zip of Markdown as one document',
+    () {
+      final md = utf8.encode('# Wiki\n\nSome words here.');
+      final one = decodeExport('Flat wiki.md', md)!;
+      expect(one.name, 'Flat wiki');
+      expect(one.text, contains('# Wiki'));
+      final zip = ZipEncoder().encode(
+        Archive()
+          ..addFile(ArchiveFile('b/Second.md', md.length, md))
+          ..addFile(ArchiveFile('a/First.md', md.length, md))
+          ..addFile(ArchiveFile('__MACOSX/._First.md', 3, [1, 2, 3]))
+          ..addFile(ArchiveFile('pic.png', 3, [1, 2, 3])),
+      );
+      final d = decodeExport('Garden docs.zip', zip as dynamic)!;
+      expect(d.name, 'Garden docs');
+      expect(d.text.indexOf('# First'), lessThan(d.text.indexOf('# Second')));
+      expect('# '.allMatches(d.text).length, greaterThanOrEqualTo(2));
+      expect(
+        decodeExport('x.zip', ZipEncoder().encode(Archive()) as dynamic),
+        isNull,
+      );
+    },
+  );
+
   test('the wraps store keeps newest first and survives a reload', () async {
     SharedPreferences.setMockInitialValues({});
     final s = WrapsStore();

@@ -181,10 +181,43 @@ void main() {
     tester,
   ) async {
     await boot(tester);
-    expect(find.text('Pick a chat'), findsOneWidget);
+    expect(find.text('Pick a file'), findsOneWidget);
     expect(find.text('Paste it in'), findsOneWidget);
     expect(find.text('Your wraps'), findsNothing);
+    expect(
+      find.text('Share something in. Chats, notes, docs.'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Nothing to groan at yet. Share something in.'),
+      findsOneWidget,
+    );
   });
+
+  testWidgets(
+    'a note or doc is taken in like a chat, and empty gets its line',
+    (tester) async {
+      final (c, _, rig) = await boot(
+        tester,
+        chat: const ChatSource(
+          name: 'Flat wiki',
+          text: '# Bins\n\nThe bins go out on Tuesday night.',
+        ),
+      );
+      expect(find.byKey(const Key('chat-name')), findsOneWidget);
+      expect(find.text('Flat wiki'), findsOneWidget);
+      expect(
+        find.text('Nothing to groan at yet. Share something in.'),
+        findsNothing,
+      );
+      rig.generateStatus = 400;
+      rig.generateCode = 'empty';
+      await tester.tap(find.text('Unwrap it'));
+      await tester.pumpAndSettle(const Duration(seconds: 1));
+      expect(find.text("That one's empty."), findsOneWidget);
+      expect(c.pending, isNotNull);
+    },
+  );
 
   testWidgets(
     'the whole loop: share in, lucky, share sheet, best groan, Your wraps, delete',
@@ -272,16 +305,13 @@ void main() {
     (tester) async {
       final (_, _, rig) = await boot(tester, chat: chat);
       rig.generateStatus = 400;
-      rig.generateCode = 'not_whatsapp';
+      rig.generateCode = 'too_short';
       await tester.tap(find.text('Unwrap it'));
       await tester.pumpAndSettle(const Duration(seconds: 1));
       expect(find.byKey(const Key('import-error')), findsOneWidget);
-      expect(
-        find.textContaining("That's not a WhatsApp export"),
-        findsOneWidget,
-      );
+      expect(find.text('Not enough to work with.'), findsOneWidget);
 
-      await tester.tap(find.text('Pick a chat'));
+      await tester.tap(find.text('Pick a file'));
       await tester.pumpAndSettle();
       rig.generateStatus = 503;
       rig.generateCode = 'upstream';

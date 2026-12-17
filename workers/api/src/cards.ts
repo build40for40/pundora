@@ -1,5 +1,5 @@
 import { isNoGo } from "./gate.js";
-import type { ChatMessage, ParsedChat } from "./parse.js";
+import type { ParsedChat } from "./parse.js";
 import type { Stats } from "./stats.js";
 import type { Card, CardColour, Dials, PunResponse } from "./types.js";
 
@@ -15,26 +15,39 @@ const PUN_IMAGES = ["pint", "loaf", "thumb"];
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const clock = (h: number) => `${String(h).padStart(2, "0")}:00`;
 
-/** Split the chat into up to three windows and pick a real quote from each. */
-function stories(chat: ParsedChat): { text: string; quote: ChatMessage }[] {
+interface Quote {
+  speaker: string;
+  text: string;
+  date: string;
+}
+
+const sentences = (t: string) => t.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter(Boolean);
+
+/** Split the input into up to three windows and pick a real quote from each. */
+function stories(chat: ParsedChat): { text: string; quote: Quote }[] {
+  const doc = chat.kind === "document";
   const msgs = chat.messages.filter((m) => !m.media && m.text.length > 0);
   const n = 3;
   const size = Math.ceil(msgs.length / n);
-  const out: { text: string; quote: ChatMessage }[] = [];
+  const out: { text: string; quote: Quote }[] = [];
   for (let i = 0; i < n; i++) {
     const win = msgs.slice(i * size, (i + 1) * size);
     if (win.length === 0) continue;
     // A closed section never makes a card, not even as the story.
     if (win.some((m) => isNoGo(m.text))) {
       const safe = win.filter((m) => !isNoGo(m.text));
-      if (safe.length < 3) continue;
+      if (safe.length < (doc ? 1 : 3)) continue;
       win.splice(0, win.length, ...safe);
     }
-    const quote = [...win].filter((m) => m.text.length >= 15 && m.text.length <= 140).sort((a, b) => b.text.length - a.text.length)[0];
+    // The quote is never model-written: it is a verbatim line (or sentence) from the input.
+    const candidates: Quote[] = win.flatMap((m) =>
+      (doc ? sentences(m.text) : [m.text]).map((t) => ({ speaker: m.speaker, text: t, date: m.date }))
+    );
+    const quote = candidates.filter((c) => c.text.length >= 15 && c.text.length <= 140).sort((a, b) => b.text.length - a.text.length)[0];
     if (!quote) continue;
     let text = "";
     for (const m of win) {
-      const line = `${m.speaker}: ${m.text.replace(/\n/g, " ")}\n`;
+      const line = `${m.speaker ? `${m.speaker}: ` : ""}${m.text.replace(/\n/g, " ")}\n`;
       if (text.length + line.length > 950) break;
       text += line;
     }
@@ -44,6 +57,7 @@ function stories(chat: ParsedChat): { text: string; quote: ChatMessage }[] {
 }
 
 function persona(stats: Stats): Card["persona"] | undefined {
+  if (stats.people === 0) return undefined; // No speakers, no persona card.
   const by = <K extends keyof Stats["perPerson"][number]>(k: K) =>
     [...stats.perPerson].sort((a, b) => (b[k] as number) - (a[k] as number))[0]!;
   const owl = by("night");
@@ -97,8 +111,11 @@ export async function buildCards(
     image: "man",
     title: chatName,
     number: String(stats.total),
-    label: "messages",
-    alt: `${chatName}: ${stats.total} messages from ${stats.people} people.`,
+    label: stats.kind === "document" ? "words" : "messages",
+    alt:
+      stats.kind === "document"
+        ? `${chatName}: ${stats.total} words in ${stats.topics} sections.`
+        : `${chatName}: ${stats.total} messages from ${stats.people} people.`,
   });
 
   const picks = stories(chat);
@@ -144,13 +161,20 @@ export async function buildCards(
     kind: "share",
     colour: "paper",
     title: "Wrap your own chat",
-    tiles: [
-      { label: "messages", value: String(stats.total) },
-      { label: "people", value: String(stats.people) },
-      { label: "GIFs and pictures", value: String(stats.media) },
-      { label: "busiest hour", value: clock(stats.busiestHour) },
-    ],
-    alt: `${stats.total} messages, ${stats.people} people.`,
+    tiles:
+      stats.kind === "document"
+        ? [
+            { label: "words", value: String(stats.total) },
+            { label: "topics", value: String(stats.topics) },
+            { label: "words in the longest section", value: String(stats.longestSection) },
+          ]
+        : [
+            { label: "messages", value: String(stats.total) },
+            { label: "people", value: String(stats.people) },
+            { label: "GIFs and pictures", value: String(stats.media) },
+            { label: "busiest hour", value: clock(stats.busiestHour) },
+          ],
+    alt: stats.kind === "document" ? `${stats.total} words, ${stats.topics} topics.` : `${stats.total} messages, ${stats.people} people.`,
   });
   return cards;
 }

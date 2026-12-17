@@ -10,6 +10,7 @@ import 'tokens.dart';
 import 'wraps_store.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(
     PundoraApp(
       controller: AppController(
