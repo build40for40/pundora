@@ -33,6 +33,7 @@ From the root:
 - `pnpm dev`: the landing page at http://localhost:8787/pundora/.
 - `pnpm dev:api`: the API Worker at http://localhost:8787/pundora/api/v1 (needs `workers/api/.dev.vars`). It shares port 8787 with the landing page, so run one at a time.
 - `pnpm test:api` and `pnpm typecheck:api`: the Worker's tests and typecheck.
+- `pnpm eval` and `pnpm eval:grade`: run the 24-case pun eval suite (needs `ANTHROPIC_API_KEY` in `.env` or `-- --mock`) and launch the interactive human pun grader at http://127.0.0.1:4040 (works out of the box with `workers/api/evals/baseline-v0.3.json`, see `workers/api/evals/README.md`).
 - `pnpm run deploy`: deploy the landing page by hand as the `40for40` wrangler profile. CI normally does it.
 
 In `apps/mobile`: `flutter run`, `flutter test`, `flutter analyze` and `dart format .` (CI fails on unformatted code).
