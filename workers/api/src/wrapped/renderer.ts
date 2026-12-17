@@ -2,94 +2,22 @@ import {
   escapeHtml,
   renderBusiestHourSvg,
   renderTopTalkersSvg,
-} from "./charts";
+} from "./charts.js";
+import type {
+  CardMood,
+  PunObject,
+  StoryBeat,
+  WrappedCard,
+  WrappedDeck,
+  WrappedMeta,
+} from "./types.js";
 
-export interface RendererPun {
-  text: string;
-  meanings?: [string, string];
-  why?: string;
-  hinge?: string;
-}
-
-export interface RendererMeta {
-  chatTitle: string;
-  dateRange: string;
-  windowNote?: string;
-  chilli?: 0 | 1 | 2 | 3;
-  roomContext?: string;
-  titlePun: RendererPun | null;
-}
-
-export type RendererBeat =
-  | "big_picture"
-  | "moments"
-  | "people"
-  | "turn"
-  | "look_ahead";
-
-export type RendererMood =
-  | "warm"
-  | "electric"
-  | "cosmic"
-  | "midnight"
-  | "festive"
-  | "playful";
-
-export type RendererCard =
-  | {
-      type: "intro";
-      chatTitle: string;
-      dateRange: string;
-      windowNote?: string;
-      totalMessages?: number;
-      memberCount?: number;
-      busiestDay?: string;
-      titlePun: RendererPun | null;
-    }
-  | {
-      type: "top_talkers";
-      talkers: { name: string; count: number }[];
-    }
-  | {
-      type: "busiest_hour";
-      hourlyCounts: number[];
-      peakHour: number;
-      peakCount: number;
-    }
-  | {
-      type: "emoji_podium";
-      topEmoji: { emoji: string; count: number }[];
-    }
-  | {
-      type: "story";
-      id: string;
-      beat: RendererBeat;
-      signal?: string;
-      headlineStat?: string;
-      story: string;
-      people?: { name: string; archetype?: string }[];
-      quotes?: string[];
-      pun: RendererPun | null;
-      emoji?: string;
-      mood?: RendererMood;
-    }
-  | {
-      type: "toasts";
-      individual: { name: string; archetype?: string; toast: string }[];
-      group: string;
-    }
-  | {
-      type: "verse";
-      title?: string;
-      stanzas: { lines: string[] }[];
-    };
-
-export interface RendererDeck {
-  id: string;
-  createdAt: string;
-  meta: RendererMeta;
-  cards: RendererCard[];
-}
+export type RendererPun = PunObject;
+export type RendererMeta = WrappedMeta & { titlePun: PunObject | null };
+export type RendererBeat = StoryBeat;
+export type RendererMood = CardMood;
+export type RendererCard = WrappedCard;
+export type RendererDeck = WrappedDeck;
 
 type CardTheme = "baize" | "port" | "custard" | "violet" | "paper";
 
