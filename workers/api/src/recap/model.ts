@@ -94,17 +94,6 @@ export class OpenAIModel implements ModelClient {
   }
 
   async complete(req: ModelRequest): Promise<string> {
-    try {
-      return await this.completeWith(req, this.model);
-    } catch (error) {
-      if (this.model !== MODEL || !(error instanceof Anthropic.PermissionDeniedError) || !/model/i.test(error.message)) throw error;
-      // A key without access to the preferred model can still finish this recap.
-      this.model = ACCESS_FALLBACK_MODEL;
-      return this.completeWith(req, this.model);
-    }
-  }
-
-  private async completeWith(req: ModelRequest, model: string): Promise<string> {
     let user = renderInput(req.input);
     if (req.previousError) {
       user += `\n\nYour last answer failed validation:\n${req.previousError}\nReturn corrected JSON only.`;
