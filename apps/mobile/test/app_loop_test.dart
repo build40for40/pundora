@@ -163,11 +163,14 @@ const chat = ChatSource(
 );
 
 void main() {
-  testWidgets('first open has no wraps section and no explanations', (
+  testWidgets('first open shows share instructions and no wraps section', (
     tester,
   ) async {
     await boot(tester);
-    expect(find.text('Pick a chat'), findsOneWidget);
+    expect(find.byKey(const Key('share-instructions')), findsOneWidget);
+    expect(find.text('Share a chat in'), findsOneWidget);
+    expect(find.textContaining('Export chat'), findsOneWidget);
+    expect(find.text('Pick a chat'), findsNothing);
     expect(find.text('Paste it in'), findsOneWidget);
     expect(find.text('Your wraps'), findsNothing);
   });
@@ -267,7 +270,7 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(find.text('Pick a chat'));
+      await tester.tap(find.text('Back'));
       await tester.pumpAndSettle();
       rig.generateStatus = 503;
       rig.generateCode = 'upstream';
@@ -332,7 +335,8 @@ void main() {
     await tester.tap(find.byKey(const Key('clear-chat')));
     await tester.pumpAndSettle();
     expect(c.pending, isNull);
-    expect(find.text('Pick a chat'), findsOneWidget);
+    expect(find.byKey(const Key('share-instructions')), findsOneWidget);
+    expect(find.text('Pick a chat'), findsNothing);
     expect(find.text('Paste it in'), findsOneWidget);
   });
 

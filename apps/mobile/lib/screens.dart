@@ -90,9 +90,28 @@ class HomeScreen extends StatelessWidget {
                       'You said it.\nWe wrapped it.',
                       style: Brand.headline(Brand.port),
                     ),
-                    const SizedBox(height: Brand.space5),
-                    PrimaryButton(label: 'Pick a chat', onPressed: c.pickChat),
-                    const SizedBox(height: Brand.space3),
+                    const SizedBox(height: Brand.space4),
+                    Container(
+                      key: const Key('share-instructions'),
+                      width: double.infinity,
+                      color: Brand.tissue,
+                      padding: const EdgeInsets.all(Brand.space4),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Share a chat in',
+                            style: Brand.label(Brand.port),
+                          ),
+                          const SizedBox(height: Brand.space2),
+                          Text(
+                            'In WhatsApp, open a group chat, tap Export chat, then pick Wrapsody.',
+                            style: Brand.bodyText(Brand.port),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: Brand.space4),
                     SecondaryButton(
                       label: 'Paste it in',
                       onPressed: () async {
@@ -501,7 +520,7 @@ class _ImportError extends StatelessWidget {
           ),
         ),
         const SizedBox(height: Brand.space4),
-        PrimaryButton(label: 'Pick a chat', onPressed: onBack),
+        PrimaryButton(label: 'Back', onPressed: onBack),
       ],
     ),
   );
