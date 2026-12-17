@@ -609,9 +609,7 @@ class _Canvas extends StatelessWidget {
               const SizedBox(height: Brand.space2),
             ],
             const SizedBox(height: Brand.space2),
-            Center(
-              child: Text('build40for40.com/wrapsody', style: Brand.note(ink)),
-            ),
+            Center(child: Text('wrapsody.lol', style: Brand.note(ink))),
           ],
         );
     }

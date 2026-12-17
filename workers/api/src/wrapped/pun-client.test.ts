@@ -12,7 +12,7 @@ describe("HttpPunClient", () => {
     );
 
     const client = new HttpPunClient({
-      url: "https://example.test/pundora/api/v1/pun",
+      url: "https://example.test/api/v1/pun",
       timeoutMs: 5000,
       fetchImpl: fetchMock,
       headers: { "X-Test": "1" },
@@ -26,7 +26,7 @@ describe("HttpPunClient", () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, init] = fetchMock.mock.calls[0];
-    expect(url).toBe("https://example.test/pundora/api/v1/pun");
+    expect(url).toBe("https://example.test/api/v1/pun");
     expect(init?.method).toBe("POST");
     expect(init?.headers).toMatchObject({
       "Content-Type": "application/json",
@@ -52,7 +52,7 @@ describe("HttpPunClient", () => {
     );
 
     const client = new HttpPunClient({
-      url: "https://example.test/pundora/api/v1/pun",
+      url: "https://example.test/api/v1/pun",
       fetchImpl: fetchMock,
     });
 
@@ -65,7 +65,7 @@ describe("HttpPunClient", () => {
     );
 
     const client = new HttpPunClient({
-      url: "https://example.test/pundora/api/v1/pun",
+      url: "https://example.test/api/v1/pun",
       fetchImpl: fetchMock,
     });
 
@@ -86,7 +86,7 @@ describe("HttpPunClient", () => {
     });
 
     const client = new HttpPunClient({
-      url: "https://example.test/pundora/api/v1/pun",
+      url: "https://example.test/api/v1/pun",
       fetchImpl: fetchMock,
     });
 
@@ -103,7 +103,7 @@ describe("HttpPunClient", () => {
     }
 
     const client = new HttpPunClient({
-      url: "https://example.test/pundora/api/v1/pun",
+      url: "https://example.test/api/v1/pun",
       fetchImpl: strictFetch as unknown as typeof fetch,
     });
 

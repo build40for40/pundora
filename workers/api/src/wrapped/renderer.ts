@@ -1667,7 +1667,7 @@ p {
     `<h1>That one came undone.</h1>`,
     `<p>This recap has either expired or never existed. Share a group chat into Wrapsody to wrap a new one.</p>`,
     `</section>`,
-    `<a class="cta" href="/wrapsody/">Wrap your own chat</a>`,
+    `<a class="cta" href="/">Wrap your own chat</a>`,
     `</main>`,
     `</body>`,
     `</html>`,

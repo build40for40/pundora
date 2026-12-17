@@ -7,9 +7,9 @@ The day started as Pundora, a pun engine, so the repo, the Workers, the API path
 ## Layout
 
 ```
-apps/landing/         landing page at build40for40.com/wrapsody/: plain HTML served by the pundora Worker
+apps/landing/         landing page at wrapsody.lol: plain HTML served by the pundora Worker
 apps/mobile/          Flutter app: one screen that asks the Worker for a greeting, plus a test panel that moves the app's clock
-workers/api/          Worker at build40for40.com/pundora/api: GET /pundora/api/v1/greeting
+workers/api/          Worker at wrapsody.lol/api: GET /api/v1/greeting
 scripts/              android-keystore.sh: makes the release keystore and sets its repo secrets
 pnpm-workspace.yaml   pnpm workspace: one lockfile for every JS and TS package
 .github/workflows/    CI, deploys and the Android release
@@ -35,7 +35,7 @@ Start the Worker, then point the app at it:
 
 ```sh
 pnpm dev:api                                                                # :8787
-cd apps/mobile && flutter run --dart-define=API_BASE=http://localhost:8787/pundora/api/v1
+cd apps/mobile && flutter run --dart-define=API_BASE=http://localhost:8787/api/v1
 ```
 
 - **iOS simulator:** `localhost` reaches the Mac.
@@ -44,7 +44,7 @@ cd apps/mobile && flutter run --dart-define=API_BASE=http://localhost:8787/pundo
 
 To try the whole app on an Android emulator, run `make rig`: see [docs/testing.md](docs/testing.md).
 
-Without `API_BASE` the app talks to production. `pnpm dev` serves the landing page at http://localhost:8787/wrapsody/ on the same port, so run one at a time.
+Without `API_BASE` the app talks to production. `pnpm dev` serves the landing page at http://localhost:8787/ on the same port, so run one at a time.
 
 ## Commands
 
@@ -70,8 +70,8 @@ pnpm wrangler <args>              # wrangler as the 40for40 profile
 
 Upload a WhatsApp export (`.txt` or `.zip`, iOS or Android) or a Slack export (channel `.json` or workspace `.zip`) and get back story cards, toasts and a poem. It runs beside the wrap loop's `/generate`; `docs/story-engine-plan.md` says how and what's next.
 
-- `POST /pundora/api/v1/recap` takes multipart `file` (20 MB max), optional `group_name` and `dials` (JSON, any of the five dials, 0 to 4), and answers `202 {"id"}`.
-- `GET /pundora/api/v1/recap/:id` answers `{status: "working" | "done" | "failed", stage, recap}`. Stages: `counting`, `reading_the_room`, `finding_stories`, `writing_puns`, `composing`, `checking`.
+- `POST /api/v1/recap` takes multipart `file` (20 MB max), optional `group_name` and `dials` (JSON, any of the five dials, 0 to 4), and answers `202 {"id"}`.
+- `GET /api/v1/recap/:id` answers `{status: "working" | "done" | "failed", stage, recap}`. Stages: `counting`, `reading_the_room`, `finding_stories`, `writing_puns`, `composing`, `checking`.
 - The pipeline is in `workers/api/src/recap/`, the prompts in `workers/api/src/prompts/` as plain Markdown. Counting, candidate signals and every number shown come from code; the model picks and writes. Each job runs in a `RecapJob` Durable Object that keeps only the finished recap, for 30 days. The raw chat is never stored.
 - `RECAP_MODEL=fake` in `.dev.vars` runs it all on canned answers, as the tests do.
 
@@ -85,7 +85,7 @@ Deploys use the `CLOUDFLARE_API_TOKEN` org secret, and pass the `ANTHROPIC_API_K
 
 `app-build.yml` runs on merges to `main` that touch `apps/mobile/` (or by hand): tests, then one release APK per ABI and an AAB. With the `ANDROID_KEYSTORE_*` secrets set it signs them with the release key and publishes the APKs as a GitHub Release tagged `v<version>-<run>`; without them it signs with debug keys and only keeps a 30 day workflow artifact. Started by hand, it also builds an unsigned iOS `Runner.app`.
 
-Live at https://build40for40.com/wrapsody/.
+Live at https://wrapsody.lol/.
 
 ## Getting it on phones
 

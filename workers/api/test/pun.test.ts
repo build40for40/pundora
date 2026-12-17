@@ -19,7 +19,7 @@ function makeRequest(
   } else if (options.body !== undefined) {
     init.body = JSON.stringify(options.body);
   }
-  return new Request(`https://build40for40.com${path}`, init);
+  return new Request(`https://wrapsody.lol${path}`, init);
 }
 
 describe("pundora-api prompt", () => {
@@ -74,19 +74,19 @@ describe("parsePunJson", () => {
   });
 });
 
-describe("POST /pundora/api/v1/pun", () => {
+describe("POST /api/v1/pun", () => {
   it("returns 204 on OPTIONS preflight", async () => {
     const res = await handleRequest(
-      makeRequest("/pundora/api/v1/pun", { method: "OPTIONS" }),
+      makeRequest("/api/v1/pun", { method: "OPTIONS" }),
       {}
     );
     expect(res.status).toBe(204);
     expect(res.headers.get("access-control-allow-origin")).toBe("*");
   });
 
-  it("returns health status on GET /pundora/api/v1/health", async () => {
+  it("returns health status on GET /api/v1/health", async () => {
     const res = await handleRequest(
-      makeRequest("/pundora/api/v1/health", { method: "GET" }),
+      makeRequest("/api/v1/health", { method: "GET" }),
       { ANTHROPIC_API_KEY: "test-key" }
     );
     expect(res.status).toBe(200);
@@ -95,9 +95,9 @@ describe("POST /pundora/api/v1/pun", () => {
     expect(body.configured).toBe(true);
   });
 
-  it("returns 405 for non-POST on /pundora/api/v1/pun", async () => {
+  it("returns 405 for non-POST on /api/v1/pun", async () => {
     const res = await handleRequest(
-      makeRequest("/pundora/api/v1/pun", { method: "GET" }),
+      makeRequest("/api/v1/pun", { method: "GET" }),
       { ANTHROPIC_API_KEY: "test-key" }
     );
     expect(res.status).toBe(405);
@@ -105,7 +105,7 @@ describe("POST /pundora/api/v1/pun", () => {
 
   it("returns 404 for unknown routes", async () => {
     const res = await handleRequest(
-      makeRequest("/pundora/api/v1/nope", { method: "GET" }),
+      makeRequest("/api/v1/nope", { method: "GET" }),
       {}
     );
     expect(res.status).toBe(404);
@@ -115,19 +115,19 @@ describe("POST /pundora/api/v1/pun", () => {
     const env = { ANTHROPIC_API_KEY: "test-key" };
 
     const badJson = await handleRequest(
-      makeRequest("/pundora/api/v1/pun", { rawBody: "{broken" }),
+      makeRequest("/api/v1/pun", { rawBody: "{broken" }),
       env
     );
     expect(badJson.status).toBe(400);
 
     const emptyText = await handleRequest(
-      makeRequest("/pundora/api/v1/pun", { body: { text: "   ", chilli: 1 } }),
+      makeRequest("/api/v1/pun", { body: { text: "   ", chilli: 1 } }),
       env
     );
     expect(emptyText.status).toBe(400);
 
     const tooLong = await handleRequest(
-      makeRequest("/pundora/api/v1/pun", {
+      makeRequest("/api/v1/pun", {
         body: { text: "a".repeat(MAX_TEXT_LENGTH + 1), chilli: 1 },
       }),
       env
@@ -135,7 +135,7 @@ describe("POST /pundora/api/v1/pun", () => {
     expect(tooLong.status).toBe(400);
 
     const badChilli = await handleRequest(
-      makeRequest("/pundora/api/v1/pun", {
+      makeRequest("/api/v1/pun", {
         body: { text: "We need more coffee.", chilli: 4 },
       }),
       env
@@ -145,7 +145,7 @@ describe("POST /pundora/api/v1/pun", () => {
 
   it("returns a canned pun from the mock engine with no key", async () => {
     const res = await handleRequest(
-      makeRequest("/pundora/api/v1/pun", {
+      makeRequest("/api/v1/pun", {
         body: { text: "Our deploy pipeline broke right before lunch.", chilli: 1 },
       }),
       { ENGINE: "mock" }
@@ -158,7 +158,7 @@ describe("POST /pundora/api/v1/pun", () => {
 
   it("returns 503 when ANTHROPIC_API_KEY is not configured", async () => {
     const res = await handleRequest(
-      makeRequest("/pundora/api/v1/pun", {
+      makeRequest("/api/v1/pun", {
         body: { text: "Our deploy pipeline broke right before lunch.", chilli: 1 },
       }),
       {}
@@ -191,7 +191,7 @@ describe("POST /pundora/api/v1/pun", () => {
     );
 
     const res = await handleRequest(
-      makeRequest("/pundora/api/v1/pun", {
+      makeRequest("/api/v1/pun", {
         body: {
           text: "Our sprint backlog has 47 tickets and nobody wants to triage before Friday.",
           chilli: 1,
@@ -233,7 +233,7 @@ describe("POST /pundora/api/v1/pun", () => {
     );
 
     const res = await handleRequest(
-      makeRequest("/pundora/api/v1/pun", {
+      makeRequest("/api/v1/pun", {
         body: { text: "The kettle broke in the office kitchen.", chilli: 0 },
       }),
       { ANTHROPIC_API_KEY: "sk-ant-mock" },

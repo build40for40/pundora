@@ -1,6 +1,6 @@
 # Pundora Pun Evals & Human Grader
 
-This folder holds the 24-case eval dataset, deterministic hard checks, Claude judge, and interactive human grading tool for `POST /pundora/api/v1/pun`.
+This folder holds the 24-case eval dataset, deterministic hard checks, Claude judge, and interactive human grading tool for `POST /api/v1/pun`.
 
 ## Quickstart: Grade Puns Right Away (No API Key Needed)
 
@@ -26,7 +26,7 @@ With `ANTHROPIC_API_KEY` in a root `.env` (or `workers/api/.dev.vars` or shell e
 pnpm eval
 
 # Run against a deployed URL (e.g. production)
-pnpm eval -- --url https://build40for40.com
+pnpm eval -- --url https://wrapsody.lol
 
 # Dry-run without calling Anthropic
 pnpm eval -- --mock

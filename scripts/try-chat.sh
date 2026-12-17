@@ -13,7 +13,7 @@
 set -euo pipefail
 file="${1:?Usage: scripts/try-chat.sh <chat file> [chatName]}"
 name="${2:-}"
-base="${API_BASE:-http://localhost:8787/pundora/api/v1}"
+base="${API_BASE:-http://localhost:8787/api/v1}"
 command -v jq >/dev/null || { echo "Needs jq (brew install jq)"; exit 1; }
 [ -f "$file" ] || { echo "No such file: $file"; exit 1; }
 

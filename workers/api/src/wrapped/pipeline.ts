@@ -271,7 +271,7 @@ export async function createWrapped(
 
   return {
     id,
-    url: `${normalizedBaseUrl}/pundora/s/${id}`,
+    url: `${normalizedBaseUrl}/s/${id}`,
     cardCount: deck.cards.length,
     punStats,
     deck,
