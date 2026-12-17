@@ -118,7 +118,7 @@ start_worker() {
   if curl -fs "$API_BASE_HOST/health" >/dev/null 2>&1; then
     echo "Something already answers on :$PORT. Using it."; return 0
   fi
-  (cd "$ROOT/workers/api" && nohup $PNPM exec wrangler dev --ip 0.0.0.0 --port "$PORT" \
+  (cd "$ROOT/workers/api" && nohup $PNPM exec wrangler dev --env rig --ip 0.0.0.0 --port "$PORT" --var "PUBLIC_BASE:$API_BASE_EMU" \
      --persist-to "$STATE/wrangler" ${ENGINE_ARGS[@]+"${ENGINE_ARGS[@]}"} >"$STATE/worker.log" 2>&1 & echo $! >"$STATE/worker.pid")
   local i
   for i in $(seq 1 60); do
