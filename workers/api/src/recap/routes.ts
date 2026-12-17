@@ -1,4 +1,7 @@
 import { MAX_EXPORT_BYTES, UnreadableExport, ingest } from "./ingest.ts";
+import { debugPage } from "./debug-page.ts";
+import { recapToCards, recapToGenerated } from "./to-cards.ts";
+import { viewerPage } from "../viewer.ts";
 import type { Licence } from "./types.ts";
 
 const DIALS = ["appetite", "cheek", "innuendo", "groan", "reach"] as const;
@@ -17,6 +20,9 @@ export async function handleRecap(request: Request, path: string, base: string, 
   const job = path.startsWith(`${base}/recap/`) ? path.slice(base.length + "/recap/".length) : null;
   if (job !== null) {
     if (request.method !== "GET") return methodNotAllowed("GET");
+    if (job.endsWith("/cards")) return recapCards(job.slice(0, -"/cards".length), env);
+    if (job.endsWith("/view")) return recapView(job.slice(0, -"/view".length), env);
+    if (job.endsWith("/trace") || job.endsWith("/debug")) return recapDebug(job.slice(0, job.lastIndexOf("/")), job.endsWith("/trace"), env);
     return recapStatus(job, request, env);
   }
   return null;
@@ -62,11 +68,49 @@ async function recapStatus(id: string, request: Request, env: Env): Promise<Resp
   const state = await env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id)).status();
   if (!state) return Response.json({ error: "not_found" }, { status: 404 });
   const origin = new URL(request.url).origin;
-  const url = state.status === "done" ? `${origin}/pundora/s/${id}` : undefined;
+  const url = state.status === "done" ? `${origin}/pundora/api/v1/recap/${id}/view` : undefined;
   return Response.json(
     { status: state.status, stage: state.stage, recap: state.recap, url, error: state.error },
     { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
   );
+}
+
+/**
+ * Stage by stage, what the engine was asked and answered (needs RECAP_DEBUG=true and a job started with debug=1).
+ * /trace is the JSON, /debug a page that refreshes itself while the job is working.
+ */
+async function recapDebug(id: string, json: boolean, env: Env): Promise<Response> {
+  if (env.RECAP_DEBUG !== "true" || !/^[A-Za-z0-9_-]{22}$/.test(id)) return Response.json({ error: "not_found" }, { status: 404 });
+  const stub = env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id));
+  const state = await stub.status();
+  if (!state) return Response.json({ error: "not_found" }, { status: 404 });
+  const events = await stub.debugEvents();
+  const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
+  if (json) return Response.json({ status: state.status, stage: state.stage, events }, { headers });
+  return new Response(debugPage(id, state, events), { headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } });
+}
+
+/** The finished recap as the app's cards, in the same shape POST /generate answers with. 409 while it is still working. */
+async function recapCards(id: string, env: Env): Promise<Response> {
+  if (!/^[A-Za-z0-9_-]{22}$/.test(id)) return Response.json({ error: "not_found" }, { status: 404 });
+  const state = await env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id)).status();
+  if (!state) return Response.json({ error: "not_found" }, { status: 404 });
+  if (state.status === "failed") return Response.json({ error: state.error ?? "failed" }, { status: 500 });
+  if (!state.recap) return Response.json({ error: "not_ready", stage: state.stage }, { status: 409 });
+  const engine = env.RECAP_MODEL === "fake" ? "mock" : "claude";
+  return Response.json(recapToGenerated(state.recap, engine), {
+    headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
+  });
+}
+
+async function recapView(id: string, env: Env): Promise<Response> {
+  if (!/^[A-Za-z0-9_-]{22}$/.test(id)) return Response.json({ error: "not_found" }, { status: 404 });
+  const state = await env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id)).status();
+  if (!state?.recap) return Response.json({ error: "not_found" }, { status: 404 });
+  const recap = state.recap;
+  return new Response(viewerPage(recap.group_name || recap.title, recapToCards(recap)), {
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
+  });
 }
 
 /** 128 random bits, base64url: unguessable and unlistable. */

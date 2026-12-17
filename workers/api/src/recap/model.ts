@@ -4,6 +4,7 @@ import * as z from "zod/v4";
 
 /** The one place the engine names its model. */
 export const MODEL = "claude-opus-5-5";
+const ACCESS_FALLBACK_MODEL = "claude-opus-5";
 
 export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 
@@ -78,18 +79,30 @@ export function renderInput(input: Record<string, unknown>): string {
 /** Claude through the Anthropic SDK. Streams, because the composer's output is long. */
 export class AnthropicModel implements ModelClient {
   private readonly client: Anthropic;
+  private model = MODEL;
 
   constructor(apiKey: string) {
     this.client = new Anthropic({ apiKey, maxRetries: 2 });
   }
 
   async complete(req: ModelRequest): Promise<string> {
+    try {
+      return await this.completeWith(req, this.model);
+    } catch (error) {
+      if (this.model !== MODEL || !(error instanceof Anthropic.PermissionDeniedError) || !/model/i.test(error.message)) throw error;
+      // A key without access to the preferred model can still finish this recap.
+      this.model = ACCESS_FALLBACK_MODEL;
+      return this.completeWith(req, this.model);
+    }
+  }
+
+  private async completeWith(req: ModelRequest, model: string): Promise<string> {
     let user = renderInput(req.input);
     if (req.previousError) {
       user += `\n\nYour last answer failed validation:\n${req.previousError}\nReturn corrected JSON only.`;
     }
     const stream = this.client.beta.messages.stream({
-      model: MODEL,
+      model,
       max_tokens: 64_000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",

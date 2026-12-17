@@ -303,7 +303,7 @@ class _DialsScreenState extends State<DialsScreen> {
           Expanded(
             child: ListView(
               children: [
-                for (var i = 0; i < 5; i++) ...[
+                for (final i in [1, 2, 4]) ...[
                   Text(Dials.names[i], style: Brand.label(Brand.port)),
                   const SizedBox(height: Brand.space2),
                   Choices(
@@ -364,12 +364,20 @@ class _GeneratingScreenState extends State<GeneratingScreen> {
 
   Future<void> _run() async {
     setState(() => _error = null);
-    final tick = Future.delayed(const Duration(milliseconds: 600), () {
-      if (mounted) setState(() => _stage = 2);
-    });
     try {
-      final g = await widget.c.api.generate(widget.chat, widget.dials);
-      await tick;
+      final g = await widget.c.api.generate(
+        widget.chat,
+        widget.dials,
+        onStage: (s) {
+          // Three segments: reading, finding stories, putting it together.
+          final n = switch (s) {
+            'finding_stories' || 'writing_puns' => 2,
+            'composing' || 'checking' => 3,
+            _ => 1,
+          };
+          if (mounted && n > _stage) setState(() => _stage = n);
+        },
+      );
       if (!mounted || _cancelled) return;
       widget.c.setDials(widget.dials);
       Navigator.of(context).pushReplacement(
@@ -505,7 +513,49 @@ class PreviewScreen extends StatefulWidget {
   State<PreviewScreen> createState() => _PreviewScreenState();
 }
 
-class _PreviewScreenState extends State<PreviewScreen> {
+class _PreviewScreenState extends State<PreviewScreen>
+    with WidgetsBindingObserver {
+  static const _music = MethodChannel('pundora/music');
+  bool _muted = false;
+  bool _visible = false;
+  bool _foreground = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _visible = ModalRoute.isCurrentOf(context) ?? true;
+    _syncMusic();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _foreground = state == AppLifecycleState.resumed;
+    _syncMusic();
+  }
+
+  void _syncMusic() => _music
+      .invokeMethod<void>('enabled', _visible && _foreground && !_muted)
+      .ignore();
+
+  void _toggleMusic() {
+    setState(() => _muted = !_muted);
+    _syncMusic();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _music.invokeMethod<void>('stop').ignore();
+    _page_.dispose();
+    super.dispose();
+  }
+
   final _page_ = PageController(viewportFraction: 0.82);
   int _i = 0;
   bool _busy = false, _failed = false;
@@ -527,6 +577,10 @@ class _PreviewScreenState extends State<PreviewScreen> {
       setState(() => _busy = false);
       await widget.c.platform.shareLink(w.url);
       if (!mounted) return;
+      if (!widget.g.cards.any((card) => card.kind == 'pun')) {
+        Navigator.of(context).popUntil((route) => route.isFirst);
+        return;
+      }
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => BestGroanScreen(c: widget.c, g: widget.g, wrap: w),
@@ -581,22 +635,34 @@ class _PreviewScreenState extends State<PreviewScreen> {
           children: [
             Header(
               title: '${cards.length} stories ready',
-              trailing: GestureDetector(
-                key: const Key('preset-chip'),
-                onTap: _dials,
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 48),
-                  padding: const EdgeInsets.symmetric(horizontal: Brand.space4),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: Brand.tissue,
-                    borderRadius: BorderRadius.circular(Brand.radiusPill),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: _muted ? 'Unmute music' : 'Mute music',
+                    icon: Icon(_muted ? Icons.volume_off : Icons.volume_up),
+                    onPressed: _toggleMusic,
                   ),
-                  child: Text(
-                    presetName(widget.c.dials),
-                    style: Brand.note(Brand.port),
+                  GestureDetector(
+                    key: const Key('preset-chip'),
+                    onTap: _dials,
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: Brand.space4,
+                      ),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Brand.tissue,
+                        borderRadius: BorderRadius.circular(Brand.radiusPill),
+                      ),
+                      child: Text(
+                        presetName(widget.c.dials),
+                        style: Brand.note(Brand.port),
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
             ),
             Segments(count: cards.length, seen: _i + 1),
@@ -680,8 +746,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
   @override
   Widget build(BuildContext context) {
     final cards = widget.g.cards;
-    // The cover stays first and the share card stays last, with no handles.
-    bool fixed(RecapCard c) => c.kind == 'cover' || c.kind == 'share';
+    final opening = cards.firstOrNull?.id;
+    // Keep the opening and closing cards in place.
+    bool fixed(RecapCard c) =>
+        c.id == opening || const {'cover', 'share', 'poem'}.contains(c.kind);
     return _page(
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: Brand.space5),
@@ -694,7 +762,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 buildDefaultDragHandles: false,
                 itemCount: cards.length,
                 onReorderItem: (a, b) {
-                  if (fixed(cards[a]) || b == 0 || b >= cards.length - 1) {
+                  if (fixed(cards[a]) || b >= cards.length || fixed(cards[b])) {
                     return;
                   }
                   setState(() {
@@ -805,7 +873,9 @@ class ShareLinkScreen extends StatelessWidget {
 
   Future<void> _share(BuildContext context) async {
     await c.platform.shareLink(wrap.url);
-    if (g != null && c.takeBestGroan(wrap.id) && context.mounted) {
+    if (g?.cards.any((card) => card.kind == 'pun') == true &&
+        c.takeBestGroan(wrap.id) &&
+        context.mounted) {
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => BestGroanScreen(c: c, g: g!, wrap: wrap, asked: true),

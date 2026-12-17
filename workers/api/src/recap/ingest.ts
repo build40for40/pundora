@@ -72,7 +72,15 @@ export function normalise(raw: RawMessage[], source: ChatSource): Ingested {
 
   const start = windowStart(human[0].date, human[human.length - 1].date);
   const inWindow = timed.filter((r) => r.date >= start);
-  const firstName = firstNamer([...new Set(timed.flatMap((r) => (r.author ? [r.author] : [])))]);
+  const authors = [...new Set(timed.flatMap((r) => (r.author ? [r.author] : [])))];
+  const firstName = firstNamer(authors);
+  const aliases = new Map(authors.map((author) => [author.trim().replace(/^~\s*/, ""), firstName(author)]));
+  const fullNames = [...aliases.keys()]
+    .filter((name) => name !== aliases.get(name) && /\p{L}\s+\p{L}/u.test(name))
+    .sort((a, b) => b.length - a.length);
+  const fullNamePattern = fullNames.length
+    ? new RegExp(`(?<![\\p{L}\\p{M}])(?:${fullNames.map(escapeRegExp).join("|")})(?![\\p{L}\\p{M}])`, "gu")
+    : null;
 
   const messages: Message[] = [];
   const system: SystemEvent[] = [];
@@ -95,7 +103,7 @@ export function normalise(raw: RawMessage[], source: ChatSource): Ingested {
       id,
       ts,
       author: firstName(r.author),
-      text: r.text,
+      text: fullNamePattern ? r.text.replace(fullNamePattern, (name) => aliases.get(name) ?? name) : r.text,
       media: r.media,
       replyTo: r.replyTo,
       reactions: r.reactions,
@@ -114,6 +122,10 @@ export function normalise(raw: RawMessage[], source: ChatSource): Ingested {
     period: periodFor(new Date(messages[0].ts), new Date(last.ts)),
     removed,
   };
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 /**
