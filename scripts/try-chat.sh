@@ -44,5 +44,7 @@ echo "$res" | jq -r '.cards[] |
 if [ "${PUBLISH:-}" = "1" ]; then
   pub="$(jq -n --argjson c "$(echo "$res" | jq .cards)" --arg n "$(echo "$res" | jq -r .chatName)" '{cards: $c, chatName: $n}' \
     | curl -sS -X POST "$base/publish" -H 'content-type: application/json' --data @-)"
-  echo; echo "Link: $(echo "$pub" | jq -r '.url // .error')"
+  # A local Worker reports the production host in the link, so point it at the one we called.
+  origin="$(echo "$base" | sed -E 's#^(https?://[^/]+).*#\1#')"
+  echo; echo "Link: $(echo "$pub" | jq -r '.url // .error' | sed -E "s#^https?://[^/]+#$origin#")"
 fi
