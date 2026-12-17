@@ -33,6 +33,7 @@ export type PipelineInput = {
   model: ModelClient;
   puns: PunClient;
   onStage?: (stage: Stage) => Promise<void> | void;
+  onStats?: (stats: Stats) => Promise<void> | void;
   debug?: boolean;
 };
 
@@ -50,6 +51,7 @@ export async function runPipeline(input: PipelineInput): Promise<StoredRecap> {
   // 1 and 2. Stats and candidate signals (code).
   await stage("counting");
   const stats = computeStats(chat, period);
+  await input.onStats?.(stats);
   // A removed member never gets a story: drop what's about them, and take them off the rest.
   const all = findCandidates(chat, stats)
     .filter((c) => !(c.people.length && removed.includes(c.people[0])) && !(c.people.length <= 2 && c.people.some((p) => removed.includes(p))))

@@ -14,22 +14,44 @@ describe("recap", async () => {
   };
   const poll = async (id: string) => {
     for (let i = 0; i < 100; i++) {
-      const body = (await (await call(`/pundora/api/v1/recap/${id}`)).json()) as { status: string; stage?: string; recap?: Record<string, unknown> };
+      const body = (await (await call(`/pundora/api/v1/recap/${id}`)).json()) as {
+        status: string;
+        stage?: string;
+        recap?: Record<string, unknown>;
+        url?: string;
+      };
       if (body.status !== "working") return body;
       await new Promise((r) => setTimeout(r, 20));
     }
     throw new Error("still working");
   };
 
-  it("takes an export, answers 202 with an id, and finishes the recap", async () => {
+  it("takes an export, answers 202 with an id, finishes the recap, and renders it at /pundora/s/:id", async () => {
     const response = await upload(fixture.content, "football.txt", { group_name: "Thursday Five", dials: '{"cheek":1}', debug: "1" });
     expect(response.status).toBe(202);
     const { id } = (await response.json()) as { id: string };
     expect(id).toMatch(/^[A-Za-z0-9_-]{22}$/);
     const done = await poll(id);
     expect(done.status).toBe("done");
+    expect(done.url).toBe(`https://build40for40.com/pundora/s/${id}`);
     expect(done.recap).toMatchObject({ group_name: "Thursday Five", period: { label: "the last eight weeks" } });
     expect((done.recap?.diagnostics as { licence: { cheek: number } }).licence.cheek).toBe(1);
+
+    // Converged seam: the finished RecapJob renders directly in the Card 615 9:16 story player & JSON API
+    const deckRes = await call(`/pundora/api/v1/wrapped/${id}`);
+    expect(deckRes.status).toBe(200);
+    const deck = (await deckRes.json()) as { id: string; meta: { chatTitle: string }; cards: Array<{ type: string }> };
+    expect(deck.id).toBe(id);
+    expect(deck.meta.chatTitle).toBe("Thursday Five");
+    expect(deck.cards.some((c) => c.type === "top_talkers")).toBe(true);
+    expect(deck.cards.some((c) => c.type === "story")).toBe(true);
+
+    const storyRes = await call(`/pundora/s/${id}`);
+    expect(storyRes.status).toBe(200);
+    expect(storyRes.headers.get("content-type")).toContain("text/html");
+    const html = await storyRes.text();
+    expect(html).toContain("Thursday Five");
+    expect(html).toContain("<svg");
   });
 
   it("hands the finished recap to the app as cards, and they publish", async () => {

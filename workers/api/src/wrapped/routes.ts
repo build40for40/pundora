@@ -1,7 +1,9 @@
 import { ImportError } from "../parse.js";
+import type { JobState } from "../recap/job.ts";
 import type { ApiEnv } from "../types.js";
 import { buildDemoDeck } from "./fixtures.js";
 import { chatToWrappedInput } from "./from-chat.js";
+import { recapToWrappedDeck } from "./from-recap.js";
 import { createWrapped } from "./pipeline.js";
 import {
   ClaudePunClient,
@@ -35,9 +37,15 @@ const HTML_HEADERS = {
 
 const defaultMemoryStore = new MemoryRecapStore();
 
+export interface RecapJobNamespaceLike {
+  idFromName(name: string): DurableObjectId;
+  get(id: DurableObjectId): { status(): Promise<JobState | null> };
+}
+
 export interface WrappedEnv extends Partial<Pick<ApiEnv, "ANTHROPIC_API_KEY" | "ANTHROPIC_MODEL" | "ENGINE" | "PUBLIC_BASE">> {
   RECAPS_KV?: KvStoreLike;
   RECAPS?: R2BucketLike;
+  RECAP_JOB?: RecapJobNamespaceLike;
   PUN_API_URL?: string;
   PUBLIC_BASE_URL?: string;
 }
@@ -106,6 +114,27 @@ function extractSingleSegmentId(pathname: string, prefix: string): string | null
   } catch {
     return null;
   }
+}
+
+const RECAP_JOB_ID_PATTERN = /^[A-Za-z0-9_-]{22}$/;
+
+async function resolveDeck(id: string, store: RecapStore, env: WrappedEnv) {
+  const stored = await store.get(id);
+  if (stored) return stored;
+
+  if (env.RECAP_JOB && RECAP_JOB_ID_PATTERN.test(id)) {
+    const state = await env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id)).status();
+    if (state?.status === "done" && state.recap) {
+      return recapToWrappedDeck(
+        id,
+        state.recap,
+        state.stats,
+        new Date(state.createdAt).toISOString(),
+      );
+    }
+  }
+
+  return null;
 }
 
 export async function handleWrappedRequest(
@@ -248,7 +277,7 @@ export async function handleWrappedRequest(
     }
 
     const store = resolveStore(env, deps);
-    const deck = await store.get(id);
+    const deck = await resolveDeck(id, store, env);
     if (!deck) {
       return Response.json({ error: "not_found" }, { status: 404 });
     }
@@ -286,7 +315,7 @@ export async function handleWrappedRequest(
     }
 
     const store = resolveStore(env, deps);
-    const deck = await store.get(id);
+    const deck = await resolveDeck(id, store, env);
     if (!deck) {
       return new Response(renderNotFoundHtml(), {
         status: 404,
