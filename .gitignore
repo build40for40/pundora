@@ -40,3 +40,4 @@ apps/mobile/android/key.properties
 *.jks
 *.keystore
 .rig/
+workers/api/evals/recap/results/

@@ -1,6 +1,7 @@
 import { generatePunWithClaude, ModelUpstreamError } from "./claude.js";
 import { mockPun } from "./mock.js";
 import { handleWraps } from "./wraps.js";
+import { handleRecap } from "./recap/routes.ts";
 import { PROMPT_VERSION } from "./prompt.js";
 import {
   DEFAULT_ANTHROPIC_MODEL,
@@ -238,8 +239,13 @@ export async function handleRequest(
   return jsonResponse({ error: "not_found" }, 404);
 }
 
+export { RecapJob } from "./recap/job.ts";
+
 export default {
   async fetch(request, env): Promise<Response> {
+    const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
+    const recap = await handleRecap(request, path, BASE_PATH, env);
+    if (recap) return recap;
     return handleRequest(request, env);
   },
 } satisfies ExportedHandler<Env>;
