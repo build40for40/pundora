@@ -1,1 +1,5 @@
 ANTHROPIC_API_KEY=
+# The chat recap: "fake" runs it on canned answers (no key, no cost), "claude" calls the model.
+RECAP_MODEL=claude
+# "true" lets a recap upload ask for diagnostics (stats, kept and dropped stories). The recap evals use them.
+RECAP_DEBUG=true

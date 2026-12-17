@@ -1,0 +1,93 @@
+import { MAX_EXPORT_BYTES, UnreadableExport, ingest } from "./ingest.ts";
+import type { Licence } from "./types.ts";
+
+const DIALS = ["appetite", "cheek", "innuendo", "groan", "reach"] as const;
+
+const methodNotAllowed = (allow: string) => Response.json({ error: "method_not_allowed" }, { status: 405, headers: { Allow: allow } });
+
+/**
+ * The chat recap (story engine): POST {base}/recap starts a job, GET {base}/recap/:id reports on it.
+ * Returns null for any other path.
+ */
+export async function handleRecap(request: Request, path: string, base: string, env: Env): Promise<Response | null> {
+  if (path === `${base}/recap`) {
+    if (request.method !== "POST") return methodNotAllowed("POST");
+    return startRecap(request, env);
+  }
+  const job = path.startsWith(`${base}/recap/`) ? path.slice(base.length + "/recap/".length) : null;
+  if (job !== null) {
+    if (request.method !== "GET") return methodNotAllowed("GET");
+    return recapStatus(job, env);
+  }
+  return null;
+}
+
+async function startRecap(request: Request, env: Env): Promise<Response> {
+  if (env.RECAP_MODEL !== "fake" && !env.ANTHROPIC_API_KEY) return Response.json({ error: "not_configured" }, { status: 503 });
+  const tooBig = () => Response.json({ error: "too_large", limit_bytes: MAX_EXPORT_BYTES }, { status: 413 });
+  // A little headroom for the multipart wrapping and the other fields.
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_EXPORT_BYTES + 64 * 1024) return tooBig();
+
+  let form: FormData;
+  try {
+    form = await request.formData();
+  } catch {
+    return Response.json({ error: "expected_multipart" }, { status: 400 });
+  }
+  const file = form.get("file");
+  if (!file || typeof file === "string") return Response.json({ error: "missing_file" }, { status: 400 });
+  if (file.size > MAX_EXPORT_BYTES) return tooBig();
+
+  const dials = parseDials(form.get("dials"));
+  if (dials === null) return Response.json({ error: "bad_dials" }, { status: 400 });
+
+  let ingested: ReturnType<typeof ingest>;
+  try {
+    ingested = ingest(new Uint8Array(await file.arrayBuffer()), file.name);
+  } catch (e) {
+    if (e instanceof UnreadableExport) return Response.json({ error: "unreadable_export" }, { status: 400 });
+    throw e;
+  }
+
+  const groupName = (form.get("group_name") as string | null)?.trim().slice(0, 80) || undefined;
+  const debug = form.get("debug") === "1" && env.RECAP_DEBUG === "true";
+  const id = newId();
+  const stub = env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id));
+  await stub.start({ ingested, groupName, dials, debug });
+  return Response.json({ id }, { status: 202 });
+}
+
+async function recapStatus(id: string, env: Env): Promise<Response> {
+  if (!/^[A-Za-z0-9_-]{22}$/.test(id)) return Response.json({ error: "not_found" }, { status: 404 });
+  const state = await env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id)).status();
+  if (!state) return Response.json({ error: "not_found" }, { status: 404 });
+  return Response.json(
+    { status: state.status, stage: state.stage, recap: state.recap, error: state.error },
+    { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
+  );
+}
+
+/** 128 random bits, base64url: unguessable and unlistable. */
+function newId(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/** Optional `dials` field: JSON with any of the five dials, 0 to 4. Returns null when it's malformed. */
+function parseDials(value: string | File | null): Partial<Licence> | undefined | null {
+  if (value === null || value === "") return undefined;
+  if (typeof value !== "string") return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(value);
+  } catch {
+    return null;
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+  const out: Partial<Licence> = {};
+  for (const [k, v] of Object.entries(parsed)) {
+    if (!(DIALS as readonly string[]).includes(k) || typeof v !== "number" || v < 0 || v > 4) return null;
+    out[k as keyof Licence] = Math.round(v);
+  }
+  return out;
+}

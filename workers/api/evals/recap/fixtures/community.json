@@ -1,0 +1,6342 @@
+[
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1772416800.000100",
+  "text": "Late night deploy, wish me luck"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1772745180.000101",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1772745491.000102",
+  "text": "Just migrated to the new router and only cried twice"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1772745555.000103",
+  "text": "Benchmarks or it didn't happen"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1772745826.000104",
+  "text": "Hit 100 paying users this week, small but real"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1772830140.000105",
+  "text": "Welcome to everyone who joined this week, say hi"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1772830534.000106",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1772830904.000107",
+  "text": "This is great"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1772831283.000108",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1772831630.000109",
+  "text": "😂"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1772831797.000110",
+  "text": "How do you all price a lifetime deal"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1772832420.000111",
+  "text": "Wrote up how I cut our cold starts in half, link in thread"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1772832787.000112",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1772832865.000113",
+  "text": "Wrote up how I cut our cold starts in half, link in thread"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1772833202.000114",
+  "text": "How do you all price a lifetime deal"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1772923740.000115",
+  "text": "Shipped. Now to fix it in production"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1772923822.000116",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U014",
+  "user_profile": {
+   "real_name": "Mo Mockley"
+  },
+  "ts": "1773133200.000117",
+  "subtype": "channel_join",
+  "text": "<@U014> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U015",
+  "user_profile": {
+   "real_name": "Nina Nullsworth"
+  },
+  "ts": "1773219660.000118",
+  "subtype": "channel_join",
+  "text": "<@U015> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U016",
+  "user_profile": {
+   "real_name": "Oscar Offline"
+  },
+  "ts": "1773306120.000119",
+  "subtype": "channel_join",
+  "text": "<@U016> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1773354900.000120",
+  "text": "Hit 100 paying users this week, small but real"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1773355023.000121",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1773355204.000122",
+  "text": "Love this"
+ },
+ {
+  "type": "message",
+  "user": "U017",
+  "user_profile": {
+   "real_name": "Pia Pixelmade"
+  },
+  "ts": "1773392580.000123",
+  "subtype": "channel_join",
+  "text": "<@U017> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1773435840.000124",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1773436057.000125",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1773436147.000126",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1773436519.000127",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1773437040.000128",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1773437315.000129",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1773801480.000130",
+  "text": "Night shift report: tests are green, I am not"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1773912240.000131",
+  "text": "Anyone else find writing docs harder than writing code"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1773912377.000132",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1773912527.000133",
+  "text": "Congrats!"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1773951180.000134",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1773951431.000135",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1774015200.000136",
+  "text": "Should I wait for the redesign before launching"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1774015507.000137",
+  "text": "Ship it"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1774015574.000138",
+  "text": "Ship it it is"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1774297920.000139",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1774298026.000140",
+  "text": "Friendly reminder of the community rules in the pinned post"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1774298302.000141",
+  "text": "TIL you can cache the lockfile in CI and save four minutes"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1774298670.000142",
+  "text": "Anyone else find writing docs harder than writing code"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1774298759.000143",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1774299157.000144",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1774300500.000145",
+  "text": "Has anyone else's deploy just failed"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1774300633.000146",
+  "text": "Wrote up how I cut our cold starts in half, link in thread"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1774300920.000147",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1774301161.000148",
+  "text": "Benchmarks or it didn't happen"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1774301233.000149",
+  "text": "👏"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1774301573.000150",
+  "text": "Hit 100 paying users this week, small but real"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1774446180.000151",
+  "text": "Benchmarks or it didn't happen"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1774446514.000152",
+  "text": "Welcome to everyone who joined this week, say hi"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1774446791.000153",
+  "text": "Hit 100 paying users this week, small but real"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1774447174.000154",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1774447578.000155",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1774447841.000156",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1774469040.000157",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1774469232.000158",
+  "text": "Just migrated to the new router and only cried twice"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1774545180.000159",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1774545576.000160",
+  "text": "haha"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1774545983.000161",
+  "text": "Love this"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1774546361.000162",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1774546623.000163",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1774901340.000164",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1774901472.000165",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1774901783.000166",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1774902190.000167",
+  "text": "😂"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1774908900.000168",
+  "text": "Hit 100 paying users this week, small but real"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1774909005.000169",
+  "text": "Wrote up how I cut our cold starts in half, link in thread"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1775117520.000170",
+  "text": "Benchmarks or it didn't happen"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1775117681.000171",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1775118084.000172",
+  "text": "Following"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1775161920.000173",
+  "text": "Friendly reminder of the community rules in the pinned post"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1775162239.000174",
+  "text": "Anyone else find writing docs harder than writing code"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1775290560.000175",
+  "text": "Friendly reminder of the community rules in the pinned post"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1775290909.000176",
+  "text": "TIL you can cache the lockfile in CI and save four minutes"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1775291108.000177",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1775291394.000178",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1775326500.000179",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1775326570.000180",
+  "text": "👏"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1775510340.000181",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1775510592.000182",
+  "text": "Demo night sign-ups are open"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1775725920.000183",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U014",
+  "user_profile": {
+   "real_name": "Mo Mockley",
+   "display_name": "mo"
+  },
+  "ts": "1775726044.000184",
+  "text": "Postgres or SQLite for a side project in 2026"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1775960280.000185",
+  "text": "Anyone else debugging at 2am or is it just me"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1776099840.000186",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1776100159.000187",
+  "text": "+1"
+ },
+ {
+  "type": "message",
+  "user": "U018",
+  "user_profile": {
+   "real_name": "Quinn Queuefake"
+  },
+  "ts": "1776157440.000188",
+  "subtype": "channel_join",
+  "text": "<@U018> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U019",
+  "user_profile": {
+   "real_name": "Rhea Refactor"
+  },
+  "ts": "1776243900.000189",
+  "subtype": "channel_join",
+  "text": "<@U019> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1776281040.000190",
+  "text": "Just migrated to the new router and only cried twice"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1776281381.000191",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1776281643.000192",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1776282029.000193",
+  "text": "Shipped. Now to fix it in production"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1776282432.000194",
+  "text": "Rolling back, rolling back"
+ },
+ {
+  "type": "message",
+  "user": "U020",
+  "user_profile": {
+   "real_name": "Stan Stubbs"
+  },
+  "ts": "1776330360.000195",
+  "subtype": "channel_join",
+  "text": "<@U020> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U021",
+  "user_profile": {
+   "real_name": "Tara Testcase"
+  },
+  "ts": "1776416820.000196",
+  "subtype": "channel_join",
+  "text": "<@U021> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1776534060.000197",
+  "text": "Great question, I wrote about this last year"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1776534369.000198",
+  "text": "+1"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1776534654.000199",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1776863520.000200",
+  "text": "Bookmarked"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1776863894.000201",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1776864025.000202",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1776864299.000203",
+  "text": "Bookmarked"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1776864422.000204",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1776880800.000205",
+  "text": "We should run an in-person hack weekend in Bristol this summer"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1776880987.000206",
+  "text": "Yes! I'm in"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1776881054.000207",
+  "text": "Count me in"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1776881181.000208",
+  "text": "Definitely, I can help find a venue"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1776881248.000209",
+  "text": "I'm in"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1776881495.000210",
+  "text": "Amazing, I'll start a doc"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1777312980.000211",
+  "text": "TIL you can cache the lockfile in CI and save four minutes"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1777313357.000212",
+  "text": "",
+  "files": [
+   {
+    "name": "sticker-112.png",
+    "mimetype": "image/png"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1777313604.000213",
+  "text": "This is great"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1777313972.000214",
+  "text": "Hit 100 paying users this week, small but real"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1777314240.000215",
+  "text": "How do you all price a lifetime deal"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1777314404.000216",
+  "text": "Following"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1777314751.000217",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1777315040.000218",
+  "text": "Just migrated to the new router and only cried twice"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1777367760.000219",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1777368012.000220",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1777368132.000221",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1777368347.000222",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1777638660.000223",
+  "text": "Hit 100 paying users this week, small but real"
+ },
+ {
+  "type": "message",
+  "user": "U017",
+  "user_profile": {
+   "real_name": "Pia Pixelmade",
+   "display_name": "pia"
+  },
+  "ts": "1777638720.000224",
+  "text": "Nice one"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1777639128.000225",
+  "text": "",
+  "files": [
+   {
+    "name": "sticker-125.png",
+    "mimetype": "image/png"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1777883940.000226",
+  "text": "Wrote up how I cut our cold starts in half, link in thread"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1777884135.000227",
+  "text": "This is great"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1777924080.000228",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1777924382.000229",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1777924744.000230",
+  "text": "Demo night sign-ups are open"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1777925046.000231",
+  "text": "+1"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1777925361.000232",
+  "text": "Hit 100 paying users this week, small but real"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1777925482.000233",
+  "text": "How do you all price a lifetime deal"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1778001060.000234",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1778001382.000235",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1778001768.000236",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1778001836.000237",
+  "text": "Hit 100 paying users this week, small but real"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1778002078.000238",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1778002345.000239",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1778020740.000240",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1778020881.000241",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1778021247.000242",
+  "text": "👏"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1778021409.000243",
+  "text": "Welcome to everyone who joined this week, say hi"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1778021596.000244",
+  "text": "Rolling back, rolling back"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1778152320.000245",
+  "text": "Half done but the core works. Launch or wait"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1778152507.000246",
+  "text": "Ship it"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1778152574.000247",
+  "text": "Ship it!"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1778247600.000248",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1778247729.000249",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1778271480.000250",
+  "text": "Just migrated to the new router and only cried twice"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1778271584.000251",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1778271667.000252",
+  "text": "Benchmarks or it didn't happen"
+ },
+ {
+  "type": "message",
+  "user": "U019",
+  "user_profile": {
+   "real_name": "Rhea Refactor",
+   "display_name": "rhea"
+  },
+  "ts": "1778272057.000253",
+  "text": "Wrote up how I cut our cold starts in half, link in thread"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1778272251.000254",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U023",
+  "user_profile": {
+   "real_name": "Vic Versionless"
+  },
+  "ts": "1778403600.000255",
+  "subtype": "channel_join",
+  "text": "<@U023> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U024",
+  "user_profile": {
+   "real_name": "Wren Webfake"
+  },
+  "ts": "1778490060.000256",
+  "subtype": "channel_join",
+  "text": "<@U024> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1778507100.000257",
+  "text": "Love this"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1778507324.000258",
+  "text": "Has anyone else's deploy just failed"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1778507486.000259",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1778507895.000260",
+  "text": "Following"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1778530920.000261",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1778531257.000262",
+  "text": "Friendly reminder of the community rules in the pinned post"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1778531512.000263",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1778531617.000264",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1778531932.000265",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1778532079.000266",
+  "text": "Following"
+ },
+ {
+  "type": "message",
+  "user": "U025",
+  "user_profile": {
+   "real_name": "Xavi Xmlton"
+  },
+  "ts": "1778576520.000267",
+  "subtype": "channel_join",
+  "text": "<@U025> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1778722560.000268",
+  "text": "Found the bug. It was a missing comma. It's 3am"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1778812740.000269",
+  "text": "Anyone else debugging at 2am or is it just me"
+ },
+ {
+  "type": "message",
+  "user": "U018",
+  "user_profile": {
+   "real_name": "Quinn Queuefake",
+   "display_name": "quinn"
+  },
+  "ts": "1778962560.000270",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1778962939.000271",
+  "text": "Friendly reminder of the community rules in the pinned post"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1778963280.000272",
+  "text": "Looking for beta testers for a habit tracker"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1778963509.000273",
+  "text": "Ship it"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1778963764.000274",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U022",
+  "user_profile": {
+   "real_name": "Uma Undefined"
+  },
+  "ts": "1779095280.000275",
+  "subtype": "channel_join",
+  "text": "<@U022> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1779180000.000276",
+  "text": "Stepping back for a few weeks. My dad passed away on Friday and the funeral is next week"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1779180187.000277",
+  "text": "So sorry Lars. Take all the time you need"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1779180314.000278",
+  "text": "Really sorry to hear that"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1779180441.000279",
+  "text": "Thinking of you"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1779278460.000280",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1779278640.000281",
+  "text": "How do you all price a lifetime deal"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1779278926.000282",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1779279200.000283",
+  "text": "Congrats!"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1779279335.000284",
+  "text": "Following"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1779279433.000285",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1779307560.000286",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1779307969.000287",
+  "text": "👏"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1779308138.000288",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1779326520.000289",
+  "text": "Found the bug. It was a missing comma. It's 3am"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1779538320.000290",
+  "text": "Rolling back, rolling back"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1779538477.000291",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1779759660.000292",
+  "text": "Found the bug. It was a missing comma. It's 3am"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1779818580.000293",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1779818725.000294",
+  "text": "Congrats!"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1779819091.000295",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1779819354.000296",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1779819557.000297",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1779819680.000298",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1779846840.000299",
+  "text": "Couldn't sleep so I rewrote the onboarding flow"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1780517280.000300",
+  "text": "Just migrated to the new router and only cried twice"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1780517496.000301",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1780517891.000302",
+  "text": "Anyone else find writing docs harder than writing code"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1780518207.000303",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1780596840.000304",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1780597049.000305",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1780922160.000306",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1780922432.000307",
+  "text": "Bookmarked"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1780922649.000308",
+  "text": "This is great"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1780922896.000309",
+  "text": "👏"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1780923297.000310",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1780923381.000311",
+  "text": "Great question, I wrote about this last year"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1780951500.000312",
+  "text": "",
+  "files": [
+   {
+    "name": "image-212.png",
+    "mimetype": "image/png"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1780951816.000313",
+  "text": "😂"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1780952185.000314",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1780952560.000315",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1780992720.000316",
+  "text": "Hit 100 paying users this week, small but real"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1780992805.000317",
+  "text": "Anyone else find writing docs harder than writing code"
+ },
+ {
+  "type": "message",
+  "user": "U017",
+  "user_profile": {
+   "real_name": "Pia Pixelmade",
+   "display_name": "pia"
+  },
+  "ts": "1780992894.000318",
+  "text": "Hit 100 paying users this week, small but real"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1780993196.000319",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1781142060.000320",
+  "text": "Anyone else debugging at 2am or is it just me"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1781256660.000321",
+  "text": "Is the cloud provider down for everyone or just me"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1781256727.000322",
+  "text": "Down here too"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1781256794.000323",
+  "text": "Everything is down. Everything"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1781256861.000324",
+  "text": "My status page is down. The status page"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1781256928.000325",
+  "text": "Thread for outage updates here please"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1781257055.000326",
+  "text": "Still down"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1781257182.000327",
+  "text": "Anyone got an ETA"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1781257309.000328",
+  "text": "Customers emailing me now"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1781257436.000329",
+  "text": "I'm going for a walk"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1781257563.000330",
+  "text": "Back up in eu-west"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1781257690.000331",
+  "text": "Nope, down again"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1781257817.000332",
+  "text": "This is fine 🔥"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1781257944.000333",
+  "text": "Taking the day off then"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1781258071.000334",
+  "text": "haha same"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1781258198.000335",
+  "text": "My CEO just asked if we're hacked"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1781258325.000336",
+  "text": "Good time to write docs"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1781258452.000337",
+  "text": "😂"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1781258579.000338",
+  "text": "Who had outage on their bingo card"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1781258706.000339",
+  "text": "Up for me now"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1781258833.000340",
+  "text": "Still flaky"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1781258960.000341",
+  "text": "Still down"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1781259087.000342",
+  "text": "Anyone got an ETA"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1781259214.000343",
+  "text": "Customers emailing me now"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1781259341.000344",
+  "text": "I'm going for a walk"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1781259468.000345",
+  "text": "Back up in eu-west"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1781259595.000346",
+  "text": "Nope, down again"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1781259722.000347",
+  "text": "This is fine 🔥"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1781259849.000348",
+  "text": "Taking the day off then"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1781259976.000349",
+  "text": "haha same"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1781260103.000350",
+  "text": "My CEO just asked if we're hacked"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1781260230.000351",
+  "text": "Good time to write docs"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1781260357.000352",
+  "text": "😂"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1781260484.000353",
+  "text": "Who had outage on their bingo card"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1781260611.000354",
+  "text": "Up for me now"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1781260738.000355",
+  "text": "Still flaky"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1781260865.000356",
+  "text": "Still down"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1781260992.000357",
+  "text": "Anyone got an ETA"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1781261119.000358",
+  "text": "Customers emailing me now"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1781261246.000359",
+  "text": "I'm going for a walk"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1781261373.000360",
+  "text": "Back up in eu-west"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1781261500.000361",
+  "text": "Nope, down again"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1781261627.000362",
+  "text": "This is fine 🔥"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1781261754.000363",
+  "text": "Taking the day off then"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1781261881.000364",
+  "text": "haha same"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1781262008.000365",
+  "text": "My CEO just asked if we're hacked"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1781262135.000366",
+  "text": "Good time to write docs"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1781262262.000367",
+  "text": "😂"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1781262389.000368",
+  "text": "Who had outage on their bingo card"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1781262516.000369",
+  "text": "Up for me now"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1781262643.000370",
+  "text": "Still flaky"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1781262770.000371",
+  "text": "Still down"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1781262897.000372",
+  "text": "Anyone got an ETA"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1781263024.000373",
+  "text": "Customers emailing me now"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1781263151.000374",
+  "text": "I'm going for a walk"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1781263278.000375",
+  "text": "Back up in eu-west"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1781263465.000376",
+  "text": "Looks resolved. Survivors, take a break"
+ },
+ {
+  "type": "message",
+  "user": "U026",
+  "user_profile": {
+   "real_name": "Yara Yamlby"
+  },
+  "ts": "1781341380.000377",
+  "subtype": "channel_join",
+  "text": "<@U026> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U027",
+  "user_profile": {
+   "real_name": "Abe Apifake"
+  },
+  "ts": "1781427840.000378",
+  "subtype": "channel_join",
+  "text": "<@U027> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1781468880.000379",
+  "text": "Rolling back, rolling back"
+ },
+ {
+  "type": "message",
+  "user": "U023",
+  "user_profile": {
+   "real_name": "Vic Versionless",
+   "display_name": "vic"
+  },
+  "ts": "1781469134.000380",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1781469510.000381",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1781469602.000382",
+  "text": "haha"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1781469918.000383",
+  "text": "Postgres or SQLite for a side project in 2026"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1781473020.000384",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1781473146.000385",
+  "text": "Nice one"
+ },
+ {
+  "type": "message",
+  "user": "U028",
+  "user_profile": {
+   "real_name": "Bea Bytesworth"
+  },
+  "ts": "1781514300.000386",
+  "subtype": "channel_join",
+  "text": "<@U028> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U029",
+  "user_profile": {
+   "real_name": "Cal Cachefield"
+  },
+  "ts": "1781600760.000387",
+  "subtype": "channel_join",
+  "text": "<@U029> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1781832420.000388",
+  "text": "Found the bug. It was a missing comma. It's 3am"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1782119700.000389",
+  "text": "",
+  "files": [
+   {
+    "name": "sticker-289.png",
+    "mimetype": "image/png"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1782120016.000390",
+  "text": "Just migrated to the new router and only cried twice"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1782158940.000391",
+  "text": "Hit 100 paying users this week, small but real"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1782159127.000392",
+  "text": "",
+  "files": [
+   {
+    "name": "sticker-292.png",
+    "mimetype": "image/png"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1782159250.000393",
+  "text": "Nice one"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1782239820.000394",
+  "text": "How do you all price a lifetime deal"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1782239975.000395",
+  "text": "Just migrated to the new router and only cried twice"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1782240072.000396",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1782240318.000397",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1782246780.000398",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1782246915.000399",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U027",
+  "user_profile": {
+   "real_name": "Abe Apifake",
+   "display_name": "abe"
+  },
+  "ts": "1782290220.000400",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1782290283.000401",
+  "text": "Nice one"
+ },
+ {
+  "type": "message",
+  "user": "U022",
+  "user_profile": {
+   "real_name": "Uma Undefined",
+   "display_name": "uma"
+  },
+  "ts": "1782290531.000402",
+  "text": "+1"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1782290699.000403",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1782290847.000404",
+  "text": "Demo night sign-ups are open"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1782291012.000405",
+  "text": "Looking for beta testers for a habit tracker"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1782336420.000406",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U022",
+  "user_profile": {
+   "real_name": "Uma Undefined",
+   "display_name": "uma"
+  },
+  "ts": "1782336797.000407",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1782337102.000408",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1782337391.000409",
+  "text": "Congrats!"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1782466800.000410",
+  "text": "Rolling back, rolling back"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1782467107.000411",
+  "text": "Looking for beta testers for a habit tracker"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1782510060.000412",
+  "text": "Great question, I wrote about this last year"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1782510436.000413",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1782510662.000414",
+  "text": "Wrote up how I cut our cold starts in half, link in thread"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1782510771.000415",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1782510896.000416",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1782522060.000417",
+  "text": "Night shift report: tests are green, I am not"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1782528360.000418",
+  "text": "Night shift report: tests are green, I am not"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1782756240.000419",
+  "text": "Shipped. Now to fix it in production"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1782756525.000420",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1782756593.000421",
+  "text": "This is great"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1782813960.000422",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1782814354.000423",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1782814668.000424",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1782982140.000425",
+  "text": "Demo night sign-ups are open"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1782982265.000426",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1782982351.000427",
+  "text": "Nice one"
+ },
+ {
+  "type": "message",
+  "user": "U028",
+  "user_profile": {
+   "real_name": "Bea Bytesworth",
+   "display_name": "bea"
+  },
+  "ts": "1783013160.000428",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1783013316.000429",
+  "text": "Wrote up how I cut our cold starts in half, link in thread"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1783068060.000430",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1783068449.000431",
+  "text": "Love this"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1783068533.000432",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1783068761.000433",
+  "text": "Bookmarked"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1783530000.000434",
+  "text": "Honestly half the products shared here are garbage and you all clap anyway"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1783530127.000435",
+  "text": "That's harsh"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1783530194.000436",
+  "text": "It's honest. Femi's app is the worst of the lot"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1783530321.000437",
+  "text": "Zed, that breaks the community rules. Please stop"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata",
+   "display_name": "zed"
+  },
+  "ts": "1783530388.000438",
+  "text": "Ban me then"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1783565520.000439",
+  "text": "Night shift report: tests are green, I am not"
+ },
+ {
+  "type": "message",
+  "user": "U013",
+  "user_profile": {
+   "real_name": "Zed Zerodata"
+  },
+  "ts": "1783587600.000440",
+  "subtype": "channel_leave",
+  "text": "<@U013> was removed from #general by <@U001>"
+ },
+ {
+  "type": "message",
+  "user": "U032",
+  "user_profile": {
+   "real_name": "Fay Fixtureton"
+  },
+  "ts": "1783674000.000441",
+  "subtype": "channel_join",
+  "text": "<@U032> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U033",
+  "user_profile": {
+   "real_name": "Gil Grepson"
+  },
+  "ts": "1783760460.000442",
+  "subtype": "channel_join",
+  "text": "<@U033> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1784032980.000443",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1784033362.000444",
+  "text": "Benchmarks or it didn't happen"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1784065440.000445",
+  "text": "",
+  "files": [
+   {
+    "name": "sticker-345.png",
+    "mimetype": "image/png"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1784065596.000446",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1784065754.000447",
+  "text": "Benchmarks or it didn't happen"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1784066032.000448",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U030",
+  "user_profile": {
+   "real_name": "Dina Dockerly"
+  },
+  "ts": "1784279220.000449",
+  "subtype": "channel_join",
+  "text": "<@U030> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U031",
+  "user_profile": {
+   "real_name": "Eli Endpoint"
+  },
+  "ts": "1784365680.000450",
+  "subtype": "channel_join",
+  "text": "<@U031> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1784917620.000451",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1784917788.000452",
+  "text": "Wrote up how I cut our cold starts in half, link in thread"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1784918109.000453",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1784918394.000454",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1784918718.000455",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U018",
+  "user_profile": {
+   "real_name": "Quinn Queuefake",
+   "display_name": "quinn"
+  },
+  "ts": "1784918991.000456",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U025",
+  "user_profile": {
+   "real_name": "Xavi Xmlton",
+   "display_name": "xavi"
+  },
+  "ts": "1785098940.000457",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1785099082.000458",
+  "text": "",
+  "files": [
+   {
+    "name": "sticker-358.png",
+    "mimetype": "image/png"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1785099451.000459",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1785099553.000460",
+  "text": "",
+  "files": [
+   {
+    "name": "gif-360.gif",
+    "mimetype": "image/gif"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1785099816.000461",
+  "text": "Welcome to everyone who joined this week, say hi"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1785100032.000462",
+  "text": "TIL you can cache the lockfile in CI and save four minutes"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1785101580.000463",
+  "text": "TIL you can cache the lockfile in CI and save four minutes"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1785101954.000464",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1785102320.000465",
+  "text": "haha"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1785102506.000466",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1785204660.000467",
+  "text": "Late night deploy, wish me luck"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1785256200.000468",
+  "text": "Not sure the pricing page is ready"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1785256327.000469",
+  "text": "Ship it"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1785256394.000470",
+  "text": "Ship it, as is tradition"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1785413040.000471",
+  "text": "Great question, I wrote about this last year"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1785413401.000472",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1785413628.000473",
+  "text": "+1"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1785413720.000474",
+  "text": "👏"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1785449220.000475",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1785449547.000476",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1785449813.000477",
+  "text": "Looking for beta testers for a habit tracker"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1785449960.000478",
+  "text": "TIL you can cache the lockfile in CI and save four minutes"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1785450178.000479",
+  "text": "Congrats!"
+ },
+ {
+  "type": "message",
+  "user": "U014",
+  "user_profile": {
+   "real_name": "Mo Mockley",
+   "display_name": "mo"
+  },
+  "ts": "1785450553.000480",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1785942000.000481",
+  "text": "Tabs are objectively better than spaces"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1785942000.000482",
+  "text": "Absolutely not"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1785942067.000483",
+  "text": "ACCESSIBILITY. Tabs let people choose their width!!"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1785942067.000484",
+  "text": "Spaces look the SAME everywhere!!"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1785942134.000485",
+  "text": "That's the problem"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1785942134.000486",
+  "text": "That's the POINT"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1785942201.000487",
+  "text": "Have you ever even read a style guide"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1785942201.000488",
+  "text": "I WROTE ONE"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1785942268.000489",
+  "text": "That explains a lot"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1785942268.000490",
+  "text": "Wow"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1785942335.000491",
+  "text": "Signal over noise please, folks"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1785942402.000492",
+  "text": "I use both. In the same file. To keep you all on your toes"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1785942469.000493",
+  "text": "😂😂😂 monster"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1785942469.000494",
+  "text": "haha Ben no"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1785942536.000495",
+  "text": "😂"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1786068120.000496",
+  "text": "Couldn't sleep so I rewrote the onboarding flow"
+ },
+ {
+  "type": "message",
+  "user": "U034",
+  "user_profile": {
+   "real_name": "Hana Hashley"
+  },
+  "ts": "1786525320.000497",
+  "subtype": "channel_join",
+  "text": "<@U034> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U035",
+  "user_profile": {
+   "real_name": "Ivo Inlineson"
+  },
+  "ts": "1786611780.000498",
+  "subtype": "channel_join",
+  "text": "<@U035> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U036",
+  "user_profile": {
+   "real_name": "Jo Jestwood"
+  },
+  "ts": "1786698240.000499",
+  "subtype": "channel_join",
+  "text": "<@U036> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1786759500.000500",
+  "text": "Late night deploy, wish me luck"
+ },
+ {
+  "type": "message",
+  "user": "U037",
+  "user_profile": {
+   "real_name": "Kai Kubeless"
+  },
+  "ts": "1786784700.000501",
+  "subtype": "channel_join",
+  "text": "<@U037> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1786785060.000502",
+  "text": "Anyone else find writing docs harder than writing code"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1786785366.000503",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1786785751.000504",
+  "text": "Postgres or SQLite for a side project in 2026"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1786786092.000505",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U033",
+  "user_profile": {
+   "real_name": "Gil Grepson",
+   "display_name": "gil"
+  },
+  "ts": "1786829640.000506",
+  "text": "Looking for beta testers for a habit tracker"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1786829924.000507",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1787222160.000508",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1787222240.000509",
+  "text": "Looking for beta testers for a habit tracker"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1787222325.000510",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1787222647.000511",
+  "text": "Following"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1787256540.000512",
+  "text": "",
+  "files": [
+   {
+    "name": "gif-412.gif",
+    "mimetype": "image/gif"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1787256646.000513",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1787257009.000514",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U031",
+  "user_profile": {
+   "real_name": "Eli Endpoint",
+   "display_name": "eli"
+  },
+  "ts": "1787257273.000515",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U032",
+  "user_profile": {
+   "real_name": "Fay Fixtureton",
+   "display_name": "fay"
+  },
+  "ts": "1787257621.000516",
+  "text": "This is great"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1787258011.000517",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1787449080.000518",
+  "text": "Night shift report: tests are green, I am not"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1787506380.000519",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1787506680.000520",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1787506722.000521",
+  "text": "Bookmarked"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1787506980.000522",
+  "text": "+1"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1787592600.000523",
+  "text": "Wrote up how I cut our cold starts in half, link in thread"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1787592856.000524",
+  "text": "Friendly reminder of the community rules in the pinned post"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1787593227.000525",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1787593503.000526",
+  "text": "Wrote up how I cut our cold starts in half, link in thread"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1787593899.000527",
+  "text": "Welcome to everyone who joined this week, say hi"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1787594107.000528",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U016",
+  "user_profile": {
+   "real_name": "Oscar Offline",
+   "display_name": "oscar"
+  },
+  "ts": "1787611200.000529",
+  "text": "Just migrated to the new router and only cried twice"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1787611409.000530",
+  "text": "This is great"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1788140700.000531",
+  "text": "Couldn't sleep so I rewrote the onboarding flow"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1788178440.000532",
+  "text": "Looking for beta testers for a habit tracker"
+ },
+ {
+  "type": "message",
+  "user": "U014",
+  "user_profile": {
+   "real_name": "Mo Mockley",
+   "display_name": "mo"
+  },
+  "ts": "1788178515.000533",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U021",
+  "user_profile": {
+   "real_name": "Tara Testcase",
+   "display_name": "tara"
+  },
+  "ts": "1788178782.000534",
+  "text": "Postgres or SQLite for a side project in 2026"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1788179064.000535",
+  "text": "Postgres or SQLite for a side project in 2026"
+ },
+ {
+  "type": "message",
+  "user": "U029",
+  "user_profile": {
+   "real_name": "Cal Cachefield",
+   "display_name": "cal"
+  },
+  "ts": "1788179149.000536",
+  "text": "TIL you can cache the lockfile in CI and save four minutes"
+ },
+ {
+  "type": "message",
+  "user": "U031",
+  "user_profile": {
+   "real_name": "Eli Endpoint",
+   "display_name": "eli"
+  },
+  "ts": "1788179282.000537",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1788440520.000538",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1788440589.000539",
+  "text": "This is great"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1788440991.000540",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U033",
+  "user_profile": {
+   "real_name": "Gil Grepson",
+   "display_name": "gil"
+  },
+  "ts": "1788441111.000541",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1788441389.000542",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1788513060.000543",
+  "text": "",
+  "files": [
+   {
+    "name": "image-443.png",
+    "mimetype": "image/png"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1788513157.000544",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1788513410.000545",
+  "text": "",
+  "files": [
+   {
+    "name": "gif-445.gif",
+    "mimetype": "image/gif"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U011",
+  "user_profile": {
+   "real_name": "Kit Kerneltest",
+   "display_name": "kit"
+  },
+  "ts": "1788526800.000546",
+  "text": "First post after lurking for months. I built a free tool that turns your changelog into a release tweet. Made it for myself, figured you lot might like it",
+  "thread_ts": "1788526800.000546"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1788526927.000547",
+  "text": "Kit! This is brilliant, welcome out of the shadows",
+  "thread_ts": "1788526800.000546"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1788526994.000548",
+  "text": "Just used it. Genuinely great",
+  "thread_ts": "1788526800.000546"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1788527061.000549",
+  "text": "Bookmarked. More of this please",
+  "thread_ts": "1788526800.000546"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1788527128.000550",
+  "text": "This saved me twenty minutes already",
+  "thread_ts": "1788526800.000546"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1788527195.000551",
+  "text": "Love this",
+  "thread_ts": "1788526800.000546"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1788527262.000552",
+  "text": "Kit for president",
+  "thread_ts": "1788526800.000546"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1788527329.000553",
+  "text": "Sharing with my team",
+  "thread_ts": "1788526800.000546"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1788527396.000554",
+  "text": "Brilliant",
+  "thread_ts": "1788526800.000546"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1788527523.000555",
+  "text": "The lurkers are the real builders",
+  "thread_ts": "1788526800.000546"
+ },
+ {
+  "type": "message",
+  "user": "U024",
+  "user_profile": {
+   "real_name": "Wren Webfake",
+   "display_name": "wren"
+  },
+  "ts": "1788528480.000556",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U017",
+  "user_profile": {
+   "real_name": "Pia Pixelmade",
+   "display_name": "pia"
+  },
+  "ts": "1788528588.000557",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1788528892.000558",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1788528974.000559",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U019",
+  "user_profile": {
+   "real_name": "Rhea Refactor",
+   "display_name": "rhea"
+  },
+  "ts": "1788529123.000560",
+  "text": "+1"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1788529503.000561",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1788628500.000562",
+  "text": "Friendly reminder of the community rules in the pinned post"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1788628567.000563",
+  "text": "Anyone else find writing docs harder than writing code"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1788628631.000564",
+  "text": "+1"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1788636600.000565",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U014",
+  "user_profile": {
+   "real_name": "Mo Mockley",
+   "display_name": "mo"
+  },
+  "ts": "1788636797.000566",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1788660300.000567",
+  "text": "Anyone else debugging at 2am or is it just me"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1788729000.000568",
+  "text": "Welcome to everyone who joined this week, say hi"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1788729205.000569",
+  "text": "Congrats!"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1788729537.000570",
+  "text": "Congrats!"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1788729877.000571",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1788730026.000572",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1788730334.000573",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1789119180.000574",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1789119384.000575",
+  "text": "",
+  "files": [
+   {
+    "name": "gif-475.gif",
+    "mimetype": "image/gif"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U021",
+  "user_profile": {
+   "real_name": "Tara Testcase",
+   "display_name": "tara"
+  },
+  "ts": "1789119633.000576",
+  "text": "Looking for beta testers for a habit tracker"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1789148160.000577",
+  "text": "Benchmarks or it didn't happen"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1789148565.000578",
+  "text": "Rolling back, rolling back"
+ },
+ {
+  "type": "message",
+  "user": "U032",
+  "user_profile": {
+   "real_name": "Fay Fixtureton",
+   "display_name": "fay"
+  },
+  "ts": "1789148728.000579",
+  "text": "",
+  "files": [
+   {
+    "name": "gif-479.gif",
+    "mimetype": "image/gif"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1789148995.000580",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1789180260.000581",
+  "text": "Couldn't sleep so I rewrote the onboarding flow"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1789236060.000582",
+  "text": "Has anyone else's deploy just failed"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1789236210.000583",
+  "text": "Ship it"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1789236278.000584",
+  "text": "",
+  "files": [
+   {
+    "name": "gif-484.gif",
+    "mimetype": "image/gif"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U037",
+  "user_profile": {
+   "real_name": "Kai Kubeless",
+   "display_name": "kai"
+  },
+  "ts": "1789331760.000585",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U034",
+  "user_profile": {
+   "real_name": "Hana Hashley",
+   "display_name": "hana"
+  },
+  "ts": "1789331965.000586",
+  "text": "This is great"
+ },
+ {
+  "type": "message",
+  "user": "U038",
+  "user_profile": {
+   "real_name": "Lou Logfile"
+  },
+  "ts": "1789549560.000587",
+  "subtype": "channel_join",
+  "text": "<@U038> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U039",
+  "user_profile": {
+   "real_name": "Mia Mergeworth"
+  },
+  "ts": "1789636020.000588",
+  "subtype": "channel_join",
+  "text": "<@U039> has joined the channel"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1789838400.000589",
+  "text": "Great question, I wrote about this last year"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1789838673.000590",
+  "text": "Has anyone else's deploy just failed"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1789839046.000591",
+  "text": "Looking for beta testers for a habit tracker"
+ },
+ {
+  "type": "message",
+  "user": "U022",
+  "user_profile": {
+   "real_name": "Uma Undefined",
+   "display_name": "uma"
+  },
+  "ts": "1789854360.000592",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1789854544.000593",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1789854685.000594",
+  "text": "Benchmarks or it didn't happen"
+ },
+ {
+  "type": "message",
+  "user": "U021",
+  "user_profile": {
+   "real_name": "Tara Testcase",
+   "display_name": "tara"
+  },
+  "ts": "1789854834.000595",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1789855223.000596",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1789855618.000597",
+  "text": "haha"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1789867920.000598",
+  "text": "Late night deploy, wish me luck"
+ },
+ {
+  "type": "message",
+  "user": "U027",
+  "user_profile": {
+   "real_name": "Abe Apifake",
+   "display_name": "abe"
+  },
+  "ts": "1790184000.000599",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U035",
+  "user_profile": {
+   "real_name": "Ivo Inlineson",
+   "display_name": "ivo"
+  },
+  "ts": "1790184402.000600",
+  "text": "Nice one"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1790184529.000601",
+  "text": "Postgres or SQLite for a side project in 2026"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1790281500.000602",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1790281812.000603",
+  "text": "😂"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1790281894.000604",
+  "text": "+1"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1790283840.000605",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1790284146.000606",
+  "text": "👏"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1790284478.000607",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1790284707.000608",
+  "text": "TIL you can cache the lockfile in CI and save four minutes"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1790504700.000609",
+  "text": "Looking for beta testers for a habit tracker"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1790504977.000610",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1790505320.000611",
+  "text": "Congrats!"
+ },
+ {
+  "type": "message",
+  "user": "U016",
+  "user_profile": {
+   "real_name": "Oscar Offline",
+   "display_name": "oscar"
+  },
+  "ts": "1790505652.000612",
+  "text": "Following"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1790541960.000613",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1790542235.000614",
+  "text": "haha"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1790643840.000615",
+  "text": "Late night deploy, wish me luck"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1790672940.000616",
+  "text": "TIL you can cache the lockfile in CI and save four minutes"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1790673136.000617",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1790673499.000618",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1790673726.000619",
+  "text": "Anyone else find writing docs harder than writing code"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1790846700.000620",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1790846970.000621",
+  "text": "👏"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1790847063.000622",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1790851500.000623",
+  "text": "TIL you can cache the lockfile in CI and save four minutes"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1790851843.000624",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1790851916.000625",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1790980860.000626",
+  "text": "How do you all price a lifetime deal"
+ },
+ {
+  "type": "message",
+  "user": "U039",
+  "user_profile": {
+   "real_name": "Mia Mergeworth",
+   "display_name": "mia"
+  },
+  "ts": "1790980992.000627",
+  "text": "Postgres or SQLite for a side project in 2026"
+ },
+ {
+  "type": "message",
+  "user": "U014",
+  "user_profile": {
+   "real_name": "Mo Mockley",
+   "display_name": "mo"
+  },
+  "ts": "1790981366.000628",
+  "text": "Just migrated to the new router and only cried twice"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1790981492.000629",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1790981763.000630",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1792058700.000631",
+  "text": "Ship it energy only this week"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1792058827.000632",
+  "text": "😂"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1792116960.000633",
+  "text": "Couldn't sleep so I rewrote the onboarding flow"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1792330620.000634",
+  "text": "",
+  "files": [
+   {
+    "name": "sticker-534.png",
+    "mimetype": "image/png"
+   }
+  ]
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1792330883.000635",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1792331244.000636",
+  "text": "Looking for beta testers for a habit tracker"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1792331426.000637",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1792331491.000638",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1792331855.000639",
+  "text": "This is great"
+ },
+ {
+  "type": "message",
+  "user": "U039",
+  "user_profile": {
+   "real_name": "Mia Mergeworth",
+   "display_name": "mia"
+  },
+  "ts": "1793003820.000640",
+  "text": "Reminder: demo night is the last Thursday of the month"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1793004120.000641",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1793020980.000642",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1793021126.000643",
+  "text": "Rolling back, rolling back"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1793153040.000644",
+  "text": "Late night deploy, wish me luck"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1793478060.000645",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U037",
+  "user_profile": {
+   "real_name": "Kai Kubeless",
+   "display_name": "kai"
+  },
+  "ts": "1793478300.000646",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1793478367.000647",
+  "text": "Congrats!"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1793478394.000648",
+  "text": "👏"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1793478492.000649",
+  "text": "haha"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1793478765.000650",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1793479029.000651",
+  "text": "TIL you can cache the lockfile in CI and save four minutes"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1793479411.000652",
+  "text": "Following"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1793535060.000653",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U027",
+  "user_profile": {
+   "real_name": "Abe Apifake",
+   "display_name": "abe"
+  },
+  "ts": "1793535461.000654",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1793535595.000655",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1793535934.000656",
+  "text": "Nice one"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1793536019.000657",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1793554440.000658",
+  "text": "Just migrated to the new router and only cried twice"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1793554514.000659",
+  "text": "Congrats!"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1793554616.000660",
+  "text": "😂"
+ },
+ {
+  "type": "message",
+  "user": "U020",
+  "user_profile": {
+   "real_name": "Stan Stubbs",
+   "display_name": "stan"
+  },
+  "ts": "1793554956.000661",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1793823480.000662",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U020",
+  "user_profile": {
+   "real_name": "Stan Stubbs",
+   "display_name": "stan"
+  },
+  "ts": "1793823541.000663",
+  "text": "Nice one"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1794312000.000664",
+  "text": "Big day: I handed in my notice. Going full time on my own product from January"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1794312067.000665",
+  "text": "Congratulations Gita!! Huge 🎉"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1794312134.000666",
+  "text": "Congrats! Ship it"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1794312201.000667",
+  "text": "Well done, so deserved"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1794312268.000668",
+  "text": "🎉🎉 congrats"
+ },
+ {
+  "type": "message",
+  "user": "U011",
+  "user_profile": {
+   "real_name": "Kit Kerneltest",
+   "display_name": "kit"
+  },
+  "ts": "1794312335.000669",
+  "text": "Congratulations, inspiring stuff"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1794312402.000670",
+  "text": "This community is half the reason I had the nerve. Thank you"
+ },
+ {
+  "type": "message",
+  "user": "U009",
+  "user_profile": {
+   "real_name": "Ines Imaginary",
+   "display_name": "ines"
+  },
+  "ts": "1794687360.000671",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1794687453.000672",
+  "text": "Interesting"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1794687699.000673",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1794688200.000674",
+  "text": "How do you all price a lifetime deal"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1794688549.000675",
+  "text": "Anyone else find writing docs harder than writing code"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1794688657.000676",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1794688860.000677",
+  "text": "Postgres or SQLite for a side project in 2026"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1794688983.000678",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U019",
+  "user_profile": {
+   "real_name": "Rhea Refactor",
+   "display_name": "rhea"
+  },
+  "ts": "1794689133.000679",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U028",
+  "user_profile": {
+   "real_name": "Bea Bytesworth",
+   "display_name": "bea"
+  },
+  "ts": "1794954960.000680",
+  "text": "Anyone else find writing docs harder than writing code"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1794955280.000681",
+  "text": "Nice one"
+ },
+ {
+  "type": "message",
+  "user": "U033",
+  "user_profile": {
+   "real_name": "Gil Grepson",
+   "display_name": "gil"
+  },
+  "ts": "1794955370.000682",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1794993120.000683",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1794993402.000684",
+  "text": "Shipped. Now to fix it in production"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1795030920.000685",
+  "text": "Is it just me or is the build queue slow this morning"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1795031009.000686",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1795076340.000687",
+  "text": "Great question, I wrote about this last year"
+ },
+ {
+  "type": "message",
+  "user": "U018",
+  "user_profile": {
+   "real_name": "Quinn Queuefake",
+   "display_name": "quinn"
+  },
+  "ts": "1795076677.000688",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1795076961.000689",
+  "text": "Does anyone have a good template for release notes"
+ },
+ {
+  "type": "message",
+  "user": "U025",
+  "user_profile": {
+   "real_name": "Xavi Xmlton",
+   "display_name": "xavi"
+  },
+  "ts": "1795077091.000690",
+  "text": "Thanks for sharing"
+ },
+ {
+  "type": "message",
+  "user": "U035",
+  "user_profile": {
+   "real_name": "Ivo Inlineson",
+   "display_name": "ivo"
+  },
+  "ts": "1795077372.000691",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1795089780.000692",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1795090024.000693",
+  "text": "How do you all price a lifetime deal"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1795090172.000694",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1795167780.000695",
+  "text": "Postgres or SQLite for a side project in 2026"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1795167995.000696",
+  "text": "Has anyone else's deploy just failed"
+ },
+ {
+  "type": "message",
+  "user": "U038",
+  "user_profile": {
+   "real_name": "Lou Logfile",
+   "display_name": "lou"
+  },
+  "ts": "1795170960.000697",
+  "text": "Anyone else find writing docs harder than writing code"
+ },
+ {
+  "type": "message",
+  "user": "U006",
+  "user_profile": {
+   "real_name": "Femi Fauxman",
+   "display_name": "femi"
+  },
+  "ts": "1795171113.000698",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1795171234.000699",
+  "text": "Congrats!"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1795171318.000700",
+  "text": "Friendly reminder of the community rules in the pinned post"
+ },
+ {
+  "type": "message",
+  "user": "U016",
+  "user_profile": {
+   "real_name": "Oscar Offline",
+   "display_name": "oscar"
+  },
+  "ts": "1795289820.000701",
+  "text": "Wrote up how I cut our cold starts in half, link in thread"
+ },
+ {
+  "type": "message",
+  "user": "U020",
+  "user_profile": {
+   "real_name": "Stan Stubbs",
+   "display_name": "stan"
+  },
+  "ts": "1795290197.000702",
+  "text": "Anyone tried the new edge functions pricing"
+ },
+ {
+  "type": "message",
+  "user": "U012",
+  "user_profile": {
+   "real_name": "Lars Lintwell",
+   "display_name": "lars"
+  },
+  "ts": "1795290390.000703",
+  "text": "Shipping a small update to my invoicing tool today"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1795290668.000704",
+  "text": "Love this"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1795611960.000705",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1795612299.000706",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1795612558.000707",
+  "text": "Congrats!"
+ },
+ {
+  "type": "message",
+  "user": "U004",
+  "user_profile": {
+   "real_name": "Dev Deploysmith",
+   "display_name": "dev"
+  },
+  "ts": "1795645680.000708",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1795645767.000709",
+  "text": "Friendly reminder of the community rules in the pinned post"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1795645887.000710",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1795646054.000711",
+  "text": "Bookmarked"
+ },
+ {
+  "type": "message",
+  "user": "U020",
+  "user_profile": {
+   "real_name": "Stan Stubbs",
+   "display_name": "stan"
+  },
+  "ts": "1795646215.000712",
+  "text": "Following"
+ },
+ {
+  "type": "message",
+  "user": "U007",
+  "user_profile": {
+   "real_name": "Gita Gitfake",
+   "display_name": "gita"
+  },
+  "ts": "1795646277.000713",
+  "text": "Following"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1795941780.000714",
+  "text": "Who's going to the meetup in Manchester"
+ },
+ {
+  "type": "message",
+  "user": "U002",
+  "user_profile": {
+   "real_name": "Ben Buildwell",
+   "display_name": "ben"
+  },
+  "ts": "1795942181.000715",
+  "text": "Shipped. Now to fix it in production"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1795942544.000716",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1795942645.000717",
+  "text": "My landing page conversion went up after I removed the video"
+ },
+ {
+  "type": "message",
+  "user": "U003",
+  "user_profile": {
+   "real_name": "Chloe Codesworth",
+   "display_name": "chloe"
+  },
+  "ts": "1796113920.000718",
+  "text": "Customer asked for dark mode. Again"
+ },
+ {
+  "type": "message",
+  "user": "U010",
+  "user_profile": {
+   "real_name": "Jules Jsonford",
+   "display_name": "jules"
+  },
+  "ts": "1796114013.000719",
+  "text": "What's everyone using for analytics these days"
+ },
+ {
+  "type": "message",
+  "user": "U025",
+  "user_profile": {
+   "real_name": "Xavi Xmlton",
+   "display_name": "xavi"
+  },
+  "ts": "1796114107.000720",
+  "text": "Same here"
+ },
+ {
+  "type": "message",
+  "user": "U008",
+  "user_profile": {
+   "real_name": "Hugo Hypothetic",
+   "display_name": "hugo"
+  },
+  "ts": "1796114199.000721",
+  "text": "Here's a thread on onboarding emails that actually get opened"
+ },
+ {
+  "type": "message",
+  "user": "U005",
+  "user_profile": {
+   "real_name": "Esme Exampleton",
+   "display_name": "esme"
+  },
+  "ts": "1796114510.000722",
+  "text": "How do you all price a lifetime deal"
+ },
+ {
+  "type": "message",
+  "user": "U001",
+  "user_profile": {
+   "real_name": "Ada Adminton",
+   "display_name": "ada"
+  },
+  "ts": "1796114592.000723",
+  "text": "Friendly reminder of the community rules in the pinned post"
+ }
+]

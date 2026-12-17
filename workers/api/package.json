@@ -7,17 +7,26 @@
   "scripts": {
     "dev": "pnpm wrangler dev",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "types": "wrangler types --env-interface Env",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p evals/recap",
+    "types": "wrangler types --env-interface Env --strict-vars false",
     "eval": "tsx evals/run.ts",
     "eval:grade": "tsx evals/grade-server.ts",
-    "wrangler": "env -u CLOUDFLARE_API_KEY -u CLOUDFLARE_EMAIL wrangler --profile 40for40"
+    "wrangler": "env -u CLOUDFLARE_API_KEY -u CLOUDFLARE_EMAIL wrangler --profile 40for40",
+    "eval:recap": "node evals/recap/run.ts",
+    "eval:recap:fixtures": "node evals/recap/fixtures/build.ts"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.6.0",
+    "@types/node": "^24.19.5",
     "tsx": "^4.19.3",
     "typescript": "^7.0.2",
     "vitest": "^5.1.0",
     "wrangler": "^4.158.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "fflate": "^0.8.4",
+    "whatsapp-chat-parser": "^4.0.2",
+    "zod": "^4.6.7"
   }
 }
