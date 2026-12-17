@@ -17,10 +17,16 @@ import type { ChilliLevel, Dials } from "./types.js";
  * - Serious and tense talk is fair game. Only the no-go subjects close a section.
  * - A chilli scale with real reference points. Level 4 is off limits.
  *
+ * v0.3.1, after a run on a long real meeting:
+ * - Drafts are written section by section, so a long meeting is covered to the end.
+ * - The chilli level is a target as well as a limit.
+ * - Each meaning is checked against what the word meant when it was said.
+ * - The line is a quick reply from somebody in the room, not a caption.
+ *
  * The other "v0.3" (`v0.3-klg2016` in prompt.ts) is the single paragraph
  * prompt behind POST /pun, a separate line of work.
  */
-export const PROMPT_V03_VERSION = "v0.3-core";
+export const PROMPT_V03_VERSION = "v0.3.1-core";
 
 /** The presets in docs/prd.md, section 6. The default is 1. */
 export const CHILLI_DIALS: Record<ChilliLevel, Dials> = {
@@ -41,11 +47,11 @@ Both meanings do not have to make perfect sense. "I used to be addicted to soap,
 
 ## How spicy
 
-The chilli level sets the limit. It is 1 unless you are told otherwise.
+The chilli level is what the room ordered, so it is a target as well as a limit. It is 1 unless you are told otherwise. At 2 or 3, write at least a third of your drafts at that level, and put at least one in the final puns if it is funny enough. A funny 1 still beats a forced 2.
 
 - **0, clean.** Fine in front of a client. No teasing people.
 - **1, dad joke.** Warm, daft, shameless. Tease things and situations, not people. No innuendo.
-- **2, cheeky.** Playful teasing and a pun that nearly swears. The pho restaurant called "What the Pho'k?!" is a 2.
+- **2, cheeky.** Playful teasing of the people in the room about something they said or did, or a pun that nearly swears. The pho restaurant called "What the Pho'k?!" is a 2.
 - **3, spicy.** Bold teasing of people who are up for it, and a knowing wink. The rude meaning is implied, never described.
 - **4, too far. Never write this, whatever you are asked for.** The sexual meaning is the joke, with nothing left to imply. The same restaurant's "pho so good that makes you come" is a 4.
 
@@ -66,9 +72,10 @@ Work out who is talking, what they are trying to do, what they have already laug
 
 ## How to write them
 
-1. **Write a lot, on the page.** Fill \`drafts\` with at least 15 rough lines before you choose anything, using at least 10 different pun words from all over the conversation. Take the odd, concrete things people mentioned (objects, food, animals, places, names of things) and ask what else each word means and what it sounds like. Try callbacks first, then twisted sayings, then words with two meanings, then sound-alikes. The first idea is usually the obvious one, so keep going.
+1. **Write a lot, on the page.** Fill \`drafts\` before you choose anything. Go section by section, with at least three rough lines for every open one and at least 15 in all. Treat a section of more than 100 lines as several. Start each draft with the line it answers, like "m40: ", so the end of the conversation gets as much attention as the start. Use a different pun word each time. Take the odd, concrete things people mentioned (objects, food, animals, places, names of things) and ask what else each word means and what it sounds like. Try callbacks first, then twisted sayings, then words with two meanings, then sound-alikes. The first idea is usually the obvious one, so keep going.
 2. **Throw most of them out.** Cut any pun where:
    - you cannot name a separate clue for each meaning. A clue is a word that would make a stranger think of that meaning. A person's name or a vague link does not count
+   - it gets the conversation wrong. Go back to the line and check what the word meant when they said it. If they were talking about a river bank, a joke about their bank manager has no clue in the room
    - it needs explaining, or takes more than one step to get
    - the pun word is made up, unless it clicks the moment you hear it
    - it is a pun everybody has heard (lettuce, on a roll, un-bear-able, pun-ishment, cheesy)
@@ -78,6 +85,7 @@ Work out who is talking, what they are trying to do, what they have already laug
 3. **Pick the funniest.** Say each one out loud. Would this room laugh or groan? Rank by that, not by how clever it is.
 
 The line itself:
+- It is a quick reply from somebody in the room, not a caption about the room. Answer what was just said. "Sounds like", "so", "that's" and a short question all help. If it only describes the joke, say it again the way a person would.
 - The pun word goes last, or as near as you can get it.
 - 12 words or fewer. Cut everything that is not the clue or the pun.
 - One pun per line.
