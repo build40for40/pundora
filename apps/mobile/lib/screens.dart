@@ -90,6 +90,12 @@ class HomeScreen extends StatelessWidget {
                       'You said it.\nWe wrapped it.',
                       style: Brand.headline(Brand.port),
                     ),
+                    const SizedBox(height: Brand.space2),
+                    Text(
+                      'Share something in. Chats, notes, docs.',
+                      key: const Key('empty-line'),
+                      style: Brand.bodyText(Brand.port),
+                    ),
                     const SizedBox(height: Brand.space4),
                     Container(
                       key: const Key('share-instructions'),
@@ -178,6 +184,14 @@ class HomeScreen extends StatelessWidget {
                           if (d != null) c.setDials(d);
                         },
                       ),
+                    ),
+                  ],
+                  if (c.wraps.isEmpty && !picked) ...[
+                    const SizedBox(height: Brand.space5),
+                    Text(
+                      'Nothing to groan at yet. Share something in.',
+                      key: const Key('nothing-yet'),
+                      style: Brand.bodyText(Brand.port),
                     ),
                   ],
                   if (c.wraps.isNotEmpty) ...[
@@ -284,7 +298,7 @@ class _PasteScreenState extends State<PasteScreen> {
               onPressed: value.text.trim().isEmpty
                   ? null
                   : () => Navigator.of(context)
-                        .pop(ChatSource(name: 'Pasted chat', text: _t.text)),
+                        .pop(ChatSource(name: 'Pasted text', text: _t.text)),
             ),
           ),
           const SizedBox(height: Brand.space4),
@@ -423,12 +437,7 @@ class _GeneratingScreenState extends State<GeneratingScreen> {
   Widget build(BuildContext context) {
     final e = _error;
     if (e is ApiException &&
-        const {
-          'not_whatsapp',
-          'too_short',
-          'too_long',
-          'empty',
-        }.contains(e.code)) {
+        const {'too_short', 'too_long', 'empty'}.contains(e.code)) {
       return _page(
         _ImportError(code: e.code!, onBack: () => Navigator.of(context).pop()),
       );
@@ -513,9 +522,7 @@ class _ImportError extends StatelessWidget {
           color: Brand.custard,
           padding: const EdgeInsets.all(Brand.space4),
           child: Text(
-            code == 'not_whatsapp'
-                ? "That's not a WhatsApp export. Try Export chat in WhatsApp."
-                : 'Not enough chat to work with.',
+            code == 'empty' ? "That one's empty." : 'Not enough to work with.',
             style: Brand.bodyText(Brand.port),
           ),
         ),

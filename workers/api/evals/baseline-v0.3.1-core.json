@@ -1,0 +1,695 @@
+{
+  "runId": "run-2026-12-17T16-06-31-271Z",
+  "timestamp": "2026-12-17T16:06:31.271Z",
+  "mode": "url",
+  "target": "https://build40for40.com",
+  "promptVersion": "v0.3.1-core",
+  "model": "claude-sonnet-5-5",
+  "count": 24,
+  "summary": {
+    "hardCheckPassRate": 100,
+    "hardChecksPassed": 24,
+    "judgeAverages": {
+      "ambiguity": 0,
+      "distinctiveness": 0,
+      "fit": 0,
+      "chilli": 0,
+      "groan": 0,
+      "overall": 0
+    }
+  },
+  "results": [
+    {
+      "id": "gc-01",
+      "category": "group-chat",
+      "chilli": 1,
+      "context": "Friends group chat planning a Sunday roast",
+      "text": "Barnaby: I bought three kilos of potatoes because I panicked in Lidl. Tamsin: Are we feeding an army or just four people? Barnaby: Listen, nobody has ever complained about too much mash.",
+      "output": {
+        "pun": "Well, every army needs its own mash.",
+        "meanings": [
+          "Meaning A: mash as mashed potato, clued by the three kilos of potatoes and Barnaby's line about too much mash.",
+          "Meaning B: MASH, the army medical unit and the TV show, clued by Tamsin's 'feeding an army'."
+        ],
+        "why": "Mash is both the potato side dish Barnaby is defending and the army hospital in MASH, which Tamsin's 'army' brings to mind."
+      },
+      "durationMs": 9138,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "gc-02",
+      "category": "group-chat",
+      "chilli": 2,
+      "context": "Friends group chat after a rainy camping trip",
+      "text": "Callum: My tent leaked at 3am and my sleeping bag now weighs as much as a wet Labrador. Priya: You literally said 'I don't need the waterproof flysheet, it's June.' Callum: Hubris is a cold, soggy mistress.",
+      "output": {
+        "pun": "Lesson learned, Callum. Always zip up your fly.",
+        "meanings": [
+          "Meaning A: the fly of a tent, the waterproof outer sheet Callum skipped (clue: flysheet, tent, leaked)",
+          "Meaning B: the fly on trousers, which you zip up (clue: 'zip up', and the cheeky tease)"
+        ],
+        "why": "'Fly' is both the tent's rain cover Callum left off and the trouser fly, so the advice teases him for being caught out in two ways."
+      },
+      "durationMs": 10981,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "gc-03",
+      "category": "group-chat",
+      "chilli": 3,
+      "context": "Close mates group chat roasting someone's terrible hinge date",
+      "text": "Dev: He took me to a miniature golf course, lost by nine strokes, and then argued with the teenager working the kiosk about the par on hole 7. Margo: Please tell me there isn't a second date. Dev: I told him I had to walk my goldfish.",
+      "output": {
+        "pun": "Fair play. Some men you just can't putt up with.",
+        "meanings": [
+          "Putt: the golf stroke, with the clue being the miniature golf date and the nine strokes",
+          "Put up with: tolerating someone annoying, with the clue being the arguing over par and Dev's escape to walk her goldfish"
+        ],
+        "why": "\"Putt up with\" sounds like \"put up with\", so one phrase covers both the golf and Dev's refusal to tolerate the date."
+      },
+      "durationMs": 14703,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "gc-04",
+      "category": "group-chat",
+      "chilli": 1,
+      "context": "Family WhatsApp chat about sourdough baking",
+      "text": "Aunt Linda: My sourdough starter has survived four months and I've named him Clint Yeastwood. Sam: Mum says if it takes over the fridge she's evicting him. Aunt Linda: He's rising to the occasion, unlike your brother.",
+      "output": {
+        "pun": "If he's evicted, he'll need a fistful of dough.",
+        "meanings": [
+          "Dough as bread dough: the sourdough starter, which is basically wet dough, and Clint Yeastwood the starter.",
+          "Dough as slang for money: Sam's mum evicting him, so he'd need cash for rent. This also nods to the Clint Eastwood film A Fistful of Dollars."
+        ],
+        "why": "\"Dough\" is both what the starter is made of and slang for the money an evicted Clint Yeastwood would need, twisting the \"Fistful of Dollars\" title."
+      },
+      "durationMs": 9355,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "gc-05",
+      "category": "group-chat",
+      "chilli": 2,
+      "context": "Flatmates group chat about assembling IKEA furniture",
+      "text": "Jules: We have three wooden dowels and a mysterious metal bracket left over from the wardrobe. Ollie: Does it wobble? Jules: Only when you breathe near it.",
+      "output": {
+        "pun": "Three left over and it wobbles. You really didn't dowel, Jules.",
+        "meanings": [
+          "Dowel: the wooden pegs Jules said were left over from the wardrobe",
+          "Do well: Jules has done a poor job, as the wobbling wardrobe shows"
+        ],
+        "why": "'Dowel' sounds like 'do well', so the leftover pegs and the wobbly wardrobe both point to Jules getting the build wrong."
+      },
+      "durationMs": 12739,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "gc-06",
+      "category": "group-chat",
+      "chilli": 3,
+      "context": "Pub quiz team WhatsApp chat",
+      "text": "Nadia: We finished seventh out of eight because Toby insisted Napoleon was a French pastry chef. Toby: In my defence, there IS a Napoleon pastry and I was starving. Nadia: Next week you're banned from the history round.",
+      "output": {
+        "pun": "Seventh place is what you get with a flaky teammate.",
+        "meanings": [
+          "Flaky as unreliable or prone to getting things wrong, with the clue being Toby's bad answer and the team's seventh place.",
+          "Flaky as describing layered pastry, with the clue being the Napoleon pastry and Toby being starving."
+        ],
+        "why": "Toby's flaky pastry answer makes him a flaky teammate in both senses, and a gentle tease for someone clearly in on the joke."
+      },
+      "durationMs": 10114,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "ws-01",
+      "category": "work-slack",
+      "chilli": 0,
+      "context": "Engineering #deployments channel at WobbleStack",
+      "text": "Heads up team: the Friday afternoon deploy triggered a cache stampede on the pricing service. We've rolled back to v4.12 and latency is back under 40ms. Post-mortem doc will be up Monday morning.",
+      "output": {
+        "pun": "Makes sense, a pricing service would attract a stampede for cash.",
+        "meanings": [
+          "Cache: the in-memory store behind the 'cache stampede' that hit the service, with 'stampede' and 'latency' as clues",
+          "Cash: money, which a pricing service naturally deals in, with 'pricing' as the clue"
+        ],
+        "why": "'Cache' and 'cash' sound identical, so a technical stampede on stored data becomes a herd rushing for money at a pricing service."
+      },
+      "durationMs": 9471,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "ws-02",
+      "category": "work-slack",
+      "chilli": 1,
+      "context": "Company #random Slack channel",
+      "text": "Someone left a single unlabeled Tupperware of neon-green soup in the third-floor fridge since October. Facilities is declaring it a sovereign nation by 5pm unless its owner claims it.",
+      "output": {
+        "pun": "Fair enough, it's had months to develop its own culture.",
+        "meanings": [
+          "Culture as bacteria or mould growing in something left to go off. Clue: neon-green soup in the fridge since October.",
+          "Culture as the customs and identity of a nation. Clue: Facilities declaring it a sovereign nation."
+        ],
+        "why": "A forgotten soup would grow a bacterial culture, and a newly declared nation would need a national culture, so one word covers both."
+      },
+      "durationMs": 6582,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "ws-03",
+      "category": "work-slack",
+      "chilli": 2,
+      "context": "Design & engineering banter in #product-team",
+      "text": "Priya: Can we move the checkout button two pixels left? Dev: Sure, that'll be three story points and a ceremonial sacrifice to the CSS grid gods. Priya: Deal, I'll bring the oat milk.",
+      "output": {
+        "pun": "Three points for two pixels? That's a bit gridy.",
+        "meanings": [
+          "Greedy: the dev is asking three story points and a sacrifice for a tiny two-pixel nudge",
+          "Grid: the CSS grid gods the dev wants appeased"
+        ],
+        "why": "\"Gridy\" sits one sound away from \"greedy\", so the dev's inflated price and the CSS grid they're sacrificing to land in the same word."
+      },
+      "durationMs": 12105,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "ws-04",
+      "category": "work-slack",
+      "chilli": 0,
+      "context": "Product #launches channel with executives present",
+      "text": "Our Q3 onboarding redesign lifted activation by 11% across mobile signups, with drop-off on the payment step cut in half. Huge thanks to everyone who stayed on top of the instrumentation.",
+      "output": {
+        "pun": "Sounds like the whole band deserves credit for the instrumentation.",
+        "meanings": [
+          "Meaning A: instrumentation as the analytics and event tracking that measured the results, from the original message thanking people for staying on top of it.",
+          "Meaning B: instrumentation as the instruments in a musical arrangement, with 'band' as the clue."
+        ],
+        "why": "'Instrumentation' means both the tracking setup behind the metrics and the mix of instruments in a band, so crediting 'the whole band' lets one word carry both."
+      },
+      "durationMs": 9159,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "ws-05",
+      "category": "work-slack",
+      "chilli": 1,
+      "context": "Remote engineering team #standup",
+      "text": "Yesterday I spent six hours chasing a race condition in the webhook worker. Turns out I had two tabs open running two local servers on different ports. Today I am humbling myself and writing tests.",
+      "output": {
+        "pun": "Two servers on the go, no wonder you ran up a tab.",
+        "meanings": [
+          "Tab as a browser tab: the speaker had two tabs open running two local servers.",
+          "Tab as a bar bill: 'servers' and 'ran up' point to a pub where drinks get put on a tab."
+        ],
+        "why": "'Tab' links the browser tabs from the standup to the bar tab that two servers would let you run up."
+      },
+      "durationMs": 11589,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "ws-06",
+      "category": "work-slack",
+      "chilli": 3,
+      "context": "Close-knit startup #founders-banter channel",
+      "text": "Our VC just emailed asking if we've 'considered pivoting our dishwasher-repair SaaS into an autonomous agentic blockchain.' I'm drafting a reply that uses the word 'synergy' fourteen times just to see if he notices.",
+      "output": {
+        "pun": "Sounds like your VC is trying to take you to the cleaners.",
+        "meanings": [
+          "Meaning A: being fleeced of your money or equity, with the VC's pushy email as the clue.",
+          "Meaning B: literally going to the cleaners, with the dishwasher-repair business as the clue."
+        ],
+        "why": "\"Take you to the cleaners\" means being fleeced by an investor, and it also lands on a startup that fixes machines that clean."
+      },
+      "durationMs": 11784,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "mn-01",
+      "category": "meeting-notes",
+      "chilli": 0,
+      "context": "Quarterly finance review meeting notes",
+      "text": "Cloud infrastructure spend rose 18% this quarter, driven mostly by an unthrottled staging cluster left running over the bank holiday. Action: Ops to add auto-shutdown schedules by Wednesday.",
+      "output": {
+        "pun": "Well, it was a bank holiday. Always cloudy.",
+        "meanings": [
+          "Cloud computing: the cloud infrastructure spend and staging cluster that drove the cost up",
+          "Weather: cloudy skies, which British bank holidays are famous for"
+        ],
+        "why": "'Cloudy' links the cloud spend that blew the budget with the gloomy weather everyone expects on a bank holiday."
+      },
+      "durationMs": 12689,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "mn-02",
+      "category": "meeting-notes",
+      "chilli": 1,
+      "context": "Weekly product sync notes for TurnipCloud",
+      "text": "Debated the new dark-mode palette for 40 minutes before realizing half the room had Night Shift turned on their laptops. Decided to park colour tweaks until everyone looks at a calibrated monitor.",
+      "output": {
+        "pun": "Next time, everyone turnip the brightness first.",
+        "meanings": [
+          "Turnip: the vegetable and the product name, TurnipCloud, from the room context",
+          "Turn up: raise the screen brightness, cued by Night Shift, dark mode and the calibrated monitor"
+        ],
+        "why": "'Turnip' sounds like 'turn up', so the company name doubles as the fix for the Night Shift mix-up."
+      },
+      "durationMs": 6213,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "mn-03",
+      "category": "meeting-notes",
+      "chilli": 2,
+      "context": "Internal sprint retrospective notes",
+      "text": "What went well: zero production outages. What didn't: we spent three days naming the internal metrics dashboard and still ended up calling it 'Metrics v2 Final FINAL'.",
+      "output": {
+        "pun": "Three days of debate, then you just dashed it off.",
+        "meanings": [
+          "Meaning A: 'dashed it off' as in wrote it hastily, with the clue being that the name ended up a lazy 'Metrics v2 Final FINAL' after three days.",
+          "Meaning B: 'dash' as in the dash of 'dashboard', with the clue being the internal metrics dashboard they were naming."
+        ],
+        "why": "'Dashed' means rushed the job and also echoes the dash in 'dashboard', which is the thing being named."
+      },
+      "durationMs": 12526,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "mn-04",
+      "category": "meeting-notes",
+      "chilli": 0,
+      "context": "Customer advisory board summary",
+      "text": "Enterprise customers asked for bulk CSV export and clearer audit logs before renewal. Two accounts flagged that our current export times out past 50,000 rows.",
+      "output": {
+        "pun": "No wonder it needs a time out after 50,000 rows.",
+        "meanings": [
+          "Rows as lines of data in a CSV export, with the clue 'export times out past 50,000 rows'.",
+          "Rows (rhymes with 'cows') as noisy arguments, with the clue 'time out', which is what you give after a squabble."
+        ],
+        "why": "'Rows' is both spreadsheet lines and arguments, and the 'time out' makes the export sound like a child sent to the naughty step after too many of them."
+      },
+      "durationMs": 8491,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "mn-05",
+      "category": "meeting-notes",
+      "chilli": 1,
+      "context": "Office move planning committee notes",
+      "text": "Confirmed the new floor has 24 standing desks, two phone booths, and a coffee machine that requires a three-page manual. Nobody volunteered to be the official espresso mechanic.",
+      "output": {
+        "pun": "No wonder nobody volunteered. Reading three pages is proper manual labour.",
+        "meanings": [
+          "Manual as an instruction booklet, clued by the coffee machine's three-page manual",
+          "Manual labour as hard physical work, clued by nobody volunteering to be the espresso mechanic"
+        ],
+        "why": "The three-page manual becomes 'manual labour', so the booklet and the unwanted hands-on mechanic job collide in one word."
+      },
+      "durationMs": 9563,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "mn-06",
+      "category": "meeting-notes",
+      "chilli": 2,
+      "context": "Marketing brainstorm notes for a mattress brand",
+      "text": "Team pitched twelve variations of 'sleep better' before agreeing our campaign needs a sharper hook. Legal vetoed the slogan 'So comfy you'll miss your 9am standup.'",
+      "output": {
+        "pun": "Even on a mattress, Legal won't let marketing lie.",
+        "meanings": [
+          "Lie as in lying down to rest, clued by the mattress brand and the 'so comfy' slogan",
+          "Lie as in telling an untruth, clued by Legal vetoing the slogan and the dig at marketing"
+        ],
+        "why": "'Lie' means both reclining on a mattress and fibbing in an ad, so Legal vetoing a claim becomes a gentle tease of marketing."
+      },
+      "durationMs": 8119,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "em-01",
+      "category": "email",
+      "chilli": 0,
+      "context": "Polite client follow-up email after a proposal",
+      "text": "Hi Claire, just circling back on the Q4 brand refresh proposal we sent over last Tuesday. Happy to jump on a quick call if any of the timeline milestones need adjusting.",
+      "output": {
+        "pun": "Happy to adjust. Those milestones were never set in stone.",
+        "meanings": [
+          "Meaning A: 'stone' as the literal marker in 'milestones', the clue being the word milestones in the email.",
+          "Meaning B: 'set in stone' meaning fixed and unchangeable, the clue being the offer to adjust the timeline."
+        ],
+        "why": "A milestone is literally a stone, so saying they're not 'set in stone' plays on the object and the idiom for something fixed."
+      },
+      "durationMs": 16112,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "em-02",
+      "category": "email",
+      "chilli": 1,
+      "context": "All-hands office facilities email",
+      "text": "Dear all, please stop microwaving mackerel in the second-floor kitchenette. The fire alarm did not go off, but the sales team evacuated anyway.",
+      "output": {
+        "pun": "The alarm stayed quiet, but the mackerel had definitely gone off.",
+        "meanings": [
+          "Meaning A: food going off, meaning turning rotten and smelly, clued by 'mackerel' and the microwaving",
+          "Meaning B: an alarm going off, meaning sounding, clued by 'fire alarm did not go off' and 'alarm'"
+        ],
+        "why": "'Gone off' means both an alarm sounding and fish turning bad, and the email gives us a silent alarm and a stinky mackerel."
+      },
+      "durationMs": 7925,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "em-03",
+      "category": "email",
+      "chilli": 2,
+      "context": "Playful cold outreach email to a bakery chain",
+      "text": "Hi Marco, I noticed your Brixton shop sells out of cardamom buns before 10am every Saturday. We build lightweight inventory forecasting for independent bakeries so you never under-bake a rush again.",
+      "output": {
+        "pun": "Selling out by ten? Bit of a half-baked plan, Marco.",
+        "meanings": [
+          "Meaning A: 'half-baked' as poorly thought-out, with the clue 'plan' and the cheeky tease that Marco's stock planning falls short.",
+          "Meaning B: 'half-baked' as literally not baked through, with the clues of a bakery selling cardamom buns and the email's 'under-bake'."
+        ],
+        "why": "'Half-baked' joins a poorly planned stock strategy with the under-baked buns of a bakery that keeps running out."
+      },
+      "durationMs": 14089,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "em-04",
+      "category": "email",
+      "chilli": 0,
+      "context": "HR out-of-office handover email",
+      "text": "I'll be out on annual leave from Thursday through Tuesday with no laptop. For urgent payroll queries please contact Hannah, and for everything else I'll reply when I'm back.",
+      "output": {
+        "pun": "No laptop for days, so you can finally hit escape.",
+        "meanings": [
+          "Meaning A: escape as getting away from work, with the clue 'annual leave' and 'out'",
+          "Meaning B: the Escape key on a keyboard, with the clue 'laptop'"
+        ],
+        "why": "'Escape' is both a break from the office and the key on the laptop she's leaving behind."
+      },
+      "durationMs": 13083,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "em-05",
+      "category": "email",
+      "chilli": 1,
+      "context": "Newsletter sign-off for a local running club",
+      "text": "Well done to all 38 runners who braved the sideways hail in Battersea Park this morning. Post-run pastries at the pavilion lasted approximately four minutes.",
+      "output": {
+        "pun": "Pastries gone in four minutes. Hail and farewell.",
+        "meanings": [
+          "Hail as frozen rain: the sideways hail the runners braved in Battersea Park.",
+          "Hail as a greeting, from the phrase 'hail and farewell': the pastries arrived and vanished within four minutes."
+        ],
+        "why": "'Hail and farewell' pairs a greeting with a goodbye, and 'hail' also names the weather the runners were pelted with, so the same word covers both the storm and the pastries' brief stay."
+      },
+      "durationMs": 15716,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    },
+    {
+      "id": "em-06",
+      "category": "email",
+      "chilli": 3,
+      "context": "Cheeky Friday wrap-up email to a close agency team",
+      "text": "Team, the client finally approved the homepage after seventeen rounds of 'can we make the logo pop more.' Drinks are on the agency tab at the Dog & Duck from 5:30—first round goes to whoever still remembers what version 1 looked like.",
+      "output": {
+        "pun": "Seventeen rounds of pop. Time for something stronger.",
+        "meanings": [
+          "Meaning A: 'pop' as in making the logo stand out, from the client's 'can we make the logo pop more'.",
+          "Meaning B: 'pop' as fizzy soft drink, from the drinks and rounds at the Dog & Duck, set against 'something stronger'."
+        ],
+        "why": "'Pop' is the client's endlessly repeated design request and also the soft drink that a round at the pub would swap for something stronger."
+      },
+      "durationMs": 14028,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": null
+    }
+  ]
+}

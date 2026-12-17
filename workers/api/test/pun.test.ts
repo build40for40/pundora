@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { parsePunJson } from "../src/claude.js";
 import { handleRequest } from "../src/index.js";
-import { buildPunSystemPrompt, buildPunUserPrompt } from "../src/prompt.js";
+import { buildPunSystemPrompt, buildPunUserPrompt, PROMPT_VERSION } from "../src/prompt.js";
+import { PROMPT_V03_VERSION, PUN_CORE_V03 } from "../src/prompt-v03.js";
 import { MAX_TEXT_LENGTH } from "../src/types.js";
 
 function makeRequest(
@@ -22,12 +23,13 @@ function makeRequest(
 }
 
 describe("pundora-api prompt", () => {
-  it("encodes Kao, Levy & Goodman (2016) ambiguity, distinctiveness, and the 12-word cap", () => {
+  it("uses the single shared PUN_CORE_V03 prompt with the 12-word cap", () => {
     const system = buildPunSystemPrompt();
-    expect(system).toContain("Kao, Levy & Goodman (2016)");
-    expect(system).toContain("Ambiguity");
-    expect(system).toContain("Distinctiveness");
+    expect(PROMPT_VERSION).toBe(PROMPT_V03_VERSION);
+    expect(system.startsWith(PUN_CORE_V03)).toBe(true);
+    expect(system).toContain("One word, two meanings, two clues.");
     expect(system).toContain("12 words or fewer");
+    expect(system).toContain("Return ONLY valid JSON");
   });
 
   it("includes chilli level, optional context, 12-word cap, and input text in user prompt", () => {
@@ -222,7 +224,7 @@ describe("POST /pundora/api/v1/pun", () => {
       system: string;
       messages: Array<{ content: string }>;
     };
-    expect(sentPayload.system).toContain("Kao, Levy & Goodman (2016)");
+    expect(sentPayload.system.startsWith(PUN_CORE_V03)).toBe(true);
     expect(sentPayload.messages[0]?.content).toContain("Engineering standup");
 
     const body = (await res.json()) as {

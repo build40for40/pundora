@@ -400,7 +400,9 @@ class _Canvas extends StatelessWidget {
             const SizedBox(height: Brand.space2),
             if (q != null)
               Text(
-                '${q['speaker']}: ${q['text']}',
+                (q['speaker'] as String).isEmpty
+                    ? '${q['text']}'
+                    : '${q['speaker']}: ${q['text']}',
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
                 style: Brand.note(ink),

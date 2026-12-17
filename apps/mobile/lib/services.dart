@@ -26,36 +26,58 @@ abstract class Platform {
   Future<void> openLink(String url);
 }
 
-/// Turns a shared file (a .txt, or the .zip WhatsApp makes with media) into text.
+/// Turns a shared file into text: a .txt or .md as it is, a .zip of text files as
+/// one document with a section per file (a WhatsApp zip has just the one chat).
 ChatSource? decodeExport(String name, Uint8List bytes) {
   final lower = name.toLowerCase();
-  String text;
-  var chatName = name;
-  if (lower.endsWith('.zip') ||
-      (bytes.length > 3 && bytes[0] == 0x50 && bytes[1] == 0x4b)) {
-    final Archive zip;
-    try {
-      zip = ZipDecoder().decodeBytes(bytes);
-    } catch (_) {
-      return null;
-    }
-    final txt = zip.files.where(
-      (f) => f.isFile && f.name.toLowerCase().endsWith('.txt'),
+  final isZip =
+      lower.endsWith('.zip') ||
+      (bytes.length > 3 && bytes[0] == 0x50 && bytes[1] == 0x4b);
+  if (!isZip) {
+    return ChatSource(
+      name: friendlyName(name),
+      text: utf8.decode(bytes, allowMalformed: true),
     );
-    if (txt.isEmpty) return null;
-    final f = txt.first;
-    text = utf8.decode(f.content, allowMalformed: true);
-    chatName = f.name.split('/').last;
-  } else {
-    text = utf8.decode(bytes, allowMalformed: true);
   }
-  return ChatSource(name: friendlyName(chatName), text: text);
+  final Archive zip;
+  try {
+    zip = ZipDecoder().decodeBytes(bytes);
+  } catch (_) {
+    return null;
+  }
+  final files = zip.files
+      .where(
+        (f) =>
+            f.isFile &&
+            !f.name.contains('__MACOSX') &&
+            RegExp(
+              r'\.(txt|md|markdown)$',
+              caseSensitive: false,
+            ).hasMatch(f.name),
+      )
+      .toList();
+  if (files.isEmpty) return null;
+  String read(ArchiveFile f) => utf8.decode(f.content, allowMalformed: true);
+  if (files.length == 1) {
+    return ChatSource(
+      name: friendlyName(files.first.name),
+      text: read(files.first),
+    );
+  }
+  files.sort((a, b) => a.name.compareTo(b.name));
+  final text = [
+    for (final f in files) '# ${friendlyName(f.name)}\n\n${read(f)}',
+  ].join('\n\n');
+  return ChatSource(name: friendlyName(name), text: text);
 }
 
 /// "WhatsApp Chat with Flat 4B (fake).txt" to "Flat 4B (fake)".
 String friendlyName(String file) {
   var n = file.split('/').last;
-  n = n.replaceAll(RegExp(r'\.(txt|zip)$', caseSensitive: false), '');
+  n = n.replaceAll(
+    RegExp(r'\.(txt|md|markdown|zip)$', caseSensitive: false),
+    '',
+  );
   n = n.replaceFirst(
     RegExp(r'^WhatsApp Chat (with|-) ', caseSensitive: false),
     '',

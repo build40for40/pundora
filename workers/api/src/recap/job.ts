@@ -3,8 +3,8 @@ import { FakeModel } from "./fake-model.ts";
 import type { Ingested } from "./ingest.ts";
 import { AnthropicModel, type ModelClient } from "./model.ts";
 import { runPipeline } from "./pipeline.ts";
-import { ClaudePunClient } from "./pun.ts";
-import type { Licence, Stage, StoredRecap } from "./types.ts";
+import { Card614PunClient, ClaudePunClient, type PunClient } from "./pun.ts";
+import type { Licence, Stage, Stats, StoredRecap } from "./types.ts";
 
 const DAY = 86_400_000;
 export const RECAP_TTL_MS = 30 * DAY;
@@ -17,6 +17,7 @@ export type JobState = {
   status: "working" | "done" | "failed";
   stage?: Stage;
   recap?: StoredRecap;
+  stats?: Stats;
   error?: string;
   createdAt: number;
   expiresAt: number;
@@ -60,6 +61,8 @@ export class RecapJob extends DurableObject<Env> {
 
   private async run(input: JobInput): Promise<void> {
     const model = this.model();
+    const puns = this.punClient(model);
+    let stats: Stats | undefined;
     try {
       const recap = await runPipeline({
         ingested: input.ingested,
@@ -67,7 +70,10 @@ export class RecapJob extends DurableObject<Env> {
         dials: input.dials,
         debug: input.debug,
         model,
-        puns: new ClaudePunClient(model),
+        puns,
+        onStats: (computed) => {
+          stats = computed;
+        },
         onStage: async (stage) => {
           const state = await this.ctx.storage.get<JobState>("state");
           if (state?.status === "working") await this.save({ ...state, stage });
@@ -75,7 +81,7 @@ export class RecapJob extends DurableObject<Env> {
       });
       const state = await this.ctx.storage.get<JobState>("state");
       if (!state) return;
-      await this.save({ ...state, status: "done", stage: undefined, recap });
+      await this.save({ ...state, status: "done", stage: undefined, recap, stats });
       await this.ctx.storage.setAlarm(state.expiresAt);
     } catch (error) {
       console.error("recap failed", error instanceof Error ? error.message : error);
@@ -88,6 +94,16 @@ export class RecapJob extends DurableObject<Env> {
 
   private model(): ModelClient {
     return this.env.RECAP_MODEL === "fake" ? new FakeModel() : new AnthropicModel(this.env.ANTHROPIC_API_KEY ?? "");
+  }
+
+  private punClient(model: ModelClient): PunClient {
+    if (this.env.RECAP_MODEL === "fake") {
+      return new ClaudePunClient(model);
+    }
+    return new Card614PunClient({
+      apiKey: this.env.ANTHROPIC_API_KEY ?? "",
+      model: this.env.ANTHROPIC_MODEL,
+    });
   }
 
   private save(state: JobState) {

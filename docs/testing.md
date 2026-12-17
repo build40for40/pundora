@@ -1,6 +1,6 @@
 # Testing the real app on an Android emulator
 
-One command brings up an Android emulator, the API Worker on this laptop and the Flutter app, and puts fake WhatsApp exports in the emulator's Downloads, so one person can use the app end to end as a user (PRD section 10, "Live test rig").
+One command brings up an Android emulator, the API Worker on this laptop and the Flutter app, and puts fake WhatsApp exports and fake notes and docs in the emulator's Downloads, so one person can use the app end to end as a user (PRD section 10, "Live test rig").
 
 ```sh
 make rig
@@ -35,6 +35,8 @@ Other targets: `make rig-smoke` (proves the emulator, Worker and app are talking
 
 `fixtures/whatsapp/` holds a fake group, "Flat 4B (fake)", as a `.txt` and a `.zip` in the shape WhatsApp makes. Every name and line is invented. Never commit a real chat.
 
+`fixtures/documents/` holds a fake Notion style `.md`, a fake notes `.txt` and a `.zip` of two `.md` files. Any `.txt` or `.md` works, not only WhatsApp: the Worker reads a non chat file as a document with no speakers, splits it by headings (else paragraphs), and the stats are about words and topics, with no persona card. A zip of `.md` files is one wrap with a section per file.
+
 ## Decisions made while building this
 
 - The mock engine is switched on by the Worker variable `ENGINE=mock`, passed by the rig on the command line. It is never set in production.
@@ -65,7 +67,7 @@ More decisions:
 ## Using the app on the emulator (the QA path)
 
 1. `make rig`. Wait for the app to open on the emulator.
-2. **Share in:** open the emulator's Files app, then Downloads, long press `WhatsApp Chat with Flat 4B (fake).zip` (or the `.txt`), Share, Wrapsody. Or tap **Pick a chat** in the app and choose one of them from Downloads.
+2. **Share in:** open the emulator's Files app, then Downloads, long press `WhatsApp Chat with Flat 4B (fake).zip` (or the `.txt`), Share, Wrapsody. Or tap **Pick a file** in the app and choose one of them from Downloads.
 3. Pick a preset (or **Fine tune**), tap **Unwrap it**.
 4. On the preview tap **I'm feeling lucky**. The OS share sheet opens.
 5. Close the share sheet. **Best bit?** appears. Tap a card, or **None**.
@@ -79,6 +81,6 @@ Fixtures to share in: `fixtures/whatsapp/`. Bad import check: share any other te
 
 ## What is built, and what is not
 
-Built: share-sheet intake (`.txt` and `.zip`, Android), **Pick a chat**, **Paste it in**, Home with and without wraps, presets, **Fine tune**, Generating, the Stories preview with **I'm feeling lucky**, **Review and edit** (remove and reorder), Share link, **Best bit?**, Your wraps on the phone with delete, Settings, and the viewer page.
+Built: share-sheet intake (`.txt`, `.md` and `.zip`, Android), **Pick a file**, **Paste it in**, Home with and without wraps, presets, **Fine tune**, Generating, the Stories preview with **I'm feeling lucky**, **Review and edit** (remove and reorder), Share link, **Best bit?**, Your wraps on the phone with delete, Settings, and the viewer page.
 
 Not built yet: **Names** (1b), the per card **Keep unwrapping** regenerate and the persona edit icons in Review and edit, **Save images**, a ten archetype persona (three tells exist: Night Owl, Joker, Curator), expiry, Lucide icons (Material outlined icons stand in), the dials' own icons, and the real engine being tuned past the single pun prompt. The app was written to the PRD's screen specs from the text, without the Claude design artifact, which could not be opened from here.

@@ -17,7 +17,7 @@ export async function handleRecap(request: Request, path: string, base: string, 
   const job = path.startsWith(`${base}/recap/`) ? path.slice(base.length + "/recap/".length) : null;
   if (job !== null) {
     if (request.method !== "GET") return methodNotAllowed("GET");
-    return recapStatus(job, env);
+    return recapStatus(job, request, env);
   }
   return null;
 }
@@ -57,12 +57,14 @@ async function startRecap(request: Request, env: Env): Promise<Response> {
   return Response.json({ id }, { status: 202 });
 }
 
-async function recapStatus(id: string, env: Env): Promise<Response> {
+async function recapStatus(id: string, request: Request, env: Env): Promise<Response> {
   if (!/^[A-Za-z0-9_-]{22}$/.test(id)) return Response.json({ error: "not_found" }, { status: 404 });
   const state = await env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id)).status();
   if (!state) return Response.json({ error: "not_found" }, { status: 404 });
+  const origin = new URL(request.url).origin;
+  const url = state.status === "done" ? `${origin}/pundora/s/${id}` : undefined;
   return Response.json(
-    { status: state.status, stage: state.stage, recap: state.recap, error: state.error },
+    { status: state.status, stage: state.stage, recap: state.recap, url, error: state.error },
     { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
   );
 }

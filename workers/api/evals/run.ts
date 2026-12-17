@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { handleRequest } from "../src/index.js";
+import { generatePunWithClaude } from "../src/claude.js";
 import { PROMPT_VERSION } from "../src/prompt.js";
 import {
   DEFAULT_ANTHROPIC_MODEL,
@@ -281,38 +281,40 @@ async function generateForCase(
   };
 
   try {
-    let response: Response;
     if (args.url) {
       const endpoint = `${args.url.replace(/\/+$/, "")}/pundora/api/v1/pun`;
-      response = await fetch(endpoint, {
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(payload),
       });
-    } else {
-      const req = new Request("https://local.pundora/pundora/api/v1/pun", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      response = await handleRequest(req, {
-        ANTHROPIC_API_KEY: apiKey,
-        ANTHROPIC_MODEL: model,
-      });
+      const durationMs = Date.now() - startedAt;
+      if (!response.ok) {
+        const errText = await response.text();
+        return {
+          output: null,
+          error: `HTTP ${response.status}: ${errText}`,
+          durationMs,
+        };
+      }
+      const body = (await response.json()) as PunResponse;
+      return { output: body, durationMs };
     }
 
-    const durationMs = Date.now() - startedAt;
-    if (!response.ok) {
-      const errText = await response.text();
+    if (!apiKey) {
       return {
         output: null,
-        error: `HTTP ${response.status}: ${errText}`,
-        durationMs,
+        error: "HTTP 503: ANTHROPIC_API_KEY is not set",
+        durationMs: Date.now() - startedAt,
       };
     }
 
-    const body = (await response.json()) as PunResponse;
-    return { output: body, durationMs };
+    const body = await generatePunWithClaude({
+      apiKey,
+      model,
+      request: payload,
+    });
+    return { output: body, durationMs: Date.now() - startedAt };
   } catch (err) {
     return {
       output: null,
