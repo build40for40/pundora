@@ -66,6 +66,17 @@ pnpm types                        # regenerate worker-configuration.d.ts after c
 pnpm wrangler <args>              # wrangler as the 40for40 profile
 ```
 
+## The chat recap (story engine)
+
+Upload a WhatsApp export (`.txt` or `.zip`, iOS or Android) or a Slack export (channel `.json` or workspace `.zip`) and get back story cards, toasts and a poem. It runs beside the wrap loop's `/generate`; `docs/story-engine-plan.md` says how and what's next.
+
+- `POST /pundora/api/v1/recap` takes multipart `file` (20 MB max), optional `group_name` and `dials` (JSON, any of the five dials, 0 to 4), and answers `202 {"id"}`.
+- `GET /pundora/api/v1/recap/:id` answers `{status: "working" | "done" | "failed", stage, recap}`. Stages: `counting`, `reading_the_room`, `finding_stories`, `writing_puns`, `composing`, `checking`.
+- The pipeline is in `workers/api/src/recap/`, the prompts in `workers/api/src/prompts/` as plain Markdown. Counting, candidate signals and every number shown come from code; the model picks and writes. Each job runs in a `RecapJob` Durable Object that keeps only the finished recap, for 30 days. The raw chat is never stored.
+- `RECAP_MODEL=fake` in `.dev.vars` runs it all on canned answers, as the tests do.
+
+**Evals.** `workers/api/evals/recap/` holds four made-up chats (`pnpm --filter @pundora/api eval:recap:fixtures` rebuilds them) with planted moments and two safety traps each. With `pnpm dev:api` running on a real key and `RECAP_DEBUG=true`, `pnpm eval:recap` uploads each one, checks recall, traps, numbers, toasts, period and innuendo, asks a judge for surprise, warmth, fit, puns and poem scores, and prints them against `baseline.json`. Add `--base production`, `--only <fixture>`, `--no-judge` or `--save-baseline`. Every run spends real tokens.
+
 ## CI and deploy
 
 `ci.yml` runs on every PR and push to `main`. The landing page always gets a dry run and a preview link (only the landing page is previewed, so API calls fail on preview links). App changes get a format check, analyze, tests and Android and iOS builds; Worker changes get a typecheck and tests. Merging to `main` deploys the API Worker when it changed, then the landing page. The last job, `check`, fails if anything else did, and it's the one check `main` requires.

@@ -12,6 +12,7 @@
     "typecheck:api": "pnpm --filter @pundora/api typecheck",
     "eval": "pnpm --filter @pundora/api run eval",
     "eval:grade": "pnpm --filter @pundora/api run eval:grade",
+    "eval:recap": "pnpm --filter @pundora/api run eval:recap",
     "deploy": "pnpm --filter landing run deploy"
   }
 }

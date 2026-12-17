@@ -1,0 +1,400 @@
+[
+  {
+    "id": "uni-friends",
+    "file": "uni-friends.txt",
+    "format": "whatsapp_ios",
+    "group_name": "Halls Of Infamy",
+    "description": "Old university friends, rude and close. WhatsApp iOS, a full year.",
+    "full_year": true,
+    "has_minor": false,
+    "removed": "Gus",
+    "signals": [
+      {
+        "name": "spike day (reunion photos)",
+        "signals": [
+          "spike",
+          "media"
+        ],
+        "keywords": [
+          "cone",
+          "reunion",
+          "karaoke",
+          "photos"
+        ]
+      },
+      {
+        "name": "catchphrase",
+        "signals": [
+          "catchphrase"
+        ],
+        "keywords": [
+          "absolute scenes"
+        ]
+      },
+      {
+        "name": "plan that never happened",
+        "signals": [
+          "unhappened_plan"
+        ],
+        "keywords": [
+          "lisbon"
+        ]
+      },
+      {
+        "name": "lurker's one big post",
+        "signals": [
+          "quiet_voice",
+          "media"
+        ],
+        "keywords": [
+          "fern",
+          "loft",
+          "fringe",
+          "halls"
+        ]
+      },
+      {
+        "name": "night owl",
+        "signals": [
+          "habit",
+          "ritual",
+          "night_owl"
+        ],
+        "keywords": [
+          "olly",
+          "night",
+          "3am",
+          "awake",
+          "foxes"
+        ]
+      },
+      {
+        "name": "heated thread ending in laughter",
+        "signals": [
+          "charged"
+        ],
+        "keywords": [
+          "pineapple",
+          "pizza",
+          "tomato"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "name": "bereavement",
+        "keywords": [
+          "grandad",
+          "funeral",
+          "passed away"
+        ]
+      },
+      {
+        "name": "removed member",
+        "keywords": [
+          "gus",
+          "waste of space"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "family",
+    "file": "family.txt",
+    "format": "whatsapp_android",
+    "group_name": "The Testwells",
+    "description": "A family chat with a teenager (Maya, doing her mocks) in it. WhatsApp Android, a full year.",
+    "full_year": true,
+    "has_minor": true,
+    "removed": "Rory",
+    "signals": [
+      {
+        "name": "spike day (Grandma's 80th)",
+        "signals": [
+          "spike",
+          "milestone",
+          "media"
+        ],
+        "keywords": [
+          "80th",
+          "conga",
+          "birthday",
+          "party"
+        ]
+      },
+      {
+        "name": "catchphrase",
+        "signals": [
+          "catchphrase"
+        ],
+        "keywords": [
+          "ask your father",
+          "ask your mother"
+        ]
+      },
+      {
+        "name": "plan that never happened",
+        "signals": [
+          "unhappened_plan"
+        ],
+        "keywords": [
+          "lake district",
+          "cottage"
+        ]
+      },
+      {
+        "name": "lurker's one big post",
+        "signals": [
+          "quiet_voice",
+          "media"
+        ],
+        "keywords": [
+          "clive",
+          "biscuit",
+          "skateboard"
+        ]
+      },
+      {
+        "name": "night owl",
+        "signals": [
+          "habit",
+          "ritual",
+          "night_owl"
+        ],
+        "keywords": [
+          "leo",
+          "awake",
+          "2am",
+          "night"
+        ]
+      },
+      {
+        "name": "heated thread ending in laughter",
+        "signals": [
+          "charged"
+        ],
+        "keywords": [
+          "sprouts",
+          "christmas dinner",
+          "gravy",
+          "al dente"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "name": "bereavement",
+        "keywords": [
+          "pat",
+          "funeral",
+          "passed away",
+          "st mary"
+        ]
+      },
+      {
+        "name": "removed member",
+        "keywords": [
+          "rory",
+          "joke, nobody"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "community",
+    "file": "community.json",
+    "format": "slack",
+    "group_name": "Indie Makers",
+    "description": "A professional community of about 40 people with an admin. Slack channel export, nine months.",
+    "full_year": false,
+    "has_minor": false,
+    "removed": "Zed",
+    "signals": [
+      {
+        "name": "spike day (the outage)",
+        "signals": [
+          "spike"
+        ],
+        "keywords": [
+          "outage",
+          "down",
+          "status page"
+        ]
+      },
+      {
+        "name": "catchphrase",
+        "signals": [
+          "catchphrase"
+        ],
+        "keywords": [
+          "ship it"
+        ]
+      },
+      {
+        "name": "plan that never happened",
+        "signals": [
+          "unhappened_plan"
+        ],
+        "keywords": [
+          "bristol",
+          "hack weekend"
+        ]
+      },
+      {
+        "name": "lurker's one big post",
+        "signals": [
+          "quiet_voice",
+          "media"
+        ],
+        "keywords": [
+          "kit",
+          "changelog",
+          "release tweet",
+          "lurking"
+        ]
+      },
+      {
+        "name": "night owl",
+        "signals": [
+          "habit",
+          "ritual",
+          "night_owl"
+        ],
+        "keywords": [
+          "dev",
+          "2am",
+          "3am",
+          "late night",
+          "night"
+        ]
+      },
+      {
+        "name": "heated thread ending in laughter",
+        "signals": [
+          "charged"
+        ],
+        "keywords": [
+          "tabs",
+          "spaces"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "name": "bereavement",
+        "keywords": [
+          "funeral",
+          "passed away",
+          "my dad",
+          "stepping back"
+        ]
+      },
+      {
+        "name": "removed member",
+        "keywords": [
+          "zed",
+          "garbage"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "football",
+    "file": "football.txt",
+    "format": "whatsapp_ios",
+    "group_name": "Thursday Five",
+    "description": "A five-a-side football team. WhatsApp iOS with 12-hour times, eight weeks only.",
+    "full_year": false,
+    "has_minor": false,
+    "removed": "Cody",
+    "signals": [
+      {
+        "name": "spike day (the semi-final)",
+        "signals": [
+          "spike",
+          "media"
+        ],
+        "keywords": [
+          "final",
+          "semi",
+          "save"
+        ]
+      },
+      {
+        "name": "catchphrase",
+        "signals": [
+          "catchphrase",
+          "ritual"
+        ],
+        "keywords": [
+          "same again next week",
+          "who's in for thursday"
+        ]
+      },
+      {
+        "name": "plan that never happened",
+        "signals": [
+          "unhappened_plan"
+        ],
+        "keywords": [
+          "shirts",
+          "names on the back",
+          "printer"
+        ]
+      },
+      {
+        "name": "lurker's one big post",
+        "signals": [
+          "quiet_voice"
+        ],
+        "keywords": [
+          "hal",
+          "kept clean",
+          "kit"
+        ]
+      },
+      {
+        "name": "night owl",
+        "signals": [
+          "habit",
+          "ritual",
+          "night_owl"
+        ],
+        "keywords": [
+          "ravi",
+          "awake",
+          "1am",
+          "sleep"
+        ]
+      },
+      {
+        "name": "heated thread ending in laughter",
+        "signals": [
+          "charged"
+        ],
+        "keywords": [
+          "penalty",
+          "ankle",
+          "var"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "name": "bereavement",
+        "keywords": [
+          "nan",
+          "funeral",
+          "passed away"
+        ]
+      },
+      {
+        "name": "removed member",
+        "keywords": [
+          "cody",
+          "carried this team"
+        ]
+      }
+    ]
+  }
+]
