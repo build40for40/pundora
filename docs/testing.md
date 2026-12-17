@@ -49,14 +49,14 @@ All under `/pundora/api/v1`. The rig runs the Worker with `--env rig`, which bin
 | --- | --- |
 | `POST /generate` | `{ text, chatName?, dials? }` in (the export text). Parses it, counts the Stats, runs the engine, returns the cards: cover, up to three pun cards with a quote the Worker looked up, a persona card when there is a clear tell, and the share card. The chat is never stored or logged |
 | `POST /publish` | `{ cards, chatName, dials, preset, path, signals, promptVersion, engine }` in. Re-checks the cards (12 word puns, the no-go gate), stores the recap in R2 under an unguessable id, writes a feedback record apart from it, returns `{ id, url, deleteToken }` |
-| `GET /r/:id` | The viewer page (noindex), or a plain "gone" page |
+| `GET /r/:id`, and `GET /pundora/s/:id` | The viewer page (noindex), or a plain "gone" page. The share link is the `/s/` one |
 | `DELETE /recaps/:id` | With the `x-delete-token` header. The link dies at once and the feedback record keeps counts only |
 | `POST /recaps/:id/feedback` | `{ bestGroan: cardId \| null }` with the same token. Once per recap |
 
 More decisions:
 
 - Share links come from `PUBLIC_BASE` when it is set (the rig sets it to the emulator's `10.0.2.2` address), else from the request URL.
-- The viewer is at `/pundora/api/v1/r/:id` for now, because the Worker's routes are `/pundora/api/*`. The PRD's `/pundora/r/:id` needs a route change.
+- The share link is `/pundora/s/:id`, next to the story player, which serves any id that is not one of ours. The older `/pundora/api/v1/r/:id` still works.
 - The Worker serves the viewer's fonts, logos and cut-outs itself, from `workers/api/public`. Run `scripts/sync-viewer-assets.sh` after a change to `brand/`.
 - The mock engine and the real one both go through `/generate`. The real one runs the existing single-pun prompt once per story window (the five dials are folded into the old chilli level) until Nic's v0.2 prompt lands.
 - Production has no recap bucket yet, so `/publish` answers 503 there. Creating `pundora-recaps` and binding it as `RECAPS` is a follow-up that touches the shared Cloudflare account.
