@@ -1,5 +1,8 @@
+import { generatePunWithClaude } from "../claude.js";
+import { mockPun } from "../mock.js";
 import punPrompt from "../prompts/pun.md";
 import judgePrompt from "../prompts/pun-judge.md";
+import { DEFAULT_ANTHROPIC_MODEL, MAX_CONTEXT_LENGTH, MAX_TEXT_LENGTH } from "../types.js";
 import { callJson, type ModelClient } from "./model.ts";
 import { type Licence, PunJudgement, PunResult } from "./types.ts";
 
@@ -49,6 +52,88 @@ export class ClaudePunClient implements PunClient {
     });
     if (!out.pun.trim()) return null;
     return { pun: out.pun.trim(), meanings: [out.meanings[0] ?? "", out.meanings[1] ?? ""], why: out.why };
+  }
+}
+
+export interface Card614PunClientOptions {
+  apiKey: string;
+  model?: string;
+  fetchImpl?: typeof fetch;
+}
+
+function truncate(value: string, max: number): string {
+  const trimmed = value.trim();
+  if (trimmed.length <= max) return trimmed;
+  return `${trimmed.slice(0, max - 1).trimEnd()}…`;
+}
+
+function buildCard614Text(req: PunRequest): string {
+  const base = req.text.trim();
+  const quotes = (req.quotes ?? []).map((q) => q.trim()).filter(Boolean);
+  if (!quotes.length) return truncate(base, MAX_TEXT_LENGTH);
+  const combined = `${base}\nQuotes: ${quotes.map((q) => `"${q}"`).join(" / ")}`;
+  return truncate(combined, MAX_TEXT_LENGTH);
+}
+
+function buildCard614Context(context: string | undefined): string | undefined {
+  if (!context) return undefined;
+  const trimmed = context.trim();
+  if (!trimmed) return undefined;
+  return truncate(trimmed, MAX_CONTEXT_LENGTH);
+}
+
+/** Shared Card 614 pun engine adapter for the recap pipeline. */
+export class Card614PunClient implements PunClient {
+  private readonly apiKey: string;
+  private readonly model: string;
+  private readonly fetchImpl?: typeof fetch;
+
+  constructor(options: Card614PunClientOptions) {
+    this.apiKey = options.apiKey;
+    this.model = options.model ?? DEFAULT_ANTHROPIC_MODEL;
+    this.fetchImpl = options.fetchImpl;
+  }
+
+  async generatePun(req: PunRequest): Promise<PunResponse | null> {
+    const text = buildCard614Text(req);
+    if (!text) return null;
+    const context = buildCard614Context(req.context);
+
+    const out = await generatePunWithClaude({
+      apiKey: this.apiKey,
+      model: this.model,
+      request: { text, chilli: req.chilli, context },
+      fetchImpl: this.fetchImpl,
+    });
+    const pun = out.pun.trim();
+    if (!pun) return null;
+    return {
+      pun,
+      meanings: [out.meanings[0] ?? "", out.meanings[1] ?? ""],
+      why: out.why.trim(),
+    };
+  }
+}
+
+/** Deterministic mock adapter backed by Card 614's mockPun for local/mock runs. */
+export class MockCard614PunClient implements PunClient {
+  private readonly seed: number;
+
+  constructor(seed = 0) {
+    this.seed = seed;
+  }
+
+  async generatePun(req: PunRequest): Promise<PunResponse | null> {
+    const text = buildCard614Text(req);
+    const context = buildCard614Context(req.context);
+    const out = mockPun({ text, chilli: req.chilli, context }, this.seed);
+    const pun = out.pun.trim();
+    if (!pun) return null;
+    return {
+      pun,
+      meanings: [out.meanings[0], out.meanings[1]],
+      why: out.why,
+    };
   }
 }
 
