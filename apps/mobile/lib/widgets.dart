@@ -153,18 +153,23 @@ class Choices extends StatelessWidget {
             onTap: () => onSelected(i),
             child: Container(
               constraints: const BoxConstraints(minHeight: 48),
+              padding: const EdgeInsets.symmetric(horizontal: Brand.space2),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: selected == i ? Brand.port : Brand.tissue,
                 borderRadius: BorderRadius.circular(Brand.radiusPill),
               ),
-              child: Text(
-                labels[i],
-                textAlign: TextAlign.center,
-                style: Brand.body(
-                  15,
-                  selected == i ? Brand.paper : Brand.port,
-                  weight: 600,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  labels[i],
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: Brand.body(
+                    15,
+                    selected == i ? Brand.paper : Brand.port,
+                    weight: 600,
+                  ),
                 ),
               ),
             ),

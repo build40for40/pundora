@@ -33,7 +33,12 @@ ChatSource? decodeExport(String name, Uint8List bytes) {
   var chatName = name;
   if (lower.endsWith('.zip') ||
       (bytes.length > 3 && bytes[0] == 0x50 && bytes[1] == 0x4b)) {
-    final zip = ZipDecoder().decodeBytes(bytes);
+    final Archive zip;
+    try {
+      zip = ZipDecoder().decodeBytes(bytes);
+    } catch (_) {
+      return null;
+    }
     final txt = zip.files.where(
       (f) => f.isFile && f.name.toLowerCase().endsWith('.txt'),
     );

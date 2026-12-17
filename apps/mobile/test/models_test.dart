@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,6 +35,16 @@ void main() {
     final c = decodeExport('x.zip', zip as dynamic)!;
     expect(c.name, 'Gang');
     expect(c.text, contains('A: hi'));
+  });
+
+  test('decodeExport returns null on corrupt zip bytes', () {
+    final garbage = Uint8List.fromList([0x50, 0x4b, 0x03, 0x04, 0x00, 0xff]);
+    expect(decodeExport('broken.zip', garbage), isNull);
+    expect(decodeExport('no-ext', garbage), isNull);
+    expect(
+      decodeExport('not-a-zip.zip', Uint8List.fromList(utf8.encode('hello'))),
+      isNull,
+    );
   });
 
   test('the wraps store keeps newest first and survives a reload', () async {

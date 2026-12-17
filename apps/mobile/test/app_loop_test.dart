@@ -10,6 +10,7 @@ import 'package:pundora/clock.dart';
 import 'package:pundora/controller.dart';
 import 'package:pundora/main.dart';
 import 'package:pundora/models.dart';
+import 'package:pundora/screens.dart';
 import 'package:pundora/services.dart';
 import 'package:pundora/wraps_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -68,6 +69,8 @@ class Rig {
   final bodies = <String, Map<String, dynamic>>{};
   int generateStatus = 200;
   String generateCode = '';
+  int publishStatus = 200;
+  bool includePuns = true;
 
   Api get api => Api(
     base: Uri.parse('http://10.0.2.2:8787/pundora/api/v1'),
@@ -92,18 +95,20 @@ class Rig {
             'engine': 'mock',
             'cards': [
               card('cover', 'cover', 'baize'),
-              card(
-                'pun1',
-                'pun',
-                'custard',
-                pun: 'Nobody wants to take out the rubbish, but someone has to refuse.',
-              ),
-              card(
-                'pun2',
-                'pun',
-                'violet',
-                pun: 'The quiz team lost by one point, but we had a ball.',
-              ),
+              if (includePuns) ...[
+                card(
+                  'pun1',
+                  'pun',
+                  'custard',
+                  pun: 'Nobody wants to take out the rubbish, but someone has to refuse.',
+                ),
+                card(
+                  'pun2',
+                  'pun',
+                  'violet',
+                  pun: 'The quiz team lost by one point, but we had a ball.',
+                ),
+              ],
               card('share', 'share', 'paper'),
             ],
           }),
@@ -111,6 +116,12 @@ class Rig {
         );
       }
       if (path == '/publish') {
+        if (publishStatus != 200) {
+          return http.Response(
+            jsonEncode({'error': 'publish failed'}),
+            publishStatus,
+          );
+        }
         return http.Response(
           jsonEncode({
             'id': 'id${calls.length}abcdefghijklmn',
@@ -296,6 +307,153 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete my recaps'));
     await tester.pumpAndSettle();
+    expect(find.text('Delete all recaps?'), findsOneWidget);
+
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(c.wraps, hasLength(1));
+
+    await tester.tap(find.text('Delete my recaps'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('confirm-delete-recaps')));
+    await tester.pumpAndSettle();
     expect(c.wraps, isEmpty);
+    expect(find.text('Recaps deleted.'), findsOneWidget);
+
+    await tester.tap(find.text('Delete my recaps'));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete all recaps?'), findsNothing);
+    expect(find.text('No recaps to delete.'), findsOneWidget);
+  });
+
+  testWidgets('Home lets the user clear a picked chat', (tester) async {
+    final (c, _, _) = await boot(tester, chat: chat);
+    expect(find.byKey(const Key('chat-name')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('clear-chat')));
+    await tester.pumpAndSettle();
+    expect(c.pending, isNull);
+    expect(find.text('Pick a chat'), findsOneWidget);
+    expect(find.text('Paste it in'), findsOneWidget);
+  });
+
+  testWidgets('PasteScreen disables Done until non-empty text is entered', (
+    tester,
+  ) async {
+    final (c, _, _) = await boot(tester);
+    await tester.tap(find.text('Paste it in'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Done'));
+    await tester.pump();
+    expect(find.byKey(const Key('paste-field')), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('paste-field')), '   ');
+    await tester.pump();
+    await tester.tap(find.text('Done'));
+    await tester.pump();
+    expect(find.byKey(const Key('paste-field')), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('paste-field')),
+      '12/11/2026, 09:07 - A: hi',
+    );
+    await tester.pump();
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(c.pending?.name, 'Pasted chat');
+    expect(find.text('Unwrap it'), findsOneWidget);
+  });
+
+  testWidgets('0 pun cards skips BestGroanScreen on lucky and share link', (
+    tester,
+  ) async {
+    final (c, platform, rig) = await boot(tester, chat: chat);
+    rig.includePuns = false;
+
+    await tester.tap(find.text('Unwrap it'));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.text("I'm feeling lucky"));
+    await tester.pumpAndSettle();
+    expect(platform.shared, hasLength(1));
+    expect(find.text('Best bit?'), findsNothing);
+    expect(find.text('Your wraps'), findsOneWidget);
+
+    await tester.tap(find.text('Unwrap it'));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.text('Review and edit'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Share'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Share to WhatsApp'));
+    await tester.pumpAndSettle();
+    expect(find.text('Best bit?'), findsNothing);
+    expect(find.text('Share to WhatsApp'), findsOneWidget);
+    expect(c.wraps, hasLength(2));
+  });
+
+  testWidgets('BestGroanScreen handles empty puns defensively', (tester) async {
+    final (c, _, _) = await boot(tester);
+    final emptyGen = Generated(
+      chatName: 'Flat 4B',
+      promptVersion: 'mock',
+      engine: 'mock',
+      cards: [RecapCard(card('cover', 'cover', 'baize'))],
+    );
+    final wrap = WrapEntry(
+      id: 'w1',
+      url: 'https://example.com/r/w1',
+      deleteToken: 't',
+      chatName: 'Flat 4B',
+      createdAt: DateTime(2026, 11, 1),
+      punIds: const [],
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BestGroanScreen(c: c, g: emptyGen, wrap: wrap),
+      ),
+    );
+    expect(find.text('No puns in this one.'), findsOneWidget);
+    expect(find.text('Done'), findsOneWidget);
+  });
+
+  testWidgets('ShareLinkScreen Copy link shows Copied feedback', (
+    tester,
+  ) async {
+    final (_, _, _) = await boot(tester, chat: chat);
+    await tester.tap(find.text('Unwrap it'));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.text('Review and edit'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Share'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Copy link'));
+    await tester.pump();
+    expect(find.text('Copied'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('Copy link'), findsOneWidget);
+  });
+
+  testWidgets('ReviewScreen shows ErrorPanel when publish fails and retries', (
+    tester,
+  ) async {
+    final (_, _, rig) = await boot(tester, chat: chat);
+    rig.publishStatus = 503;
+
+    await tester.tap(find.text('Unwrap it'));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.text('Review and edit'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Share'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Wrap it again'), findsOneWidget);
+    expect(find.textContaining('That one came undone'), findsOneWidget);
+
+    rig.publishStatus = 200;
+    await tester.tap(find.text('Wrap it again'));
+    await tester.pumpAndSettle();
+    expect(find.text('Share to WhatsApp'), findsOneWidget);
   });
 }
