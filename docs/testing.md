@@ -57,7 +57,7 @@ More decisions:
 
 - Share links come from `PUBLIC_BASE` when it is set (the rig sets it to the emulator's `10.0.2.2` address), else from the request URL.
 - The viewer is at `/pundora/api/v1/r/:id` for now, because the Worker's routes are `/pundora/api/*`. The PRD's `/pundora/r/:id` needs a route change.
-- The viewer loads fonts, logo and cut-outs from build40for40.com, so the emulator needs internet for those. Only `man`, `woman` and `hands` are on the live landing page, so other cut-outs are left off the viewer for now.
+- The viewer loads fonts, logo and cut-outs from build40for40.com, so the emulator needs internet for those. The logos and cut-outs are served from the landing page's `img/` folder, so a new picture needs copying there before the viewer can use it.
 - The mock engine and the real one both go through `/generate`. The real one runs the existing single-pun prompt once per story window (the five dials are folded into the old chilli level) until Nic's v0.2 prompt lands.
 - Production has no recap bucket yet, so `/publish` answers 503 there. Creating `pundora-recaps` and binding it as `RECAPS` is a follow-up that touches the shared Cloudflare account.
 - A zipped export is unzipped on the phone, not in the Worker.

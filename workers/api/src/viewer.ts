@@ -26,7 +26,7 @@ const LOGO: Record<CardColour, string> = {
   paper: "pundora-on-white.svg",
 };
 const SITE = "https://build40for40.com/pundora";
-const IMAGES = new Set(["man", "woman", "hands"]);
+const IMAGES = new Set(["man", "woman", "hands", "pint", "loaf", "thumb", "owl", "ginger", "gift", "wave"]);
 
 function cardHtml(c: Card, i: number, total: number): string {
   const img = c.image && IMAGES.has(c.image) ? `<img class="cut" src="${SITE}/img/${c.image}.webp" alt="">` : "";

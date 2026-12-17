@@ -15,6 +15,7 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 STATE="$ROOT/.rig"
+[ -n "${AVD_NAME:-}" ] && AVD_NAME_SET=1
 AVD_NAME="${AVD_NAME:-pundora_pixel}"
 PORT="${PORT:-8787}"
 APP_ID="com.build40for40.pundora"
@@ -42,6 +43,11 @@ doctor() {
   elif command -v corepack >/dev/null; then PNPM="corepack pnpm"
   else echo "MISSING pnpm: brew install pnpm"; missing=1; fi
   command -v flutter >/dev/null || { echo "MISSING flutter: brew install --cask flutter"; missing=1; }
+  # Android Studio ships its own Java: use it when there is no system one.
+  local jbr="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+  if ! java -version >/dev/null 2>&1 && [ -x "$jbr/bin/java" ]; then
+    export JAVA_HOME="$jbr" PATH="$jbr/bin:$PATH"
+  fi
   if ! java -version >/dev/null 2>&1; then
     echo "MISSING Java 17 (Android builds need it): brew install --cask temurin@17"; missing=1
   fi
@@ -69,6 +75,12 @@ MSG
 
 ensure_avd() {
   if emulator -list-avds | grep -qx "$AVD_NAME"; then return 0; fi
+  # No pundora_pixel: reuse an emulator the machine already has, rather than download another image.
+  if [ -z "${AVD_NAME_SET:-}" ]; then
+    local existing
+    existing="$(emulator -list-avds | head -1)"
+    if [ -n "$existing" ]; then AVD_NAME="$existing"; echo "Using your existing emulator: $AVD_NAME"; return 0; fi
+  fi
   local arch abi image
   arch="$(uname -m)"; [ "$arch" = arm64 ] && abi=arm64-v8a || abi=x86_64
   image="system-images;android-35;google_apis;$abi"
@@ -90,7 +102,7 @@ boot_emulator() {
     echo "An emulator is already running."; return 0
   fi
   say "Booting $AVD_NAME"
-  local flags=(-avd "$AVD_NAME" -no-snapshot-save -netdelay none -netspeed full)
+  local flags=(-avd "$AVD_NAME" -no-snapshot-save -netdelay none -netspeed full -gpu host)
   [ "${HEADLESS:-}" = 1 ] && flags+=(-no-window -no-audio)
   nohup emulator "${flags[@]}" >"$STATE/emulator.log" 2>&1 &
   echo $! >"$STATE/emulator.pid"

@@ -10,6 +10,8 @@ import 'tokens.dart';
 import 'wraps_store.dart';
 
 void main() {
+  // The Android intake channel needs the binding before runApp.
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(
     PundoraApp(
       controller: AppController(
