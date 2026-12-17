@@ -1,0 +1,232 @@
+import { describe, expect, it, vi } from "vitest";
+import { parsePunJson } from "../src/claude.js";
+import { handleRequest } from "../src/index.js";
+import { buildPunSystemPrompt, buildPunUserPrompt } from "../src/prompt.js";
+import { MAX_TEXT_LENGTH } from "../src/types.js";
+
+function makeRequest(
+  path: string,
+  options: { method?: string; body?: unknown; rawBody?: string } = {}
+): Request {
+  const method = options.method ?? "POST";
+  const init: RequestInit = {
+    method,
+    headers: { "content-type": "application/json" },
+  };
+  if (options.rawBody !== undefined) {
+    init.body = options.rawBody;
+  } else if (options.body !== undefined) {
+    init.body = JSON.stringify(options.body);
+  }
+  return new Request(`https://build40for40.com${path}`, init);
+}
+
+describe("pundora-api prompt", () => {
+  it("encodes Kao, Levy & Goodman (2016) ambiguity and distinctiveness", () => {
+    const system = buildPunSystemPrompt();
+    expect(system).toContain("Kao, Levy & Goodman (2016)");
+    expect(system).toContain("Ambiguity");
+    expect(system).toContain("Distinctiveness");
+  });
+
+  it("includes chilli level, optional context, and input text in user prompt", () => {
+    const prompt = buildPunUserPrompt({
+      text: "Jo spent all morning on her sourdough starter while we argued over shipping the release.",
+      chilli: 2,
+      context: "Work Slack with close teammates",
+    });
+    expect(prompt).toContain("2 - Playful & Cheeky");
+    expect(prompt).toContain("Work Slack with close teammates");
+    expect(prompt).toContain("sourdough starter");
+  });
+});
+
+describe("parsePunJson", () => {
+  it("parses raw JSON and strips markdown code fences", () => {
+    const fenced = [
+      "```json",
+      JSON.stringify({
+        pun: "Maybe give the release another night to prove itself.",
+        meanings: [
+          "Bread dough resting and rising before baking",
+          "Software demonstrating readiness before launch",
+        ],
+        why: "'Prove' bridges sourdough baking and convincing a sceptical team.",
+      }),
+      "```",
+    ].join("\n");
+
+    const parsed = parsePunJson(fenced);
+    expect(parsed.pun).toBe(
+      "Maybe give the release another night to prove itself."
+    );
+    expect(parsed.meanings).toHaveLength(2);
+    expect(parsed.why).toContain("Prove");
+  });
+
+  it("rejects malformed payloads or wrong meanings count", () => {
+    expect(() => parsePunJson("not json")).toThrow("invalid JSON");
+    expect(() =>
+      parsePunJson(JSON.stringify({ pun: "hi", meanings: ["only one"], why: "x" }))
+    ).toThrow("exactly two");
+  });
+});
+
+describe("POST /pundora/api/v1/pun", () => {
+  it("returns 204 on OPTIONS preflight", async () => {
+    const res = await handleRequest(
+      makeRequest("/pundora/api/v1/pun", { method: "OPTIONS" }),
+      {}
+    );
+    expect(res.status).toBe(204);
+    expect(res.headers.get("access-control-allow-origin")).toBe("*");
+  });
+
+  it("returns health status on GET /pundora/api/v1/health", async () => {
+    const res = await handleRequest(
+      makeRequest("/pundora/api/v1/health", { method: "GET" }),
+      { ANTHROPIC_API_KEY: "test-key" }
+    );
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as Record<string, unknown>;
+    expect(body.ok).toBe(true);
+    expect(body.configured).toBe(true);
+  });
+
+  it("returns 405 for non-POST on /pundora/api/v1/pun", async () => {
+    const res = await handleRequest(
+      makeRequest("/pundora/api/v1/pun", { method: "GET" }),
+      { ANTHROPIC_API_KEY: "test-key" }
+    );
+    expect(res.status).toBe(405);
+  });
+
+  it("returns 404 for unknown routes", async () => {
+    const res = await handleRequest(
+      makeRequest("/pundora/api/v1/nope", { method: "GET" }),
+      {}
+    );
+    expect(res.status).toBe(404);
+  });
+
+  it("rejects invalid JSON, empty text, over-length text, and bad chilli with 400", async () => {
+    const env = { ANTHROPIC_API_KEY: "test-key" };
+
+    const badJson = await handleRequest(
+      makeRequest("/pundora/api/v1/pun", { rawBody: "{broken" }),
+      env
+    );
+    expect(badJson.status).toBe(400);
+
+    const emptyText = await handleRequest(
+      makeRequest("/pundora/api/v1/pun", { body: { text: "   ", chilli: 1 } }),
+      env
+    );
+    expect(emptyText.status).toBe(400);
+
+    const tooLong = await handleRequest(
+      makeRequest("/pundora/api/v1/pun", {
+        body: { text: "a".repeat(MAX_TEXT_LENGTH + 1), chilli: 1 },
+      }),
+      env
+    );
+    expect(tooLong.status).toBe(400);
+
+    const badChilli = await handleRequest(
+      makeRequest("/pundora/api/v1/pun", {
+        body: { text: "We need more coffee.", chilli: 4 },
+      }),
+      env
+    );
+    expect(badChilli.status).toBe(400);
+  });
+
+  it("returns 503 when ANTHROPIC_API_KEY is not configured", async () => {
+    const res = await handleRequest(
+      makeRequest("/pundora/api/v1/pun", {
+        body: { text: "Our deploy pipeline broke right before lunch.", chilli: 1 },
+      }),
+      {}
+    );
+    expect(res.status).toBe(503);
+    const body = (await res.json()) as { error: string };
+    expect(body.error).toContain("ANTHROPIC_API_KEY");
+  });
+
+  it("calls Claude and returns { pun, meanings, why } on valid input", async () => {
+    const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify({
+                pun: "Sounds like your sprint backlog is really piling up—time to clear the deck.",
+                meanings: [
+                  "Clearing software work items from a sprint board",
+                  "Clearing a ship's deck before rough seas",
+                ],
+                why: "'Clear the deck' bridges naval preparation with trimming an overloaded backlog.",
+              }),
+            },
+          ],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } }
+      )
+    );
+
+    const res = await handleRequest(
+      makeRequest("/pundora/api/v1/pun", {
+        body: {
+          text: "Our sprint backlog has 47 tickets and nobody wants to triage before Friday.",
+          chilli: 1,
+          context: "Engineering standup",
+        },
+      }),
+      { ANTHROPIC_API_KEY: "sk-ant-mock", ANTHROPIC_MODEL: "claude-sonnet-5-5" },
+      { fetchImpl: mockFetch }
+    );
+
+    expect(res.status).toBe(200);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+
+    const [calledUrl, calledInit] = mockFetch.mock.calls[0]!;
+    expect(calledUrl).toBe("https://api.anthropic.com/v1/messages");
+    const sentPayload = JSON.parse(String(calledInit?.body)) as {
+      system: string;
+      messages: Array<{ content: string }>;
+    };
+    expect(sentPayload.system).toContain("Kao, Levy & Goodman (2016)");
+    expect(sentPayload.messages[0]?.content).toContain("Engineering standup");
+
+    const body = (await res.json()) as {
+      pun: string;
+      meanings: [string, string];
+      why: string;
+    };
+    expect(body.pun).toContain("clear the deck");
+    expect(body.meanings).toHaveLength(2);
+    expect(body.why).toBeTruthy();
+  });
+
+  it("returns 502 when Anthropic returns an upstream error", async () => {
+    const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(
+        JSON.stringify({ error: { message: "Overloaded" } }),
+        { status: 529, headers: { "content-type": "application/json" } }
+      )
+    );
+
+    const res = await handleRequest(
+      makeRequest("/pundora/api/v1/pun", {
+        body: { text: "The kettle broke in the office kitchen.", chilli: 0 },
+      }),
+      { ANTHROPIC_API_KEY: "sk-ant-mock" },
+      { fetchImpl: mockFetch }
+    );
+
+    expect(res.status).toBe(502);
+    const body = (await res.json()) as { error: string };
+    expect(body.error).toContain("Overloaded");
+  });
+});
