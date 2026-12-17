@@ -238,7 +238,8 @@ export async function handleRequest(
 
   const wrappedResponse = await handleWrappedRequest(
     request,
-    env as ApiEnv & WrappedEnv
+    env as ApiEnv & WrappedEnv,
+    { fetchImpl: deps.fetchImpl }
   );
   if (wrappedResponse) return wrappedResponse;
 

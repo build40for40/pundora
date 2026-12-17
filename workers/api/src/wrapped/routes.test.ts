@@ -1,11 +1,11 @@
-import { exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
+import { handleRequest } from "../index.js";
 import { handleWrappedRequest } from "./routes.js";
 import type { KvStoreLike } from "./store.js";
 import type { CreateWrappedResult, WrappedDeck, WrappedInput } from "./types.js";
 
 const call = (path: string, init?: RequestInit) =>
-  exports.default.fetch(`https://build40for40.com${path}`, init);
+  handleRequest(new Request(`https://build40for40.com${path}`, init), {});
 
 function sampleInput(): WrappedInput {
   return {
