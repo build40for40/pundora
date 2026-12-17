@@ -1,5 +1,6 @@
 import { generatePunWithClaude, ModelUpstreamError } from "./claude.js";
 import { mockPun } from "./mock.js";
+import { handleWraps } from "./wraps.js";
 import { PROMPT_VERSION } from "./prompt.js";
 import {
   DEFAULT_ANTHROPIC_MODEL,
@@ -15,8 +16,8 @@ const BASE_PATH = "/pundora/api/v1";
 
 const CORS_HEADERS: Record<string, string> = {
   "access-control-allow-origin": "*",
-  "access-control-allow-methods": "GET, POST, OPTIONS",
-  "access-control-allow-headers": "content-type",
+  "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+  "access-control-allow-headers": "content-type, x-delete-token",
 };
 
 function jsonResponse(
@@ -113,6 +114,13 @@ export async function handleRequest(
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS_HEADERS });
   }
+
+  const wraps = await handleWraps(request, path, BASE_PATH, env, {
+    json: jsonResponse,
+    baseUrl: env.PUBLIC_BASE?.replace(/\/+$/, "") || `${url.origin}${BASE_PATH}`,
+    fetchImpl: deps.fetchImpl,
+  });
+  if (wraps) return wraps;
 
   if (path === `${BASE_PATH}/greeting`) {
     if (request.method !== "GET") {

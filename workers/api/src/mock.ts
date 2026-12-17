@@ -15,7 +15,7 @@ const CANNED: PunResponse[] = [
     why: "'Refuse' is both the bin waste and the thing the flat does to the job.",
   },
   {
-    pun: "The pub quiz team lost again, but they had a ball with the questions.",
+    pun: "The quiz team lost by one point, but we had a ball.",
     meanings: [
       "A ball: a great time",
       "A ball: the thing you kick or throw in a game",
@@ -29,7 +29,7 @@ const CANNED: PunResponse[] = [
   },
 ];
 
-export function mockPun(request: PunRequest): PunResponse {
-  const index = (request.text.length + request.chilli) % CANNED.length;
+export function mockPun(request: PunRequest, seed = 0): PunResponse {
+  const index = (request.text.length + request.chilli + seed) % CANNED.length;
   return CANNED[index]!;
 }
