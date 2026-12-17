@@ -74,10 +74,10 @@ class Rig {
   bool includePuns = true;
 
   Api get api => Api(
-    base: Uri.parse('http://10.0.2.2:8787/pundora/api/v1'),
+    base: Uri.parse('http://10.0.2.2:8787/api/v1'),
     pollEvery: const Duration(milliseconds: 10),
     client: MockClient((r) async {
-      final path = r.url.path.replaceFirst('/pundora/api/v1', '');
+      final path = r.url.path.replaceFirst('/api/v1', '');
       calls.add('${r.method} $path');
       if (r.body.isNotEmpty &&
           (r.headers['content-type'] ?? '').contains('json')) {
@@ -150,7 +150,7 @@ class Rig {
         return http.Response(
           jsonEncode({
             'id': 'id${calls.length}abcdefghijklmn',
-            'url': 'http://10.0.2.2:8787/pundora/api/v1/r/abc',
+            'url': 'http://10.0.2.2:8787/api/v1/r/abc',
             'deleteToken': 'tok',
           }),
           200,
@@ -255,7 +255,7 @@ void main() {
 
       await tester.tap(find.text("I'm feeling lucky"));
       await tester.pumpAndSettle();
-      expect(platform.shared, ['http://10.0.2.2:8787/pundora/api/v1/r/abc']);
+      expect(platform.shared, ['http://10.0.2.2:8787/api/v1/r/abc']);
       expect(rig.bodies['POST /publish']!['path'], 'lucky');
       expect(find.text('Best bit?'), findsOneWidget);
 

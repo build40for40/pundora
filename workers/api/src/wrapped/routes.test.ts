@@ -5,7 +5,7 @@ import type { KvStoreLike } from "./store.js";
 import type { CreateWrappedResult, WrappedDeck, WrappedInput } from "./types.js";
 
 const call = (path: string, init?: RequestInit) =>
-  handleRequest(new Request(`https://build40for40.com${path}`, init), {});
+  handleRequest(new Request(`https://wrapsody.lol${path}`, init), {});
 
 function sampleInput(): WrappedInput {
   return {
@@ -90,7 +90,7 @@ function sampleInput(): WrappedInput {
 
 describe("wrapped routes", () => {
   it("creates a wrapped deck, retrieves it via JSON API, and renders the 9:16 HTML player", async () => {
-    const createRes = await call("/pundora/api/v1/wrapped", {
+    const createRes = await call("/api/v1/wrapped", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(sampleInput()),
@@ -100,7 +100,7 @@ describe("wrapped routes", () => {
     const created = (await createRes.json()) as CreateWrappedResult;
 
     expect(created.id).toBeTruthy();
-    expect(created.url).toBe(`https://build40for40.com/pundora/s/${created.id}`);
+    expect(created.url).toBe(`https://wrapsody.lol/s/${created.id}`);
     expect(created.cardCount).toBe(created.deck.cards.length);
     expect(created.punStats.prefilled).toBe(1);
     expect(created.punStats.requested).toBe(2);
@@ -108,13 +108,13 @@ describe("wrapped routes", () => {
     expect(created.punStats.fallback).toBe(0);
 
     // Retrieve stored deck JSON
-    const getApiRes = await call(`/pundora/api/v1/wrapped/${created.id}`);
+    const getApiRes = await call(`/api/v1/wrapped/${created.id}`);
     expect(getApiRes.status).toBe(200);
     const fetchedDeck = (await getApiRes.json()) as WrappedDeck;
     expect(fetchedDeck).toEqual(created.deck);
 
     // Render shareable 9:16 HTML player
-    const htmlRes = await call(`/pundora/s/${created.id}`);
+    const htmlRes = await call(`/s/${created.id}`);
     expect(htmlRes.status).toBe(200);
     expect(htmlRes.headers.get("Content-Type")).toBe("text/html; charset=utf-8");
     expect(htmlRes.headers.get("Cache-Control")).toBe("private, max-age=300");
@@ -130,7 +130,7 @@ describe("wrapped routes", () => {
   });
 
   it("returns 400 on malformed JSON", async () => {
-    const res = await call("/pundora/api/v1/wrapped", {
+    const res = await call("/api/v1/wrapped", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: "{not valid json",
@@ -142,7 +142,7 @@ describe("wrapped routes", () => {
   });
 
   it("returns 400 with structured field errors on invalid schema", async () => {
-    const res = await call("/pundora/api/v1/wrapped", {
+    const res = await call("/api/v1/wrapped", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -164,11 +164,11 @@ describe("wrapped routes", () => {
   });
 
   it("returns 404 JSON for missing wrapped API id and 404 HTML for missing story id", async () => {
-    const apiRes = await call("/pundora/api/v1/wrapped/does-not-exist");
+    const apiRes = await call("/api/v1/wrapped/does-not-exist");
     expect(apiRes.status).toBe(404);
     expect(await apiRes.json()).toEqual({ error: "not_found" });
 
-    const htmlRes = await call("/pundora/s/does-not-exist");
+    const htmlRes = await call("/s/does-not-exist");
     expect(htmlRes.status).toBe(404);
     expect(htmlRes.headers.get("Content-Type")).toBe("text/html; charset=utf-8");
     const html = await htmlRes.text();
@@ -176,8 +176,8 @@ describe("wrapped routes", () => {
     expect(html).toContain("Story not found");
   });
 
-  it("renders the Product Builders demo deck on GET /pundora/s/demo", async () => {
-    const res = await call("/pundora/s/demo");
+  it("renders the Product Builders demo deck on GET /s/demo", async () => {
+    const res = await call("/s/demo");
     expect(res.status).toBe(200);
     expect(res.headers.get("Content-Type")).toBe("text/html; charset=utf-8");
     expect(res.headers.get("Cache-Control")).toBe("no-store");
@@ -192,25 +192,25 @@ describe("wrapped routes", () => {
   });
 
   it("returns 405 Method Not Allowed with Allow headers on wrapped routes", async () => {
-    const postOnly = await call("/pundora/api/v1/wrapped", { method: "GET" });
+    const postOnly = await call("/api/v1/wrapped", { method: "GET" });
     expect(postOnly.status).toBe(405);
     expect(postOnly.headers.get("Allow")).toBe("POST");
 
-    const getApiOnly = await call("/pundora/api/v1/wrapped/abc123", { method: "POST" });
+    const getApiOnly = await call("/api/v1/wrapped/abc123", { method: "POST" });
     expect(getApiOnly.status).toBe(405);
     expect(getApiOnly.headers.get("Allow")).toBe("GET");
 
-    const getDemoOnly = await call("/pundora/s/demo", { method: "POST" });
+    const getDemoOnly = await call("/s/demo", { method: "POST" });
     expect(getDemoOnly.status).toBe(405);
     expect(getDemoOnly.headers.get("Allow")).toBe("GET");
 
-    const getStoryOnly = await call("/pundora/s/abc123", { method: "DELETE" });
+    const getStoryOnly = await call("/s/abc123", { method: "DELETE" });
     expect(getStoryOnly.status).toBe(405);
     expect(getStoryOnly.headers.get("Allow")).toBe("GET");
   });
 
-  it("keeps existing GET /pundora/api/v1/greeting working", async () => {
-    const res = await call("/pundora/api/v1/greeting");
+  it("keeps existing GET /api/v1/greeting working", async () => {
+    const res = await call("/api/v1/greeting");
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ message: "The Worker says hi" });
   });
@@ -230,7 +230,7 @@ describe("wrapped routes", () => {
     };
 
     const postRes = await handleWrappedRequest(
-      new Request("http://localhost:8787/pundora/api/v1/wrapped", {
+      new Request("http://localhost:8787/api/v1/wrapped", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(sampleInput()),
@@ -242,11 +242,11 @@ describe("wrapped routes", () => {
     expect(postRes?.status).toBe(201);
     const created = (await postRes!.json()) as CreateWrappedResult;
     expect(created.id).toBe("kv-test-id");
-    expect(created.url).toBe("https://example.test/pundora/s/kv-test-id");
+    expect(created.url).toBe("https://example.test/s/kv-test-id");
     expect(backing.has("recap:kv-test-id")).toBe(true);
 
     const getRes = await handleWrappedRequest(
-      new Request("http://localhost:8787/pundora/api/v1/wrapped/kv-test-id"),
+      new Request("http://localhost:8787/api/v1/wrapped/kv-test-id"),
       env,
     );
     expect(getRes?.status).toBe(200);

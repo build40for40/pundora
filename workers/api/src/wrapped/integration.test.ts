@@ -59,11 +59,11 @@ describe("Wrapped end-to-end integration (Card 616 ingest + Card 614 pun engine 
     const env: ApiEnv = {
       OPENAI_API_KEY: "test-key",
       RECAPS: r2 as unknown as R2Bucket,
-      PUBLIC_BASE: "https://build40for40.com/pundora/api/v1",
+      PUBLIC_BASE: "https://wrapsody.lol/api/v1",
     };
 
     const postRes = await handleRequest(
-      new Request("https://internal.test/pundora/api/v1/wrapped", {
+      new Request("https://internal.test/api/v1/wrapped", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -94,7 +94,7 @@ describe("Wrapped end-to-end integration (Card 616 ingest + Card 614 pun engine 
       url: string;
       punStats: { requested: number; succeeded: number; fallback: number };
     };
-    expect(created.url).toBe(`https://build40for40.com/pundora/s/${created.id}`);
+    expect(created.url).toBe(`https://wrapsody.lol/s/${created.id}`);
     expect(created.punStats.requested).toBe(2);
     expect(created.punStats.succeeded).toBe(2);
     expect(created.punStats.fallback).toBe(0);
@@ -103,7 +103,7 @@ describe("Wrapped end-to-end integration (Card 616 ingest + Card 614 pun engine 
 
     // Fetch the rendered 9:16 story player from R2
     const htmlRes = await handleRequest(
-      new Request(`https://build40for40.com/pundora/s/${created.id}`),
+      new Request(`https://wrapsody.lol/s/${created.id}`),
       env,
       { fetchImpl: openaiFetch },
     );
@@ -113,7 +113,7 @@ describe("Wrapped end-to-end integration (Card 616 ingest + Card 614 pun engine 
     expect(html).toContain("We shipped so fast we left the dock in our wake.");
   });
 
-  it("wires POST /wrapped/from-chat end-to-end: WhatsApp parse -> gate -> Card 614 mock engine -> R2 -> /pundora/s/:id", async () => {
+  it("wires POST /wrapped/from-chat end-to-end: WhatsApp parse -> gate -> Card 614 mock engine -> R2 -> /s/:id", async () => {
     const r2 = createMockR2Bucket();
     const env: ApiEnv = {
       ENGINE: "mock",
@@ -121,7 +121,7 @@ describe("Wrapped end-to-end integration (Card 616 ingest + Card 614 pun engine 
     };
 
     const postRes = await handleRequest(
-      new Request("https://build40for40.com/pundora/api/v1/wrapped/from-chat", {
+      new Request("https://wrapsody.lol/api/v1/wrapped/from-chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -143,7 +143,7 @@ describe("Wrapped end-to-end integration (Card 616 ingest + Card 614 pun engine 
       deck: { cards: Array<{ type: string; story?: string }> };
     };
 
-    expect(created.url).toBe(`https://build40for40.com/pundora/s/${created.id}`);
+    expect(created.url).toBe(`https://wrapsody.lol/s/${created.id}`);
     expect(created.punStats.requested).toBeGreaterThanOrEqual(2);
     expect(created.punStats.succeeded).toBe(created.punStats.requested);
     expect(created.punStats.fallback).toBe(0);
@@ -157,7 +157,7 @@ describe("Wrapped end-to-end integration (Card 616 ingest + Card 614 pun engine 
 
     // Verify rendered HTML includes charts, first names, and puns
     const htmlRes = await handleRequest(
-      new Request(`https://build40for40.com/pundora/s/${created.id}`),
+      new Request(`https://wrapsody.lol/s/${created.id}`),
       env,
     );
     expect(htmlRes.status).toBe(200);

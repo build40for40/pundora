@@ -11,7 +11,7 @@ export const MAX_CHAT_CHARS = 2_000_000;
 type Json = (body: unknown, status: number, headers?: Record<string, string>) => Response;
 export interface WrapDeps {
   json: Json;
-  baseUrl: string; // e.g. https://host/pundora/api/v1
+  baseUrl: string; // e.g. https://host/api/v1
   fetchImpl?: typeof fetch;
 }
 

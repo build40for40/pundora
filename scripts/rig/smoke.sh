@@ -5,7 +5,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 STATE="$ROOT/.rig"
 PORT="${PORT:-8787}"
-BASE="http://localhost:$PORT/pundora/api/v1"
+BASE="http://localhost:$PORT/api/v1"
 APP_ID="com.build40for40.pundora"
 ok=0
 pass() { printf '  \033[32mok\033[0m   %s\n' "$*"; }
@@ -33,10 +33,10 @@ adb shell am force-stop "$APP_ID"
 adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 seen=0
 for _ in $(seq 1 20); do
-  if tail -n +"$((mark + 1))" "$STATE/worker.log" 2>/dev/null | grep -q '/pundora/api/v1/greeting'; then seen=1; break; fi
+  if tail -n +"$((mark + 1))" "$STATE/worker.log" 2>/dev/null | grep -q '/api/v1/greeting'; then seen=1; break; fi
   sleep 1
 done
-[ "$seen" = 1 ] && pass "the app reached the Worker from the emulator" || bad "the Worker saw no call from the app (is the app built with API_BASE=http://10.0.2.2:$PORT/pundora/api/v1?)"
+[ "$seen" = 1 ] && pass "the app reached the Worker from the emulator" || bad "the Worker saw no call from the app (is the app built with API_BASE=http://10.0.2.2:$PORT/api/v1?)"
 
 echo
 [ "$ok" = 0 ] && echo "Smoke test passed." || echo "Smoke test failed."

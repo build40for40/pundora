@@ -1,10 +1,10 @@
 // Wrap your own chat, on the web: the same /generate and /publish the app uses.
 // The file is read here in the browser, a WhatsApp .zip included, and only its text is sent.
 
-// The API answers on build40for40.com. Anywhere else (a preview link, localhost) calls it across
-// origins, which its CORS allows. ?api=http://localhost:8787/pundora/api/v1 points at a local Worker.
+// The API answers on wrapsody.lol. Anywhere else (a preview link, localhost) calls it across
+// origins, which its CORS allows. ?api=http://localhost:8787/api/v1 points at a local Worker.
 const API = new URLSearchParams(location.search).get("api")
-  || (location.hostname === "build40for40.com" ? "/pundora/api/v1" : "https://build40for40.com/pundora/api/v1");
+  || (location.hostname === "wrapsody.lol" ? "/api/v1" : "https://wrapsody.lol/api/v1");
 
 // The app's presets (apps/mobile/lib/models.dart), in the same order.
 const PRESETS = [

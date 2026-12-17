@@ -19,8 +19,8 @@ STATE="$ROOT/.rig"
 AVD_NAME="${AVD_NAME:-pundora_pixel}"
 PORT="${PORT:-8787}"
 APP_ID="com.build40for40.pundora"
-API_BASE_EMU="http://10.0.2.2:$PORT/pundora/api/v1"
-API_BASE_HOST="http://localhost:$PORT/pundora/api/v1"
+API_BASE_EMU="http://10.0.2.2:$PORT/api/v1"
+API_BASE_HOST="http://localhost:$PORT/api/v1"
 mkdir -p "$STATE"
 
 say() { printf '\n\033[1m%s\033[0m\n' "$*"; }

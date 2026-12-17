@@ -24,11 +24,11 @@ import {
 } from "./store.js";
 import type { ChilliLevel } from "./types.js";
 
-const WRAPPED_API_PATH = "/pundora/api/v1/wrapped";
-const WRAPPED_FROM_CHAT_PATH = "/pundora/api/v1/wrapped/from-chat";
+const WRAPPED_API_PATH = "/api/v1/wrapped";
+const WRAPPED_FROM_CHAT_PATH = "/api/v1/wrapped/from-chat";
 const WRAPPED_API_PREFIX = `${WRAPPED_API_PATH}/`;
-const STORY_DEMO_PATH = "/pundora/s/demo";
-const STORY_PREFIX = "/pundora/s/";
+const STORY_DEMO_PATH = "/s/demo";
+const STORY_PREFIX = "/s/";
 const MAX_CHAT_CHARS = 2_000_000;
 
 const HTML_HEADERS = {
@@ -100,7 +100,7 @@ function resolveBaseUrl(request: Request, env: WrappedEnv): string {
     return env.PUBLIC_BASE_URL.trim().replace(/\/+$/, "");
   }
   if (env.PUBLIC_BASE && env.PUBLIC_BASE.trim().length > 0) {
-    return env.PUBLIC_BASE.trim().replace(/\/pundora\/api\/v1\/?$/, "").replace(/\/+$/, "");
+    return env.PUBLIC_BASE.trim().replace(/\/api\/v1\/?$/, "").replace(/\/+$/, "");
   }
   return new URL(request.url).origin;
 }
@@ -144,7 +144,7 @@ export async function handleWrappedRequest(
 ): Promise<Response | null> {
   const { pathname } = new URL(request.url);
 
-  // POST /pundora/api/v1/wrapped
+  // POST /api/v1/wrapped
   if (pathname === WRAPPED_API_PATH) {
     if (request.method !== "POST") {
       return methodNotAllowed("POST");
@@ -184,7 +184,7 @@ export async function handleWrappedRequest(
     return Response.json(result, { status: 201 });
   }
 
-  // POST /pundora/api/v1/wrapped/from-chat
+  // POST /api/v1/wrapped/from-chat
   if (pathname === WRAPPED_FROM_CHAT_PATH) {
     if (request.method !== "POST") {
       return methodNotAllowed("POST");
@@ -267,7 +267,7 @@ export async function handleWrappedRequest(
     return Response.json(result, { status: 201 });
   }
 
-  // GET /pundora/api/v1/wrapped/:id
+  // GET /api/v1/wrapped/:id
   if (pathname.startsWith(WRAPPED_API_PREFIX)) {
     const id = extractSingleSegmentId(pathname, WRAPPED_API_PREFIX);
     if (id === null) return null;
@@ -285,7 +285,7 @@ export async function handleWrappedRequest(
     return Response.json(deck, { status: 200 });
   }
 
-  // GET /pundora/s/demo
+  // GET /s/demo
   if (pathname === STORY_DEMO_PATH) {
     if (request.method !== "GET") {
       return methodNotAllowed("GET");
@@ -305,7 +305,7 @@ export async function handleWrappedRequest(
     });
   }
 
-  // GET /pundora/s/:id
+  // GET /s/:id
   if (pathname.startsWith(STORY_PREFIX)) {
     const id = extractSingleSegmentId(pathname, STORY_PREFIX);
     if (id === null) return null;

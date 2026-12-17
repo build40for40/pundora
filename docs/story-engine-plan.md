@@ -15,14 +15,14 @@ This was built on an older snapshot of the repo and then moved onto `main` after
 
 ## Endpoint
 
-`POST /pundora/api/v1/recap`, multipart:
+`POST /api/v1/recap`, multipart:
 
 - `file`: the export (`.txt`, `.zip` or Slack `.json`). Over 20 MB is a 413. Unreadable is a 400.
 - `group_name` (optional), `dials` (optional JSON, `Partial<Licence>`), `debug` (optional, honoured only when the Worker has `RECAP_DEBUG=true`).
 
 The Worker parses the file straight away (so a bad file fails fast), creates an unguessable id (128 bits, base64url), hands the normalised messages to that id's `RecapJob` and returns `202 { id }`. The raw file is dropped as soon as it's parsed.
 
-`GET /pundora/api/v1/recap/:id` returns `{ status: 'working'|'done'|'failed', stage?, recap?, error? }`. Stages: `counting`, `reading_the_room`, `finding_stories`, `writing_puns`, `composing`, `checking`.
+`GET /api/v1/recap/:id` returns `{ status: 'working'|'done'|'failed', stage?, recap?, error? }`. Stages: `counting`, `reading_the_room`, `finding_stories`, `writing_puns`, `composing`, `checking`.
 
 503 while `ANTHROPIC_API_KEY` is missing (unless `RECAP_MODEL=fake`).
 

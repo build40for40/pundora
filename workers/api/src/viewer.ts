@@ -12,7 +12,7 @@ const TOKENS = `:root{--paper:#ffffff;--tissue:#e9ecef;--port:#5c0f2c;--port-fad
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--radius-block:0;--radius-pill:999px}`;
 
 // The Worker serves these itself (workers/api/public, from scripts/sync-viewer-assets.sh).
-const ASSET = "/pundora/api/v1/viewer";
+const ASSET = "/api/v1/viewer";
 const FONTS = `@font-face{font-family:"Figtree";src:url(${ASSET}/fonts/Figtree.ttf) format("truetype");font-weight:300 900;font-display:swap}
 @font-face{font-family:"Shrikhand";src:url(${ASSET}/fonts/Shrikhand-Regular.ttf) format("truetype");font-weight:400;font-display:swap}`;
 
@@ -31,7 +31,7 @@ const LOGO: Record<CardColour, string> = {
   port: "wrapsody-on-maroon.svg",
   paper: "wrapsody-on-white.svg",
 };
-const SITE = "https://build40for40.com/wrapsody";
+const SITE = "https://wrapsody.lol";
 const IMAGES = new Set(["man", "woman", "unwrap", "pint", "loaf", "owl", "thumb", "wave", "bubble", "ginger"]);
 // Stories shared before the new name can ask for pictures that have gone.
 const RENAMED: Record<string, string> = { hands: "unwrap", gift: "bubble" };
@@ -82,7 +82,7 @@ function cardHtml(c: Card, i: number, total: number): string {
     return `<section class="card story-deck" style="background:var(--${c.colour});color:${INK[c.colour]}" aria-label="${esc(c.alt)}" data-i="${i}"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody"><span class="n">${i + 1}/${total}</span>${img || callout ? `<div class="feature">${callout}<div class="art">${img}</div></div>` : ""}<div class="copy" role="region" aria-label="${esc(c.title)}" tabindex="0">${body}</div></div></section>`;
   } else if (c.kind === "share") {
     const tiles = (c.tiles ?? []).map((t) => `<li><b>${esc(t.value)}</b> ${esc(t.label)}</li>`).join("");
-    body = `<h2 class="head" style="font-size:${px(fit(c.title ?? "", 40, 24, 100, DISPLAY, 1.06))}">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul><p class="end"><a class="pill" href="${SITE}/">Wrap your own chat</a></p><p class="end"><a class="plain" href="${SITE}/">build40for40.com/wrapsody</a></p>`;
+    body = `<h2 class="head" style="font-size:${px(fit(c.title ?? "", 40, 24, 100, DISPLAY, 1.06))}">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul><p class="end"><a class="pill" href="${SITE}/">Wrap your own chat</a></p><p class="end"><a class="plain" href="${SITE}/">wrapsody.lol</a></p>`;
   }
   return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" aria-label="${esc(c.alt)}" data-i="${i}"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody"><span class="n">${i + 1}/${total}</span><div class="pic">${img}</div><div class="txt">${body}</div></div></section>`;
 }

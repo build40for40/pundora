@@ -16,8 +16,8 @@ describe("viewer page", () => {
     const loaded = [...html.matchAll(/(?:src|url)\(?=?"?(https?:\/\/[^"')\s>]+)/g)].map((m) => m[1]);
     expect(loaded).toEqual([]);
     expect(html).not.toContain("fonts.googleapis.com");
-    expect(html).toContain("/pundora/api/v1/viewer/img/owl.webp");
-    expect(html).toContain("/pundora/api/v1/viewer/fonts/Shrikhand-Regular.ttf");
+    expect(html).toContain("/api/v1/viewer/img/owl.webp");
+    expect(html).toContain("/api/v1/viewer/fonts/Shrikhand-Regular.ttf");
   });
 
   it("serves its assets through the ASSETS binding, with a cache header, and nothing else", async () => {
@@ -28,11 +28,11 @@ describe("viewer page", () => {
         return new Response("webp", { status: 200, headers: { "content-type": "image/webp" } });
       },
     } as unknown as Fetcher;
-    const ok = await handleRequest(new Request("https://example.test/pundora/api/v1/viewer/img/owl.webp"), { ASSETS });
+    const ok = await handleRequest(new Request("https://example.test/api/v1/viewer/img/owl.webp"), { ASSETS });
     expect(ok.status).toBe(200);
     expect(ok.headers.get("cache-control")).toContain("max-age");
     expect(seen).toEqual(["/img/owl.webp"]);
-    const bad = await handleRequest(new Request("https://example.test/pundora/api/v1/viewer/secret/x.txt"), { ASSETS });
+    const bad = await handleRequest(new Request("https://example.test/api/v1/viewer/secret/x.txt"), { ASSETS });
     expect(bad.status).not.toBe(200);
     expect(seen).toHaveLength(1);
   });

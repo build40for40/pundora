@@ -27,7 +27,7 @@ Then `pnpm install` from the repo root.
 3. Boots it (`HEADLESS=1` for no window).
 4. Starts the API Worker with `wrangler dev` on port 8787, with local storage under `.rig/` (gitignored). It uses the **mock engine** when `workers/api/.dev.vars` has no `ANTHROPIC_API_KEY`, and the **real engine** when it does. The first run copies `.dev.vars.example` for you.
 5. Pushes the fixtures in `fixtures/whatsapp/` into the emulator's `Download` folder.
-6. Runs the app on the emulator with `--dart-define=API_BASE=http://10.0.2.2:8787/pundora/api/v1` (10.0.2.2 is how the emulator reaches the laptop). Debug builds allow plain http for this; release builds do not.
+6. Runs the app on the emulator with `--dart-define=API_BASE=http://10.0.2.2:8787/api/v1` (10.0.2.2 is how the emulator reaches the laptop). Debug builds allow plain http for this; release builds do not.
 
 Other targets: `make rig-smoke` (proves the emulator, Worker and app are talking), `make rig-stop` (stops the Worker and emulator this script started).
 
@@ -45,7 +45,7 @@ Other targets: `make rig-smoke` (proves the emulator, Worker and app are talking
 
 ## The Worker routes the app uses
 
-All under `/pundora/api/v1`. The rig runs the Worker with `--env rig`, which binds a local R2 bucket (`RECAPS`, persisted in `.rig/wrangler`).
+All under `/api/v1`. The rig runs the Worker with `--env rig`, which binds a local R2 bucket (`RECAPS`, persisted in `.rig/wrangler`).
 
 | Route | What it does |
 | --- | --- |
@@ -58,7 +58,7 @@ All under `/pundora/api/v1`. The rig runs the Worker with `--env rig`, which bin
 More decisions:
 
 - Share links come from `PUBLIC_BASE` when it is set (the rig sets it to the emulator's `10.0.2.2` address), else from the request URL.
-- The viewer is at `/pundora/api/v1/r/:id` for now, because the Worker's routes are `/pundora/api/*`. The PRD's `/pundora/r/:id` needs a route change.
+- The viewer is at `/api/v1/r/:id` for now, because the Worker's routes are `/api/*`. The PRD's `/r/:id` needs a route change.
 - The Worker serves the viewer's fonts, logos and cut-outs itself, from `workers/api/public`. Run `scripts/sync-viewer-assets.sh` after a change to `brand/`.
 - The mock engine and the real one both go through `/generate`. The real one runs the existing single-pun prompt once per story window (the five dials are folded into the old chilli level) until Nic's v0.2 prompt lands.
 - Production has no recap bucket yet, so `/publish` answers 503 there. Creating `pundora-recaps` and binding it as `RECAPS` is a follow-up that touches the shared Cloudflare account.

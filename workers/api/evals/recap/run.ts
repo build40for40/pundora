@@ -2,7 +2,7 @@
  * Recap evals: runs the four fixture chats through POST /recap, checks the results hard, and asks a judge for scores.
  *
  *   pnpm eval:recap                       against http://localhost:8787 (pnpm dev:api, with RECAP_DEBUG=true in .dev.vars)
- *   pnpm eval:recap --base production     against build40for40.com (no diagnostics there, so recall uses the card text)
+ *   pnpm eval:recap --base production     against wrapsody.lol (no diagnostics there, so recall uses the card text)
  *   pnpm eval:recap --only family --no-judge --save-baseline
  *
  * The judge needs ANTHROPIC_API_KEY (read from the environment or workers/api/.dev.vars). Every run costs real tokens.
@@ -31,8 +31,8 @@ const { values: args } = parseArgs({
   },
 });
 const BASES: Record<string, string> = {
-  local: "http://localhost:8787/pundora/api/v1",
-  production: "https://build40for40.com/pundora/api/v1",
+  local: "http://localhost:8787/api/v1",
+  production: "https://wrapsody.lol/api/v1",
 };
 const base = BASES[args.base as string] ?? (args.base as string);
 
