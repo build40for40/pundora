@@ -1,8 +1,8 @@
 import type { PunEngine } from "./cards.js";
-import { generatePunWithClaude } from "./claude.js";
+import { generatePunWithOpenAI } from "./claude.js";
 import { mockPun } from "./mock.js";
 import { PROMPT_VERSION } from "./prompt.js";
-import { DEFAULT_ANTHROPIC_MODEL, type ApiEnv, type ChilliLevel, type Dials } from "./types.js";
+import { DEFAULT_OPENAI_MODEL, type ApiEnv, type ChilliLevel, type Dials } from "./types.js";
 
 /** The old single chilli level, from the five dials, until Nic's v0.2 prompt takes the dials as they are. */
 export function chilliFromDials(d: Dials): ChilliLevel {
@@ -10,7 +10,7 @@ export function chilliFromDials(d: Dials): ChilliLevel {
 }
 
 export interface EngineChoice {
-  name: "mock" | "claude";
+  name: "mock" | "openai";
   promptVersion: string;
   engine: PunEngine;
 }
@@ -26,16 +26,16 @@ export function pickEngine(env: ApiEnv, fetchImpl?: typeof fetch): EngineChoice 
       },
     };
   }
-  const apiKey = env.ANTHROPIC_API_KEY?.trim();
+  const apiKey = env.OPENAI_API_KEY?.trim();
   if (!apiKey) return null;
   return {
-    name: "claude",
+    name: "openai",
     promptVersion: PROMPT_VERSION,
     engine: {
       pun: (text, dials, _seed, context) =>
-        generatePunWithClaude({
+        generatePunWithOpenAI({
           apiKey,
-          model: env.ANTHROPIC_MODEL?.trim() || DEFAULT_ANTHROPIC_MODEL,
+          model: env.OPENAI_MODEL?.trim() || DEFAULT_OPENAI_MODEL,
           request: { text, chilli: chilliFromDials(dials), context },
           fetchImpl,
         }),

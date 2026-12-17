@@ -1,6 +1,6 @@
-import { generatePunWithClaude } from "../claude.js";
+import { generatePunWithOpenAI } from "../claude.js";
 import { mockPun } from "../mock.js";
-import { DEFAULT_ANTHROPIC_MODEL } from "../types.js";
+import { DEFAULT_OPENAI_MODEL } from "../types.js";
 import type { ChilliLevel } from "./types.js";
 
 export interface PunRequest {
@@ -189,7 +189,7 @@ export class ClaudePunClient implements PunClient {
 
   constructor(options: ClaudePunClientOptions) {
     this.apiKey = options.apiKey;
-    this.model = options.model?.trim() || DEFAULT_ANTHROPIC_MODEL;
+    this.model = options.model?.trim() || DEFAULT_OPENAI_MODEL;
     this.fetchImpl = options.fetchImpl;
   }
 
@@ -197,7 +197,7 @@ export class ClaudePunClient implements PunClient {
     if (signal?.aborted) {
       throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
     }
-    return generatePunWithClaude({
+    return generatePunWithOpenAI({
       apiKey: this.apiKey,
       model: this.model,
       request: {

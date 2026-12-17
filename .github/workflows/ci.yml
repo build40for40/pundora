@@ -149,7 +149,7 @@ jobs:
       group: deploy
       cancel-in-progress: false
     env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
     steps:
       - uses: build40for40/actions/setup@v1
         id: setup
@@ -161,7 +161,7 @@ jobs:
           working-directory: workers/api
           package-manager: ${{ steps.setup.outputs.package-manager }}
           secrets: |
-            ANTHROPIC_API_KEY
+            OPENAI_API_KEY
       - name: Deploy the landing page
         uses: build40for40/actions/deploy-worker@v1
         with:

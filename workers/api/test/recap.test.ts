@@ -71,13 +71,13 @@ describe("recap", async () => {
     expect((await call("/pundora/api/v1/recap")).status).toBe(405);
   });
 
-  it("answers 503 while the Anthropic key is missing", async () => {
+  it("answers 503 while the OpenAI key is missing", async () => {
     const worker = (await import("../src/index.ts")).default;
     const { env } = await import("cloudflare:workers");
     const form = new FormData();
     form.set("file", new File([fixture.content], "chat.txt"));
     const request = new Request("https://build40for40.com/pundora/api/v1/recap", { method: "POST", body: form });
-    const response = await worker.fetch(request as never, { ...env, ANTHROPIC_API_KEY: "", RECAP_MODEL: "claude" });
+    const response = await worker.fetch(request as never, { ...env, OPENAI_API_KEY: "", RECAP_MODEL: "openai" });
     expect(response.status).toBe(503);
   });
 });

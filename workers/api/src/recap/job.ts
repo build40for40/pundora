@@ -1,7 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { FakeModel } from "./fake-model.ts";
 import type { Ingested } from "./ingest.ts";
-import { AnthropicModel, type ModelClient } from "./model.ts";
+import { OpenAIModel, type ModelClient } from "./model.ts";
 import { runPipeline } from "./pipeline.ts";
 import { Card614PunClient, ClaudePunClient, type PunClient } from "./pun.ts";
 import type { Licence, Stage, Stats, StoredRecap } from "./types.ts";
@@ -93,7 +93,9 @@ export class RecapJob extends DurableObject<Env> {
   }
 
   private model(): ModelClient {
-    return this.env.RECAP_MODEL === "fake" ? new FakeModel() : new AnthropicModel(this.env.ANTHROPIC_API_KEY ?? "");
+    return this.env.RECAP_MODEL === "fake"
+      ? new FakeModel()
+      : new OpenAIModel(this.env.OPENAI_API_KEY ?? "", this.env.OPENAI_MODEL);
   }
 
   private punClient(model: ModelClient): PunClient {
@@ -101,8 +103,8 @@ export class RecapJob extends DurableObject<Env> {
       return new ClaudePunClient(model);
     }
     return new Card614PunClient({
-      apiKey: this.env.ANTHROPIC_API_KEY ?? "",
-      model: this.env.ANTHROPIC_MODEL,
+      apiKey: this.env.OPENAI_API_KEY ?? "",
+      model: this.env.OPENAI_MODEL,
     });
   }
 
