@@ -1,6 +1,6 @@
 import { generatePunWithClaude } from "../claude.js";
 import { mockPun } from "../mock.js";
-import punPrompt from "../prompts/pun.md";
+import { buildSinglePunSystemPrompt } from "../prompt-v03.js";
 import judgePrompt from "../prompts/pun-judge.md";
 import { DEFAULT_ANTHROPIC_MODEL, MAX_CONTEXT_LENGTH, MAX_TEXT_LENGTH } from "../types.js";
 import { callJson, type ModelClient } from "./model.ts";
@@ -27,8 +27,7 @@ export interface PunClient {
 }
 
 /**
- * Writes puns with the local prompt in src/prompts/pun.md, until Card 614's POST /pun is live.
- * Then swap in an HttpPunClient with the same interface.
+ * Writes puns via a `ModelClient` using the single shared pun core (`PUN_CORE_V03`).
  */
 export class ClaudePunClient implements PunClient {
   private readonly model: ModelClient;
@@ -39,7 +38,7 @@ export class ClaudePunClient implements PunClient {
   async generatePun(req: PunRequest): Promise<PunResponse | null> {
     const out = await callJson(this.model, {
       stage: "pun",
-      system: punPrompt,
+      system: buildSinglePunSystemPrompt(),
       effort: "medium",
       schema: PunResult,
       input: {

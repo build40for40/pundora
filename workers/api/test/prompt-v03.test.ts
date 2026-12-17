@@ -3,15 +3,17 @@ import {
   buildMeetingSystemPrompt,
   buildMeetingUserPrompt,
   buildRecapSystemPromptV03,
+  buildSinglePunSystemPrompt,
   CHILLI_DIALS,
   PUN_CORE_V03,
 } from "../src/prompt-v03.js";
 import { DEFAULT_CHILLI, DEFAULT_DIALS } from "../src/types.js";
 
 describe("prompt v0.3", () => {
-  it("gives both apps the same pun core", () => {
+  it("gives all pun paths the same pun core", () => {
     expect(buildRecapSystemPromptV03().startsWith(PUN_CORE_V03)).toBe(true);
     expect(buildMeetingSystemPrompt().startsWith(PUN_CORE_V03)).toBe(true);
+    expect(buildSinglePunSystemPrompt().startsWith(PUN_CORE_V03)).toBe(true);
   });
 
   it("keeps the v0.2 card contract for Wrapsody but drops the old scores", () => {
