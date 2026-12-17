@@ -1,5 +1,7 @@
 # Pundora Architecture
 
+> **Now called Wrapsody.** The day moved from a pun engine to the story of the group chat, with a pun now and then. Pundora is a stretch app of its own. `brand/brand.json` has the current name, words, logo files (`wrapsody-on-*.svg`) and pictures (`hands.webp` is now `unwrap.webp`), and wins where this file says otherwise. The rest is still to be updated by its owners.
+
 Pundora turns group chats and transcripts into Spotify Wrapped-style, pun-laced stories. The system is deliberately split into **three isolated modules** connected by explicit JSON contracts so each part can be built, tested, and deployed independently.
 
 ## 1. System Overview & Module Boundaries

@@ -1,61 +1,75 @@
 {
-  "version": "1.0",
+  "version": "2.1",
+  "howToUse": {
+    "start": "Read this file before building a screen, a card or a page, or writing any words. People and coding agents use the same file",
+    "paths": "Every path in here starts from the brand/ folder",
+    "fromOutsideTheRepo": "https://raw.githubusercontent.com/build40for40/pundora/main/brand/brand.json (public, no login). Swap brand.json for any other path to get that file",
+    "web": "Copy brand/tokens.css for the colours, type, spacing and wrapping papers. Load the fonts from typography.googleFonts",
+    "app": "apps/mobile/lib/tokens.dart holds the same colours, and a test fails if they drift from tokens.css",
+    "pictures": "Pick from imagery.set by its use line. Need one that isn't there? Add a prompt to brand/imagery/generate.py so it matches",
+    "askAnAgent": "Read brand/brand.json and follow it. Use only its colours, fonts, pictures and voice, and check text colours against colour.contrast",
+    "changeIt": "Edit this file, run python3 brand/build.py, then scripts/sync-viewer-assets.sh, and commit what they rebuilt. Never edit tokens.css, samples/ or the PDF by hand"
+  },
   "name": {
-    "app": "Pundora",
-    "direction": "Pull the Other One"
+    "app": "Wrapsody",
+    "direction": "That's a Wrap",
+    "url": "build40for40.com/wrapsody",
+    "futureUrl": "wrapsody.lol",
+    "formerly": "Pundora, now a separate stretch app with its own complete guidelines in brand/pundora/"
   },
   "frame": {
     "who": "Anyone in a group chat: friends, family, flatmates, work teams. They share their chat in, and share the story back to the same people.",
-    "what": "A pun engine. A chat goes in and comes back as a Wrapped style story: daft numbers, real quotes and terrible puns.",
+    "what": "A group chat, wrapped. A chat goes in and comes back as a story: daft numbers, real quotes, who's who and the moments everyone forgot. A pun turns up now and then.",
     "where": "On a phone, opened from the share sheet, then passed round the group as a link.",
     "when": "Any time a chat needs a laugh, and above all at the end of a year, a trip or a project.",
-    "why": "Humour pulls you out of tunnel vision and helps things stick. A pun says: hey, I heard you.",
-    "feeling": "A laugh you're slightly ashamed of. Ironic, warm, so bad it's good."
+    "why": "A chat holds a year of in-jokes and near misses, then it all scrolls away. Wrapsody gives it back to the people who wrote it.",
+    "feeling": "That was us. Fond, funny and slightly exposed, like a good best man's speech."
   },
   "idea": {
-    "metaphor": "A Christmas cracker, pulled by a graphic designer",
-    "summary": "The cracker gives us the bang, the paper crown and the awful joke. The design gives it a straight face: flat blocks of colour, tidy layouts, black and white photo cut-outs, and one huge slanted punchline. The sillier the joke, the more seriously it's set. Festive at heart, but it works in July.",
-    "tagline": "You said it. We made it punderful.",
-    "subline": "Your group chat's year, in terrible puns.",
+    "metaphor": "A present for the group chat, wrapped by a graphic designer",
+    "summary": "Wrap, plus rhapsody: a big, sweeping performance about something small. The chat is the present and the story is the unwrapping. Everything daft gets gift wrapped: the bread, the pint, the owl. The design keeps a straight face with flat blocks of colour, tidy layouts, black and white people and one huge slanted line. Festive at heart, but it works in July.",
+    "tagline": "You said it. We wrapped it.",
+    "subline": "Your group chat's greatest hits, ready to send back.",
     "never": [
+      "A pun machine: puns are the seasoning, never the point",
       "A kids' app: no crayons, googly eyes, cartoon mascots or bouncy rainbow colours",
-      "Christmas overload: no snowflakes, holly, baubles, Santa or red and green together",
-      "Fake craft: no felt, glitter, stitching, washi tape or paper texture behind things",
-      "A soft pastel scrapbook: no florals, lace or handwriting",
+      "Christmas overload: no snowflakes, holly, baubles, Santa or bright red with green",
+      "Fake craft: no felt, glitter, stitching, washi tape or handwriting. Wrapping paper, ribbon and sticky tape are ours, and that's the lot",
+      "A soft pastel scrapbook: no florals, lace or pale watercolours",
       "A tasteful beige app: no cream backgrounds, thin serifs or burnt orange"
     ]
   },
   "principles": {
     "items": [
-      "One joke per card. The number sets it up, the pun lands it",
-      "Straight face, silly words: the layout never winks, the copy does all the winking",
-      "Flat blocks of colour, then one daft cut-out on top",
+      "One moment per card. The number sets it up, the line lands it",
+      "Straight face, silly subject: the layout never winks, the words do",
+      "Flat blocks of colour, then one daft gift wrapped thing on top",
       "The chat is the star: quote what people really said, and count what really happened",
-      "If it needs explaining, cut it. If it gets a groan, ship it",
+      "Pick the detail only this group would get. If it fits any chat, cut it",
       "Laugh with the group, never at one person"
     ]
   },
   "logo": {
-    "summary": "Seven letters from seven scraps of print, set almost straight. It's the only place the letters are mixed up.",
+    "summary": "Eight letters from eight scraps of print, set almost straight. It's the only place the letters are mixed up.",
     "files": [
       {
-        "file": "logo/pundora-on-white.svg",
+        "file": "logo/wrapsody-on-white.svg",
         "use": "On Paper or Tissue"
       },
       {
-        "file": "logo/pundora-on-green.svg",
+        "file": "logo/wrapsody-on-green.svg",
         "use": "On Baize"
       },
       {
-        "file": "logo/pundora-on-lilac.svg",
+        "file": "logo/wrapsody-on-lilac.svg",
         "use": "On Parma Violet"
       },
       {
-        "file": "logo/pundora-on-yellow.svg",
+        "file": "logo/wrapsody-on-yellow.svg",
         "use": "On Custard"
       },
       {
-        "file": "logo/pundora-on-maroon.svg",
+        "file": "logo/wrapsody-on-maroon.svg",
         "use": "On Port"
       }
     ],
@@ -63,7 +77,75 @@
       "Pick the file that matches the background, so no scrap ever disappears into it",
       "At least 96px wide, with one scrap of clear space all round",
       "Never retype it, recolour it, straighten it or put it on a photo",
-      "In a sentence the name is just Pundora, in the same font as the words around it"
+      "In a sentence the name is just Wrapsody, in the same font as the words around it"
+    ]
+  },
+  "wrapping": {
+    "summary": "Wrapping is what makes it Wrapsody. A story starts as a closed present, opens with a tear, and every daft object inside is still half wrapped.",
+    "papers": [
+      {
+        "name": "Lilac stripe",
+        "token": "paper-lilac-stripe",
+        "pattern": "stripe",
+        "colours": [
+          "Parma Violet",
+          "Paper"
+        ],
+        "use": "Behind cut-outs on yellow, green or white cards"
+      },
+      {
+        "name": "Green stripe",
+        "token": "paper-green-stripe",
+        "pattern": "stripe",
+        "colours": [
+          "Baize",
+          "Paper"
+        ],
+        "use": "The border of the summary card, thin bands between sections"
+      },
+      {
+        "name": "Custard spot",
+        "token": "paper-custard-spot",
+        "pattern": "spot",
+        "colours": [
+          "Custard",
+          "Port"
+        ],
+        "use": "Closed presents, covers, loading"
+      },
+      {
+        "name": "Port spot",
+        "token": "paper-port-spot",
+        "pattern": "spot",
+        "colours": [
+          "Port",
+          "Custard"
+        ],
+        "use": "Small blocks and bands on light cards"
+      }
+    ],
+    "parts": [
+      {
+        "name": "Closed present",
+        "file": "imagery/front.webp",
+        "use": "The first card of every story, and loading. Crop it, never stretch it"
+      },
+      {
+        "name": "Torn paper",
+        "file": "imagery/torn.webp",
+        "use": "A see-through hole to put a person in. Keep them behind the paper at the bottom and in front at the top, so they burst out. Once per screen"
+      },
+      {
+        "name": "Gift tag",
+        "use": "A flat Paper rectangle tilted 2 degrees: To, the name of the chat, then the logo. The only tilted thing in the design"
+      }
+    ],
+    "rules": [
+      "One wrapped thing per card. If everything is wrapped, nothing is",
+      "Wrap it badly: crumpled corners, a wonky bow, too much tape. Leave enough showing to see what it is",
+      "Never put words straight onto a pattern. Use a flat block or a gift tag",
+      "Stripes slant at 45 degrees and spots sit on a regular grid. No other patterns",
+      "Wrapping works for birthdays, leaving dos and July. If it only makes sense at Christmas, change it"
     ]
   },
   "colour": {
@@ -126,8 +208,8 @@
     },
     "rules": [
       "Every card has one main colour, and no two cards in a row share it",
-      "Two or three flat blocks per card at most, with hard edges",
-      "The blue of the crown and the present lives in the photos only. It's never a colour for type, buttons or panels"
+      "Two or three blocks per card at most, with hard edges. One of them can be a wrapping paper",
+      "Wrapping in photos is a little richer than the flat colours. Don't pick colours from the photos, use these"
     ],
     "never": [
       "Black text or black backgrounds",
@@ -240,7 +322,7 @@
           400
         ],
         "source": "https://fonts.google.com/specimen/Shrikhand",
-        "use": "Numbers, puns and headlines. Fat, slanted and far too pleased with itself"
+        "use": "Numbers, headlines and closing lines. Fat, slanted and far too pleased with itself"
       },
       {
         "role": "Everything else",
@@ -271,16 +353,16 @@
         "size": 40,
         "lineHeight": 1.06,
         "tracking": "-0.01em",
-        "sample": "2026 is pun and done."
+        "sample": "That's a wrap on 2026."
       },
       {
-        "name": "Pun",
+        "name": "Punchline",
         "family": "Shrikhand",
         "weight": 400,
         "size": 28,
         "lineHeight": 1.06,
         "tracking": "-0.01em",
-        "sample": "You lot are seriously gif-ted."
+        "sample": "Words were never your thing."
       },
       {
         "name": "Label",
@@ -298,7 +380,7 @@
         "size": 17,
         "lineHeight": 1,
         "tracking": "0",
-        "sample": "Pull your own cracker"
+        "sample": "Wrap your own chat"
       },
       {
         "name": "Body",
@@ -307,7 +389,7 @@
         "size": 16,
         "lineHeight": 1.45,
         "tracking": "0",
-        "sample": "Share a chat in and we'll find the jokes."
+        "sample": "Share a chat in and we'll find the good bits."
       },
       {
         "name": "Note",
@@ -323,73 +405,140 @@
       "Sizes are for a 390px wide phone. Scale Shrikhand up on bigger screens, keep Figtree close to these",
       "Shrikhand never goes under 24px, and never runs past four lines",
       "Shrikhand has one weight: never fake a bold, never set it in capitals, never straighten it",
-      "Puns are 12 words or fewer. If it doesn't fit, rewrite the pun before you shrink the type",
-      "Keep a hyphenated pun on one line: gif-ted, never gif- then ted",
+      "Closing lines are 12 words or fewer. If it doesn't fit, rewrite the line before you shrink the type",
       "Always left aligned. Centre only the link at the bottom of the last card"
-    ]
+    ],
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Shrikhand&display=swap"
   },
   "imagery": {
-    "summary": "Deadpan 1950s style photographs of people and hands in black and white, plus one daft object in full colour. Cut out cleanly and dropped on flat colour.",
+    "summary": "Deadpan 1950s style photographs of people, hands and animals in black and white, with gift wrapping in full colour. Cut out cleanly and dropped on flat colour.",
     "rules": [
-      "People, hands and animals are always black and white. Food and objects are always full colour",
+      "People, hands and animals are always black and white. Wrapping, ribbon, food and objects are always full colour",
       "One cut-out per card, big enough to be funny, breaking out of its colour block",
-      "The picture is the pun's straight man: an owl for night owls, a thumb for the chattiest person",
+      "The picture plays it straight: a wrapped owl for night owls, a thumb with a bow for the chattiest person",
+      "Paper in photos comes in our colours, striped or spotted, with a ribbon in a different one. Put it on a background that isn't the same colour",
       "Clean scissor edges, no white outline, no shadow, no tilt",
       "Every person is invented. Never use or copy a photo of anybody in the chat, or a real public figure"
     ],
     "set": [
       {
+        "file": "imagery/front.webp",
+        "what": "Closed present",
+        "use": "First card, loading",
+        "on": [
+          "any"
+        ]
+      },
+      {
+        "file": "imagery/torn.webp",
+        "what": "Torn paper with a hole",
+        "use": "Landing page, share picture, app home",
+        "on": [
+          "Baize",
+          "Custard"
+        ]
+      },
+      {
+        "file": "imagery/unwrap.webp",
+        "what": "Hands tearing open a present",
+        "use": "Opening and loading",
+        "on": [
+          "Parma Violet",
+          "Paper",
+          "Baize"
+        ]
+      },
+      {
         "file": "imagery/man.webp",
-        "what": "Man laughing",
-        "use": "Cover and landing page"
+        "what": "Man laughing, bow on his head",
+        "use": "Covers, landing page",
+        "on": [
+          "Baize",
+          "Parma Violet",
+          "Port"
+        ]
       },
       {
         "file": "imagery/woman.webp",
-        "what": "Woman groaning into her palm",
-        "use": "After an especially bad pun"
+        "what": "Woman laughing, tangled in ribbon",
+        "use": "Moments to forget",
+        "on": [
+          "Baize",
+          "Custard",
+          "Paper"
+        ]
       },
       {
         "file": "imagery/wave.webp",
-        "what": "Doorman waving",
-        "use": "New people joining"
-      },
-      {
-        "file": "imagery/hands.webp",
-        "what": "Hands pulling a cracker",
-        "use": "Opening and loading"
+        "what": "Doorman bursting out of a parcel",
+        "use": "New people joining",
+        "on": [
+          "Baize",
+          "Custard"
+        ]
       },
       {
         "file": "imagery/owl.webp",
-        "what": "Barn owl",
-        "use": "Late night messages"
+        "what": "Barn owl, wrapped to the neck",
+        "use": "Late night messages",
+        "on": [
+          "Port",
+          "Baize",
+          "Parma Violet"
+        ]
       },
       {
         "file": "imagery/thumb.webp",
-        "what": "Giant thumb",
-        "use": "Who types the most"
+        "what": "Thumb with a bow on",
+        "use": "Who types the most",
+        "on": [
+          "Custard",
+          "Parma Violet",
+          "Paper"
+        ]
+      },
+      {
+        "file": "imagery/bubble.webp",
+        "what": "Speech bubble, gift wrapped",
+        "use": "Messages, GIFs, the app icon",
+        "on": [
+          "Parma Violet",
+          "Custard",
+          "Paper"
+        ]
       },
       {
         "file": "imagery/loaf.webp",
-        "what": "Loaf in a paper crown",
-        "use": "Quote cards about food"
-      },
-      {
-        "file": "imagery/gift.webp",
-        "what": "Badly wrapped present",
-        "use": "GIFs and things shared"
+        "what": "Bread in a badly wrapped bag",
+        "use": "Quotes about food",
+        "on": [
+          "Baize",
+          "Parma Violet",
+          "Paper"
+        ]
       },
       {
         "file": "imagery/pint.webp",
-        "what": "Pint",
-        "use": "Plans that never happened"
+        "what": "Half wrapped pint",
+        "use": "Plans that never happened",
+        "on": [
+          "Custard",
+          "Port",
+          "Baize"
+        ]
       },
       {
         "file": "imagery/ginger.webp",
-        "what": "Unimpressed gingerbread man",
-        "use": "Errors and empty screens"
+        "what": "Unimpressed gingerbread man, half wrapped",
+        "use": "Errors, empty screens",
+        "on": [
+          "Port",
+          "Custard",
+          "Parma Violet"
+        ]
       }
     ],
-    "makeMore": "brand/imagery/generate.py holds the prompts. Add a subject and keep the rest of the prompt, so the set stays consistent. Aim for about 30.",
+    "makeMore": "brand/imagery/generate.py holds every prompt. Add a subject and keep the shared wording, so the set stays consistent. Aim for about 30.",
     "referenceOnly": [
       "The Collage Kit Vol. 2 cover: bold blocks, photo cut-outs, odd lettering",
       "Granola: black and white objects on flat colour",
@@ -398,7 +547,7 @@
     ]
   },
   "components": {
-    "shapes": "Colour blocks and cards have square corners. Buttons are full pills. Circles only go behind a cut-out. No shadows or outlines.",
+    "shapes": "Colour blocks and cards have square corners. Buttons are full pills. Circles only go behind a cut-out. No shadows or outlines on anything we draw: the only shadows are inside photos of paper.",
     "items": [
       {
         "name": "Primary button",
@@ -410,31 +559,35 @@
       },
       {
         "name": "Button states",
-        "spec": "Pressed: shrinks to 97%. Focus: 3px ring in the text colour of the card, with a 3px gap. Disabled: Tissue with Faded Port text. Loading: keeps its width and says Finding the puns"
+        "spec": "Pressed: shrinks to 97%. Focus: 3px ring in the text colour of the card, with a 3px gap. Disabled: Tissue with Faded Port text. Loading: keeps its width and says Finding the good bits"
       },
       {
         "name": "Input",
         "spec": "At least 52px tall, Tissue, square corners, Port text, Faded Port placeholder, label above. Focus: 3px Port ring. Error: Custard panel below, with what went wrong and how to fix it"
       },
       {
+        "name": "Cover card",
+        "spec": "Always first. The closed present fills the card, with a gift tag near the bottom: To, the chat's name, a headline and the logo. Tapping it unwraps the story"
+      },
+      {
         "name": "Stat card",
-        "spec": "9:16. Logo top left, number, label, one simple chart, pun, small note. The chart is countable things (51 bubbles, 37 pints) or plain bars"
+        "spec": "9:16. Logo top left, number, label, one simple chart, closing line, small note. The chart is countable things (51 bubbles, 37 pints) or plain bars"
       },
       {
         "name": "Quote card",
-        "spec": "9:16. Cut-out on colour on top, pun under it on Paper, then who said what and when, word for word"
+        "spec": "9:16. Cut-out on colour on top, closing line under it on Paper, then who said what and when, word for word"
       },
       {
         "name": "Summary card",
-        "spec": "Always last. Headline, five tiles in the palette, and the button to make your own"
+        "spec": "Always last. A Green stripe border, headline, five tiles in the palette, and the button to wrap your own"
       },
       {
         "name": "Progress bar",
         "spec": "One 4px segment per card along the top. Seen is solid, still to come is the same colour at 35%"
       },
       {
-        "name": "Chilli level",
-        "spec": "Four choices from 0 to 3, each at least 48px, always with a word as well as the chillies. The chosen one is Port with Paper text"
+        "name": "Choice picker",
+        "spec": "For presets, or a dial from 0 to 4. Each choice is at least 48px and always has a word or number, never colour alone. The chosen one is Port with Paper text"
       },
       {
         "name": "Icons",
@@ -460,58 +613,61 @@
     "rules": [
       "Phone first: everything works at 390px wide with 24px side margins",
       "Stories are 9:16, 360 by 640, exported at 1080 by 1920",
-      "Every stat card reads in the same order: number, label, chart, pun",
+      "Every stat card reads in the same order: number, label, chart, closing line",
       "Keep the top 64px and bottom 24px of a story clear, apart from the logo and progress bar",
-      "Alternate stat cards and quote cards, and finish on the summary. Eight to twelve cards a story"
+      "Start on the closed present, alternate stat cards and quote cards, finish on the summary. Eight to twelve cards a story"
     ]
   },
   "motion": {
     "rules": [
-      "Cards snap like a cracker: the block lands first, the cut-out drops on it, the pun comes last",
+      "A story opens like a present: the closed one tears away on the first tap, then the cards begin",
+      "On each card the block lands first, the cut-out drops on it, the closing line comes last",
       "200 to 300ms each, ease out, one small overshoot on the cut-out only",
-      "Hold the pun back for about half a second. Timing is the joke",
+      "Hold the closing line back for about half a second. Timing is the joke",
       "With reduced motion on, everything simply appears"
     ]
   },
   "voice": {
     "rules": [
-      "Deadpan. Say the pun as if it's a perfectly normal sentence",
-      "Never point at the joke: no 'pun intended', no 'get it?', no exclamation marks, no crying laughing emoji",
-      "Short and British. Plain words around the pun, so the pun stands out",
-      "Facts stay facts: the number and the quote are always true, only the pun is silly",
-      "Never joke about someone's looks, health, money, grief or love life, whatever the chilli level",
+      "A best man's speech with receipts: fond, dry and well researched",
+      "Deadpan. Say the daft thing as if it's a perfectly normal sentence, then stop",
+      "Be specific. Dave and the bread beats 'great memories' every time",
+      "Puns are a treat: one or two in a whole story, only when they come naturally. A good plain line beats a forced pun",
+      "Never point at the joke: no 'pun intended', no exclamation marks, no crying laughing emoji",
+      "Facts stay facts: the number and the quote are always true",
+      "Never joke about someone's looks, health, money, grief or love life, however cheeky the settings",
       "40 for 40 house rules: no corporate language, no dashes mid-sentence, times in UK time"
     ],
     "samples": [
-      "You said it. We made it punderful.",
-      "All 51 got a hello. That's proper hi fidelity.",
-      "Dave never brought the bread. He's been loafing ever since.",
+      "You said it. We wrapped it.",
+      "All 51 got a hello. Suspiciously polite.",
+      "Nine months on, Dave still hasn't brought the bread.",
       "19,248 messages. You do have jobs, right?"
     ],
     "buttons": [
-      "Pull the cracker",
-      "Next groan",
-      "Pull your own cracker"
+      "Unwrap it",
+      "Keep unwrapping",
+      "Wrap your own chat"
     ],
     "insteadOf": [
       [
-        "Generate your AI-powered insights",
-        "Pull the cracker"
+        "Generate your AI-powered recap",
+        "Unwrap it"
       ],
       [
         "Oops! Something went wrong",
-        "That one was a dud. Try pulling it again."
+        "That one came undone. Try wrapping it again."
       ],
       [
         "You have no stories yet",
-        "Nothing to groan at yet. Share a chat in."
+        "Nothing to unwrap yet. Share a chat in."
       ]
     ]
   },
   "audiences": {
     "views": [
       "One view for everybody. There's no admin or business view",
-      "A work chat gets the same look with a lower chilli level and gentler puns"
+      "A work chat gets the same look with gentler lines"
     ]
   },
   "references": {
@@ -531,6 +687,10 @@
       {
         "ref": "Spotify Wrapped",
         "why": "Your own numbers, told as a story you want to share"
+      },
+      {
+        "ref": "Pundora's laughing man and woman",
+        "why": "The right energy from day one, so they stayed and got wrapped"
       }
     ],
     "disliked": [
@@ -545,14 +705,23 @@
       {
         "ref": "Bricolage Grotesque headlines",
         "why": "Right colours, wrong font. Too polite for a bad joke"
+      },
+      {
+        "ref": "Puns on every card",
+        "why": "The first version, as Pundora. The story of the group is the point, so puns moved to the side"
+      },
+      {
+        "ref": "Wrapsody without any wrapping",
+        "why": "A new name on the old look. It needed paper, ribbon and bows to mean something"
       }
     ]
   },
   "openQuestions": {
     "items": [
-      "The app icon: not designed yet. The P scrap is the obvious start",
-      "What each chilli level is called",
-      "The other 20 or so cut-outs, once we know which stories come up most"
+      "The app icon: not made yet. The gift wrapped speech bubble is the obvious pick",
+      "Whether the five dials and their names survive the move from Pundora",
+      "The other 20 or so cut-outs, once we know which stories come up most",
+      "When wrapsody.lol points at us: change url in this file and rebuild, so the last card shows it"
     ]
   }
 }

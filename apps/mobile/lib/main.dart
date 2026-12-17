@@ -39,7 +39,7 @@ class _PundoraAppState extends State<PundoraApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'Pundora',
+    title: 'Wrapsody',
     debugShowCheckedModeBanner: false,
     theme: Brand.theme(),
     home: HomeScreen(c: widget.controller),

@@ -143,7 +143,7 @@ export async function buildCards(
     id: "share",
     kind: "share",
     colour: "paper",
-    title: "Pull your own cracker",
+    title: "Wrap your own chat",
     tiles: [
       { label: "messages", value: String(stats.total) },
       { label: "people", value: String(stats.people) },

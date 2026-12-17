@@ -61,35 +61,39 @@ const BEAT_THEME: Record<RendererBeat, CardTheme> = {
   look_ahead: "baize",
 };
 
-// Official 7-scrap Pundora logo paths from brand/logo/pundora-on-*.svg
+// The eight scraps of the Wrapsody logo, from brand/logo/wrapsody-on-*.svg
 const LOGO_GLYPHS: readonly { transform: string; d: string }[] = [
   {
     transform: "translate(8 10) rotate(-3 58 71)",
-    d: "M91.6 57.9V59.3Q91.6 66.4 88.5 72.2Q85.4 78 79.9 81.3Q74.3 84.5 67.2 84.5H48.9V109.2H24.4V32.8H67.2Q74.3 32.8 79.9 36.1Q85.4 39.4 88.5 45.1Q91.6 50.8 91.6 57.9ZM48.9 66.7H59Q62.9 66.7 64.8 64.7Q66.8 62.7 66.8 59.2V58.3Q66.8 54.8 64.8 52.9Q62.9 50.9 59 50.9H48.9Z",
+    d: "M66.7 103.8 58.2 63.8H57.8L49.3 103.8H26.1L10.7 38.2H32.7L40.2 75.4H40.6L48.1 38.2H68.9L76.8 75.4H77.2L84.3 38.2H105.3L89.9 103.8Z",
   },
   {
     transform: "translate(129 15) rotate(2 58 71)",
-    d: "M58.1 109.8Q39.9 109.8 29.9 101.6Q20 93.4 20 77.8V32.2H44.5V77.4Q44.5 83.9 48 87.7Q51.4 91.5 57.9 91.5Q64.5 91.5 68 87.7Q71.5 83.8 71.5 77.4V32.2H96V77.8Q96 93.4 86.1 101.6Q76.3 109.8 58.1 109.8Z",
-  },
-  {
-    transform: "translate(250 7) rotate(-1 58 71)",
-    d: "M99.6 73.1 99.5 76.7V96.8L99.7 106.3V109L99.7 111.6Q99.4 112 97.1 112H95.6L78.6 112.2Q67.8 112.2 62.5 112.2Q61.7 111.3 56.6 96.4L46.2 68.9L44.3 69.2L44.2 74.7V89.4L44.4 104.1V110.2Q44.4 112.6 43.3 112.7Q38 112.5 33.1 112.5H31.4L23.2 112.8H22.1L18.2 112.9L18.1 112.8Q16.3 111.1 16.3 110.3V109.3L16.3 108.3L16.6 87.1Q16.6 52.3 17.3 34.5L17.4 30Q17.4 29.5 54.7 29.1Q55 29.3 55.7 31.5V31.4L56 32.4Q60 43.9 65.8 58.8Q71.5 73.7 71.6 74L73.5 73.9L73.7 29.7Q73.7 29.3 81.6 29.3L95.2 29.6H99.2Q99.6 47.5 99.6 73.1Z",
-  },
-  {
-    transform: "translate(371 13) rotate(3 58 71)",
-    d: "M34.5 118.7V23.3H60.8Q71.1 23.3 76.3 29Q81.5 34.7 81.5 45.7V90.4Q81.5 104 76.7 111.3Q72 118.7 60.1 118.7ZM53.7 101.8H57Q62.3 101.8 62.3 96.7V47.5Q62.3 42.8 61 41.4Q59.7 40 55.8 40H53.7Z",
-  },
-  {
-    transform: "translate(492 8) rotate(-4 58 71)",
-    d: "M46.5 70.3Q46.5 70.3 46.5 70.6V70.7Q46.3 73 46.3 75.8Q46.3 78.6 46.7 81.8Q47.2 84.9 48.2 88.1Q49.3 91.2 51.5 93.2Q53.9 95.2 56.9 95.2Q59.8 95.2 61.8 94.4Q63.9 93.5 65.3 92.2Q66.6 90.9 67.7 88.7Q70.3 82.8 70.3 70.4Q70.3 57.8 67.4 52.7Q64.5 47.6 58.6 47.6Q55.7 47.6 53.5 49Q51.3 50.5 50.2 52Q49.1 53.5 47.9 58.4Q46.8 63.4 46.8 67.5ZM15.4 70.7 15.5 69.5Q16.1 62.8 17.2 57.5Q18.3 52.3 20.7 47.7Q26.5 37.7 36.9 32.5Q47.3 27.4 59.3 27.4Q71.3 27.4 81.1 32.2Q87 35.1 90.3 39.5Q96.6 47.4 98.6 54Q100.6 60.7 100.6 69.4Q100.6 88.8 92.6 99L90.1 102.3Q85.1 108.2 75.9 111.4Q66.6 114.5 57.6 114.6Q42.1 114.6 32.2 108.1Q15.4 97.2 15.4 70.7Z",
-  },
-  {
-    transform: "translate(613 14) rotate(2 58 71)",
     d: "M15.6 96H21.1V46H15.6V27.8H66.5Q80.9 27.8 88.4 33.7Q96 39.6 96 52.8Q96 60.2 93 65.7Q90 71.1 84.4 73.2L84.5 74.3Q95.2 76 95.2 87.4V96H100.4V114.2H65.2V88.1Q65.2 83.8 63.9 81.5Q62.7 79.3 59.9 78.5Q57.2 77.8 52.2 77.8V96H59.6V114.2H15.6ZM58.2 64.2Q61.4 64.2 63.1 62.5Q64.7 60.8 64.7 57.1V53.1Q64.7 49.5 63.1 47.7Q61.4 46 58.2 46H52.2V64.2Z",
   },
   {
-    transform: "translate(734 8) rotate(-2 58 71)",
+    transform: "translate(250 7) rotate(-2 58 71)",
     d: "M32.7 118.7 41.9 23.3H74.3L83.3 118.7H65.3L63.9 103.3H52.4L51.2 118.7ZM53.8 88.1H62.4L58.3 39.6H57.4Z",
+  },
+  {
+    transform: "translate(371 13) rotate(3 58 71)",
+    d: "M19.7 75.1 19.8 52.8V30.2Q19.9 30.1 20.8 30.1H22.8Q24 30.1 24.6 30L31.3 29.8Q33.9 29.6 35.3 29.6H43.9L59.8 29.3Q63.1 29.3 67 29.5H67.4Q69.2 29.4 69.7 29.4Q80.5 29.4 88.2 36.3Q92 39.6 94.2 44.8Q96.3 50 96.3 55.6Q96.3 61.1 95.2 65Q94 68.9 92.3 71.7Q85.1 82.6 64.6 84.4L52.9 84.9Q52.3 97.9 52.3 105.1L52.4 106.8V111.2Q52.1 112 51.6 112.2L20.6 112.7Q19.7 110.1 19.7 104.4ZM67.1 51.8Q64.9 46.1 55.6 45.7Q54.3 45.7 51.9 45.7Q51.2 45.7 51.1 61.7L51 65.7L51.1 69Q57.8 68.9 62.9 66.2Q67.9 63.5 67.9 56.3Q67.9 53.3 67.1 51.8Z",
+  },
+  {
+    transform: "translate(492 8) rotate(-3 58 71)",
+    d: "M91.6 55V56.3H68.6V55.9Q68.6 52.6 66.2 50.4Q63.7 48.1 58.7 48.1Q53.8 48.1 51.2 49.6Q48.6 51 48.6 53.1Q48.6 56.1 52.2 57.6Q55.7 59 63.6 60.6Q72.8 62.5 78.8 64.5Q84.7 66.6 89.1 71.2Q93.6 75.9 93.7 83.9Q93.7 97.4 84.5 104Q75.4 110.5 60.1 110.5Q42.2 110.5 32.2 104.5Q22.3 98.5 22.3 83.3H45.5Q45.5 89.1 48.5 91Q51.5 93 57.8 93Q62.5 93 65.5 92Q68.6 91 68.6 87.9Q68.6 85.1 65.2 83.7Q61.8 82.3 54.2 80.8Q44.8 78.8 38.7 76.6Q32.6 74.4 28.1 69.4Q23.5 64.5 23.5 55.9Q23.5 43.4 33.2 37.4Q43 31.5 57.8 31.5Q72.5 31.5 81.9 37.4Q91.4 43.4 91.6 55Z",
+  },
+  {
+    transform: "translate(613 14) rotate(2 58 71)",
+    d: "M46.5 70.3Q46.5 70.3 46.5 70.6V70.7Q46.3 73 46.3 75.8Q46.3 78.6 46.7 81.8Q47.2 84.9 48.2 88.1Q49.3 91.2 51.5 93.2Q53.9 95.2 56.9 95.2Q59.8 95.2 61.8 94.4Q63.9 93.5 65.3 92.2Q66.6 90.9 67.7 88.7Q70.3 82.8 70.3 70.4Q70.3 57.8 67.4 52.7Q64.5 47.6 58.6 47.6Q55.7 47.6 53.5 49Q51.3 50.5 50.2 52Q49.1 53.5 47.9 58.4Q46.8 63.4 46.8 67.5ZM15.4 70.7 15.5 69.5Q16.1 62.8 17.2 57.5Q18.3 52.3 20.7 47.7Q26.5 37.7 36.9 32.5Q47.3 27.4 59.3 27.4Q71.3 27.4 81.1 32.2Q87 35.1 90.3 39.5Q96.6 47.4 98.6 54Q100.6 60.7 100.6 69.4Q100.6 88.8 92.6 99L90.1 102.3Q85.1 108.2 75.9 111.4Q66.6 114.5 57.6 114.6Q42.1 114.6 32.2 108.1Q15.4 97.2 15.4 70.7Z",
+  },
+  {
+    transform: "translate(734 8) rotate(-2 58 71)",
+    d: "M34.5 118.7V23.3H60.8Q71.1 23.3 76.3 29Q81.5 34.7 81.5 45.7V90.4Q81.5 104 76.7 111.3Q72 118.7 60.1 118.7ZM53.7 101.8H57Q62.3 101.8 62.3 96.7V47.5Q62.3 42.8 61 41.4Q59.7 40 55.8 40H53.7Z",
+  },
+  {
+    transform: "translate(855 12) rotate(3 58 71)",
+    d: "M65.7 27.8H99.7V46H95.3L73.9 84.4V96H79.4V114.2H37.2V96H42.8V84.4L20.7 46H16.3V27.8H59.2V46H55.3L61.9 63.2H63L69.5 46H65.7Z",
   },
 ];
 
@@ -97,48 +101,53 @@ const LOGO_GLYPHS: readonly { transform: string; d: string }[] = [
 const LOGO_PALETTES: Record<CardTheme, readonly [string, string][]> = {
   baize: [
     ["#FFFFFF", "#5C0F2C"],
-    ["#5C0F2C", "#FFFFFF"],
+    ["#5C0F2C", "#FFE14D"],
     ["#FFE14D", "#5C0F2C"],
     ["#C3AEFF", "#5C0F2C"],
     ["#FFFFFF", "#5C0F2C"],
-    ["#5C0F2C", "#FFE14D"],
+    ["#5C0F2C", "#FFFFFF"],
     ["#FFFFFF", "#5C0F2C"],
+    ["#FFE14D", "#5C0F2C"],
   ],
   paper: [
     ["#00804D", "#FFFFFF"],
-    ["#5C0F2C", "#FFFFFF"],
+    ["#5C0F2C", "#FFE14D"],
     ["#FFE14D", "#5C0F2C"],
     ["#C3AEFF", "#5C0F2C"],
     ["#E9ECEF", "#5C0F2C"],
-    ["#5C0F2C", "#FFE14D"],
+    ["#5C0F2C", "#FFFFFF"],
     ["#00804D", "#FFFFFF"],
+    ["#FFE14D", "#5C0F2C"],
   ],
   port: [
     ["#FFFFFF", "#5C0F2C"],
-    ["#00804D", "#FFFFFF"],
+    ["#00804D", "#FFE14D"],
     ["#FFE14D", "#5C0F2C"],
     ["#C3AEFF", "#5C0F2C"],
     ["#FFFFFF", "#5C0F2C"],
-    ["#00804D", "#FFE14D"],
+    ["#00804D", "#FFFFFF"],
     ["#FFFFFF", "#5C0F2C"],
+    ["#FFE14D", "#5C0F2C"],
   ],
   custard: [
     ["#FFFFFF", "#5C0F2C"],
-    ["#5C0F2C", "#FFFFFF"],
+    ["#5C0F2C", "#FFE14D"],
     ["#00804D", "#FFFFFF"],
     ["#C3AEFF", "#5C0F2C"],
     ["#FFFFFF", "#5C0F2C"],
-    ["#5C0F2C", "#FFE14D"],
+    ["#5C0F2C", "#FFFFFF"],
     ["#FFFFFF", "#5C0F2C"],
+    ["#C3AEFF", "#5C0F2C"],
   ],
   violet: [
     ["#FFFFFF", "#5C0F2C"],
-    ["#5C0F2C", "#FFFFFF"],
+    ["#5C0F2C", "#FFE14D"],
     ["#FFE14D", "#5C0F2C"],
     ["#00804D", "#FFFFFF"],
     ["#FFFFFF", "#5C0F2C"],
-    ["#5C0F2C", "#FFE14D"],
+    ["#5C0F2C", "#FFFFFF"],
     ["#FFFFFF", "#5C0F2C"],
+    ["#FFE14D", "#5C0F2C"],
   ],
 };
 
@@ -148,7 +157,7 @@ function renderLogoSvg(theme: CardTheme): string {
     const [bg, fg] = palette[i] ?? ["#FFFFFF", "#5C0F2C"];
     return `<g transform="${glyph.transform}"><path fill="${bg}" d="M0 0h116v142H0z"/><path fill="${fg}" d="${glyph.d}"/></g>`;
   }).join("");
-  return `<svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 858 164" role="img" aria-label="Pundora">${groups}</svg>`;
+  return `<svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 979 164" role="img" aria-label="Wrapsody">${groups}</svg>`;
 }
 
 function formatInt(n: number): string {
@@ -277,7 +286,7 @@ function renderIntroCard(
     `<h1 class="display-headline">${escapeHtml(card.chatTitle)}</h1>`,
     punHtml,
     statsHtml,
-    `<p class="card-cue">Tap right to pull the cracker</p>`,
+    `<p class="card-cue">Tap right to unwrap it</p>`,
     `</div>`,
   ].join("");
 }
@@ -1479,10 +1488,10 @@ export function renderWrappedHtml(
 
   const themes = assignThemes(cards);
   const firstTheme = themes[0] ?? "baize";
-  const pageTitle = `${deck.meta.chatTitle} — Pundora`;
+  const pageTitle = `${deck.meta.chatTitle}: Wrapsody`;
   const shareText =
     deck.meta.titlePun?.text ||
-    `${deck.meta.chatTitle} (${deck.meta.dateRange}) on Pundora.`;
+    `${deck.meta.chatTitle} (${deck.meta.dateRange}) on Wrapsody.`;
   const resolvedShareUrl = shareUrl ?? "";
 
   const progressHtml = cards
@@ -1533,7 +1542,7 @@ export function renderWrappedHtml(
     `<style>${PLAYER_CSS}</style>`,
     `</head>`,
     `<body>`,
-    `<main id="story-shell" class="story-shell" data-theme="${firstTheme}" data-deck-id="${escapeHtml(deck.id)}" role="region" aria-label="${escapeHtml(`${deck.meta.chatTitle} Pundora story`)}">`,
+    `<main id="story-shell" class="story-shell" data-theme="${firstTheme}" data-deck-id="${escapeHtml(deck.id)}" role="region" aria-label="${escapeHtml(`${deck.meta.chatTitle} Wrapsody story`)}">`,
     `<div class="progress-bar" aria-hidden="true">${progressHtml}</div>`,
     `<header class="top-chrome">`,
     `<div id="logo-host">${renderLogoSvg(firstTheme)}</div>`,
@@ -1563,7 +1572,7 @@ export function renderWrappedHtml(
 }
 
 /**
- * Renders a branded 404 page for missing or expired Pundora recaps.
+ * Renders a branded 404 page for missing or expired Wrapsody recaps.
  */
 export function renderNotFoundHtml(): string {
   const css = `
@@ -1643,7 +1652,7 @@ p {
     `<head>`,
     `<meta charset="utf-8">`,
     `<meta name="viewport" content="width=device-width, initial-scale=1">`,
-    `<title>Story not found — Pundora</title>`,
+    `<title>Story not found: Wrapsody</title>`,
     GOOGLE_FONTS_LINK,
     `<style>${css}</style>`,
     `</head>`,
@@ -1652,10 +1661,10 @@ p {
     renderLogoSvg("paper"),
     `<section class="panel">`,
     `<span class="code">404 · Story missing</span>`,
-    `<h1>That one was a dud.</h1>`,
-    `<p>This recap has either expired or never existed. Share a group chat into Pundora to pull a fresh cracker.</p>`,
+    `<h1>That one came undone.</h1>`,
+    `<p>This recap has either expired or never existed. Share a group chat into Wrapsody to wrap a new one.</p>`,
     `</section>`,
-    `<a class="cta" href="/pundora/">Pull your own cracker</a>`,
+    `<a class="cta" href="/wrapsody/">Wrap your own chat</a>`,
     `</main>`,
     `</body>`,
     `</html>`,

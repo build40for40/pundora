@@ -107,8 +107,8 @@ describe("wrap loop", () => {
     expect(page.status).toBe(200);
     expect(page.headers.get("x-robots-tag")).toContain("noindex");
     const text = await page.text();
-    expect(text).toContain("Next groan");
-    expect(text).toContain("Pull your own cracker");
+    expect(text).toContain("Keep unwrapping");
+    expect(text).toContain("Wrap your own chat");
     expect(text).toContain("noindex");
 
     const pun = gen.cards.find((c) => c.kind === "pun");
