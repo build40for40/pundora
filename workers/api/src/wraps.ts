@@ -77,6 +77,18 @@ export async function handleWraps(
     return json({ chatName, dials, promptVersion: engine.promptVersion, engine: engine.name, people: chat.participants, cards }, 200);
   }
 
+  // The viewer's own pictures, logos and fonts, so the page needs nothing from outside.
+  const asset = /^\/viewer\/((?:img|fonts)\/[\w.-]+)$/.exec(rel);
+  if (asset) {
+    if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { Allow: "GET" });
+    if (!env.ASSETS) return json({ error: "not_found" }, 404);
+    const res = await env.ASSETS.fetch(new Request(new URL(`/${asset[1]}`, request.url)));
+    if (!res.ok) return json({ error: "not_found" }, 404);
+    const headers = new Headers(res.headers);
+    headers.set("Cache-Control", "public, max-age=86400");
+    return new Response(res.body, { status: 200, headers });
+  }
+
   const store = env.RECAPS ? new Store(env.RECAPS) : null;
   const needsStore = rel === "/publish" || rel.startsWith("/r/") || rel.startsWith("/recaps/");
   if (!needsStore) return null;
