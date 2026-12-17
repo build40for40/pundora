@@ -1,3 +1,6 @@
+# Serve the landing page at the root of wrapsody.lol while keeping /wrapsody/ working on build40for40.com.
+/ /wrapsody/ 200
+
 # The app started the day as Pundora. 302, because Pundora may get its own page here later.
 # /pundora/api/* never reaches this Worker: it belongs to workers/api.
 # Stories shared before the new name still ask for these.

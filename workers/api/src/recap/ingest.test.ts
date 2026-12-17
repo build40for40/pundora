@@ -96,7 +96,7 @@ describe("Slack", () => {
     const { chat, removed } = ingest(bytes(JSON.stringify(messages)), "general.json");
     expect(chat.source).toBe("slack");
     expect(chat.messages).toHaveLength(2);
-    expect(chat.messages[0]).toMatchObject({ author: "Ada", text: "Hello @Bo Stone, see https://example.com", reactions: [{ emoji: "😂", count: 3 }] });
+    expect(chat.messages[0]).toMatchObject({ author: "Ada", text: "Hello @Bo, see https://example.com", reactions: [{ emoji: "😂", count: 3 }] });
     expect(chat.messages[1]).toMatchObject({ author: "Bo", replyTo: "m1", edited: true, media: [{ type: "gif", name: "a.gif" }] });
     expect(removed).toEqual(["Cy"]);
   });

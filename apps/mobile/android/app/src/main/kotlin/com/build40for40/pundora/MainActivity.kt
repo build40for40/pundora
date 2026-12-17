@@ -1,6 +1,9 @@
 package com.build40for40.pundora
 
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.MediaPlayer
+import io.flutter.FlutterInjector
 import android.net.Uri
 import android.os.Build
 import android.provider.OpenableColumns
@@ -21,6 +24,7 @@ class MainActivity : FlutterActivity() {
     private var pending: Map<String, Any?>? = null
     private var initialReading = false
     private var initialResult: MethodChannel.Result? = null
+    private var music: MediaPlayer? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -35,6 +39,28 @@ class MainActivity : FlutterActivity() {
                 }
             } else {
                 result.notImplemented()
+            }
+        }
+        val musicChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "pundora/music")
+        musicChannel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "enabled" -> try {
+                    if (call.arguments == true) {
+                        val player = music ?: openMusic()
+                        player.start()
+                    } else {
+                        music?.pause()
+                    }
+                    result.success(null)
+                } catch (error: Exception) {
+                    releaseMusic()
+                    result.error("music_unavailable", "Could not play the Wrapsody jingle.", null)
+                }
+                "stop" -> {
+                    releaseMusic()
+                    result.success(null)
+                }
+                else -> result.notImplemented()
             }
         }
 
@@ -57,6 +83,40 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    private fun openMusic(): MediaPlayer {
+        val loader = FlutterInjector.instance().flutterLoader()
+        val key = loader.getLookupKeyForAsset("assets/audio/wrapsody-jingle.mp3")
+        val player = MediaPlayer()
+        music = player
+        assets.openFd(key).use { asset ->
+            player.setDataSource(asset.fileDescriptor, asset.startOffset, asset.length)
+        }
+        player.setAudioAttributes(
+            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
+        )
+        player.isLooping = true
+        player.setVolume(0.35f, 0.35f)
+        player.prepare()
+        return player
+    }
+
+    private fun releaseMusic() {
+        music?.release()
+        music = null
+    }
+
+    override fun onPause() {
+        music?.pause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        releaseMusic()
+        executor.shutdownNow()
+        super.onDestroy()
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -69,11 +129,6 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }
-    }
-
-    override fun onDestroy() {
-        executor.shutdownNow()
-        super.onDestroy()
     }
 
     private fun read(intent: Intent?): Map<String, Any?>? {

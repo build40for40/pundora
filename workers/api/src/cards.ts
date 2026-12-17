@@ -260,18 +260,34 @@ export async function buildCards(
 
 /** Re-check cards that came back from the app before they are published. */
 export function checkCards(input: unknown): Card[] | null {
-  if (!Array.isArray(input) || input.length < 2 || input.length > 12) return null;
-  const kinds = new Set(["cover", "pun", "persona", "share"]);
+  if (!Array.isArray(input) || input.length < 1 || input.length > 20) return null;
+  const kinds = new Set(["cover", "pun", "persona", "share", "story", "toast", "poem"]);
   const cols = new Set(["baize", "custard", "violet", "port", "paper"]);
+  const storyKinds = new Set(["story", "toast", "poem"]);
   const out: Card[] = [];
   for (const c of input) {
     if (!c || typeof c !== "object") return null;
     const card = c as Card;
     if (typeof card.id !== "string" || !kinds.has(card.kind) || !cols.has(card.colour)) return null;
-    if (JSON.stringify(card).length > 4000) return null;
+    if (JSON.stringify(card).length > (card.kind === "poem" ? 24000 : 4000)) return null;
+    if (card.kind === "story" || card.kind === "toast" || card.kind === "poem") {
+      if (typeof card.title !== "string" || typeof card.alt !== "string") return null;
+      if (card.kind === "poem") {
+        if (!Array.isArray(card.verses) || !card.verses.length || card.verses.some((v) => typeof v !== "string")) return null;
+      } else {
+        if (card.kind === "story" && typeof card.body !== "string") return null;
+        if (card.kind === "toast" && (!Array.isArray(card.toasts) || !card.toasts.length || card.toasts.length > 2 ||
+          card.toasts.some((toast) => !toast || typeof toast.title !== "string" || typeof toast.body !== "string"))) return null;
+        if (card.people !== undefined && (!Array.isArray(card.people) || card.people.some((p) => typeof p !== "string"))) return null;
+        if (card.number !== undefined && typeof card.number !== "string") return null;
+        if (card.label !== undefined && typeof card.label !== "string") return null;
+      }
+    }
     if (card.kind === "pun" && (!card.punchline || words(card.punchline) > MAX_PUN_WORDS)) return null;
-    if (isNoGo(JSON.stringify([card.punchline, card.setup, card.quote?.text]))) return null;
+    if (isNoGo(JSON.stringify(card))) return null;
     out.push(card);
   }
+  const storyDeck = out.some((card) => storyKinds.has(card.kind));
+  if (storyDeck ? out.length > 10 || out.some((card) => !storyKinds.has(card.kind)) : out.length < 2) return null;
   return out;
 }

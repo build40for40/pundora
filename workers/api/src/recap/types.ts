@@ -219,6 +219,7 @@ export type Cut = SafetyResult["cuts"][number] & { by: "model" | "code" };
 /** What the app gets back and what is stored. */
 export type StoredRecap = Recap & {
   group_name?: string;
+  participants?: string[];
   warnings?: string[];
   diagnostics?: Diagnostics;
 };

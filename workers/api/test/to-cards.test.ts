@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+import { checkCards } from "../src/cards.js";
+import { recapToCards } from "../src/recap/to-cards.ts";
+import type { StoredRecap } from "../src/recap/types.ts";
+
+const recap: StoredRecap = {
+  title: "Flat 4B (fake): your year",
+  period: { start: "2026-01-01", end: "2026-12-01", label: "your year" },
+  group_name: "Flat 4B (fake)",
+  cards: [
+    { beat: "big_picture", label: "Messages", big: "4,212", title: "4,212 messages from 6 people.", body: "A busy one.", pun: "", people: [] },
+    { beat: "moments", label: "bin saga", big: "Dougal", title: "Three weeks of arguing about the bins.", body: "Dougal said it best.", pun: "Someone has to refuse.", people: ["Dougal"] },
+    { beat: "moments", label: "too long", big: "", title: "x", body: "y", pun: "one two three four five six seven eight nine ten eleven twelve thirteen", people: [] },
+    { beat: "people", label: "Night messages", big: "212", title: "The quiet hours.", body: "z", pun: "", people: ["Priya"] },
+    { beat: "moments", label: "more", big: "9", title: "Another number.", body: "z", pun: "", people: [] },
+  ],
+  toasts: [
+    { person: "Priya", archetype: "night_owl", text: "Priya, thank you for being our night owl." },
+    { person: "Dougal", archetype: "host", text: "Dougal, you ran it." },
+    { person: "Priya", archetype: "heart", text: "Priya again." },
+    { person: "Mo", archetype: "joker", text: "Mo, the jokes." },
+    { person: "Sam", archetype: "planner", text: "Sam, the plans." },
+    { person: "Everyone", archetype: "the_room", text: "Three wishes for next year." },
+  ],
+  poem: { title: "Ode", verses: ["Verse **one**."] },
+};
+
+describe("recapToCards", () => {
+  it("keeps the story text, illustrations and big callouts and finishes with paired toasts and a poem", () => {
+    const cards = recapToCards(recap);
+    expect(cards).toHaveLength(9);
+    expect(cards[0]).toMatchObject({ kind: "story", number: "4,212", label: "Messages", body: "A busy one.", image: "man" });
+    expect(cards[1]).toMatchObject({ kind: "story", people: ["Dougal"] });
+    expect(JSON.stringify(cards)).not.toContain("Someone has to refuse.");
+    const toasts = cards.filter((c) => c.kind === "toast");
+    expect(toasts.map(({ toasts: pair }) => pair!.length)).toEqual([2, 2, 2]);
+    expect(toasts.at(-1)?.toasts?.at(-1)?.title).toBe("Cheers, everyone");
+    expect(toasts.every((c) => c.image === "pint")).toBe(true);
+    expect(cards.at(-1)).toMatchObject({ kind: "poem", title: "Ode", verses: ["Verse one."] });
+    expect(checkCards(cards)).toEqual(cards);
+  });
+
+  it("caps a large deck at ten, keeps one story per beat and lists participants on the final toast", () => {
+    const beats = ["big_picture", "moments", "people", "turn", "look_ahead"] as const;
+    const roster = ["Priya", "Dougal", "Mo", "Sam", "Nico", "Cal"];
+    const cards = recapToCards({
+      ...recap,
+      participants: roster,
+      cards: beats.flatMap((beat) => Array.from({ length: 5 }, () => ({ ...recap.cards[0]!, beat, title: beat }))),
+      toasts: [...Array.from({ length: 12 }, (_, i) => ({ person: "Priya", text: `Toast ${i}` })), { text: "Cheers!" }],
+    });
+    expect(cards).toHaveLength(10);
+    expect(cards.filter((c) => c.kind === "story").map((c) => c.title)).toEqual(beats);
+    const toasts = cards.filter((c) => c.kind === "toast");
+    expect(toasts.every((c) => c.toasts!.length <= 2)).toBe(true);
+    expect(toasts.at(-1)?.people).toEqual(roster);
+    expect(cards.at(-1)?.kind).toBe("poem");
+  });
+});

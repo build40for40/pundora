@@ -3,7 +3,7 @@ import { FakeModel } from "./fake-model.ts";
 import type { Ingested } from "./ingest.ts";
 import { OpenAIModel, type ModelClient } from "./model.ts";
 import { runPipeline } from "./pipeline.ts";
-import { Card614PunClient, ClaudePunClient, type PunClient } from "./pun.ts";
+import { Trace, TracingModel, type TraceEvent } from "./trace.ts";
 import type { Licence, Stage, Stats, StoredRecap } from "./types.ts";
 
 const DAY = 86_400_000;
@@ -48,6 +48,12 @@ export class RecapJob extends DurableObject<Env> {
     return state;
   }
 
+  /** Every recorded model call, in order. Empty unless the job ran with debug on. */
+  async debugEvents(): Promise<TraceEvent[]> {
+    const rows = await this.ctx.storage.list<TraceEvent>({ prefix: "trace:" });
+    return [...rows.values()];
+  }
+
   async alarm(): Promise<void> {
     const state = await this.ctx.storage.get<JobState>("state");
     if (!state) return;
@@ -60,8 +66,13 @@ export class RecapJob extends DurableObject<Env> {
   }
 
   private async run(input: JobInput): Promise<void> {
-    const model = this.model();
-    const puns = this.punClient(model);
+    let model = this.model();
+    let trace: Trace | undefined;
+    if (input.debug) {
+      // Each call is saved as it finishes, so the debug page fills in while the job is still working.
+      trace = new Trace((e) => this.ctx.storage.put(`trace:${String(e.n).padStart(4, "0")}`, e));
+      model = new TracingModel(model, trace);
+    }
     let stats: Stats | undefined;
     try {
       const recap = await runPipeline({
@@ -70,7 +81,6 @@ export class RecapJob extends DurableObject<Env> {
         dials: input.dials,
         debug: input.debug,
         model,
-        puns,
         onStats: (computed) => {
           stats = computed;
         },
@@ -79,12 +89,14 @@ export class RecapJob extends DurableObject<Env> {
           if (state?.status === "working") await this.save({ ...state, stage });
         },
       });
+      if (trace) await Promise.all(trace.pending);
       const state = await this.ctx.storage.get<JobState>("state");
       if (!state) return;
       await this.save({ ...state, status: "done", stage: undefined, recap, stats });
       await this.ctx.storage.setAlarm(state.expiresAt);
     } catch (error) {
       console.error("recap failed", error instanceof Error ? error.message : error);
+      if (trace) await Promise.all(trace.pending);
       const state = await this.ctx.storage.get<JobState>("state");
       if (!state) return;
       await this.save({ ...state, status: "failed", stage: undefined, error: DUD });
@@ -96,16 +108,6 @@ export class RecapJob extends DurableObject<Env> {
     return this.env.RECAP_MODEL === "fake"
       ? new FakeModel()
       : new OpenAIModel(this.env.OPENAI_API_KEY ?? "", this.env.OPENAI_MODEL);
-  }
-
-  private punClient(model: ModelClient): PunClient {
-    if (this.env.RECAP_MODEL === "fake") {
-      return new ClaudePunClient(model);
-    }
-    return new Card614PunClient({
-      apiKey: this.env.OPENAI_API_KEY ?? "",
-      model: this.env.OPENAI_MODEL,
-    });
   }
 
   private save(state: JobState) {

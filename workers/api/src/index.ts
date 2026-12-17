@@ -252,8 +252,14 @@ export { RecapJob } from "./recap/job.ts";
 export default {
   async fetch(request, env): Promise<Response> {
     const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
-    const recap = await handleRecap(request, path, BASE_PATH, env);
-    if (recap) return recap;
+    // OPTIONS falls through to handleRequest, which answers every preflight.
+    const recap = request.method === "OPTIONS" ? null : await handleRecap(request, path, BASE_PATH, env);
+    if (recap) {
+      // The web version on the landing page calls the recap from preview links and localhost too.
+      const res = new Response(recap.body, recap);
+      for (const [k, v] of Object.entries(CORS_HEADERS)) res.headers.set(k, v);
+      return res;
+    }
     return handleRequest(request, env);
   },
 } satisfies ExportedHandler<Env>;

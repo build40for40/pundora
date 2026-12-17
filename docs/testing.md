@@ -84,3 +84,25 @@ Fixtures to share in: `fixtures/whatsapp/`. Bad import check: share any other te
 Built: share-sheet intake (`.txt`, `.md` and `.zip`, Android), **Pick a file**, **Paste it in**, Home with and without wraps, presets, **Fine tune**, Generating, the Stories preview with **I'm feeling lucky**, **Review and edit** (remove and reorder), Share link, **Best bit?**, Your wraps on the phone with delete, Settings, and the viewer page.
 
 Not built yet: **Names** (1b), the per card **Keep unwrapping** regenerate and the persona edit icons in Review and edit, **Save images**, a ten archetype persona (three tells exist: Night Owl, Joker, Curator), expiry, Lucide icons (Material outlined icons stand in), the dials' own icons, and the real engine being tuned past the single pun prompt. The app was written to the PRD's screen specs from the text, without the Claude design artifact, which could not be opened from here.
+
+## The app now uses the story engine
+
+The app no longer calls `POST /generate`. It starts a recap job (`POST /pundora/api/v1/recap`, multipart, the chat text as `chat.txt` plus the dials), polls `GET /recap/:id` until it is done, then takes the cards from `GET /recap/:id/cards`, which builds the ten-card story deck in `src/recap/to-cards.ts`. Open `GET /recap/:id/view` to see those same cards in the browser, or publish from the app to check sharing.
+
+- With no key the rig runs the **fake** story engine (`RECAP_MODEL=fake`), so the output is canned but the plumbing is real.
+- The real engine takes a few minutes, so the app shows its three stage segments while it waits, and gives up after 12 minutes.
+- A wrap has at most ten cards. It selects illustrated story highlights in Claude’s order, keeps the big callouts and first names, pairs up to two toasts per card, and ends with the full poem.
+- The app recap does not call the pun engine. On the app preview and shared link, check that the original jingle starts by default and that mute and unmute work. Browsers may wait for the first interaction before playing sound.
+- `scripts/try-chat.sh local-chats/yourchat.txt` runs the same flow from the terminal.
+
+## The engine debugger
+
+To see what each stage of the story engine was asked and what it answered, start the local Worker with `RECAP_DEBUG=true` (add that line to `workers/api/.dev.vars`, or run `wrangler dev --var RECAP_DEBUG:true`), then run a chat with `DEBUG=1`:
+
+```bash
+DEBUG=1 scripts/try-chat.sh local-chats/yourchat.txt "Group name"
+```
+
+It prints a link like `http://localhost:8787/pundora/api/v1/recap/<id>/debug`. The page refreshes itself while the job works, and shows for each stage: its instructions, what it was given, what it answered, how long it took and whether it had to retry. Below that is what the code did (counts, candidate moments, kept and dropped stories, safety cuts) and the cards the app gets. `.../recap/<id>/trace` is the same data as JSON.
+
+It keeps the chat text, so it only works when `RECAP_DEBUG` is on and the job was started with debug. Production never has it on, and it answers 404 there.

@@ -1,5 +1,5 @@
 import { laughterCounts, replyTargets } from "./stats.ts";
-import { LAUGH, STOPWORDS, WELCOME, WEEKDAYS, contentWords, dayOf, hourOf, median, minutes, tokens } from "./text.ts";
+import { LAUGH, STOPWORDS, WELCOME, WEEKDAYS, contentWords, cut, dayOf, hourOf, median, minutes, tokens } from "./text.ts";
 import type { Candidate, Chat, Message, SignalType, Stats } from "./types.ts";
 
 const DAY = 86_400_000;
@@ -136,7 +136,7 @@ function plans({ messages }: Ctx): Draft[] {
     const keen = messages.slice(i + 1, i + 13).filter((n) => n.author !== m.author && /\b(yes|yess+|in|i'?m in|deffo|definitely|count me in|let'?s do it|100%|absolutely)\b/i.test(n.text)).length;
     out.push({
       signal: "unhappened_plan",
-      summary: `${m.author} proposed "${m.text.slice(0, 80)}" and ${keen} people were keen, with no sign it happened`,
+      summary: `${m.author} proposed "${cut(m.text, 80)}" and ${keen} people were keen, with no sign it happened`,
       score: keen + words.size * 0.2,
       people,
       window,
@@ -157,7 +157,7 @@ function predictions({ messages }: Ctx): Draft[] {
     const echoes = messages.slice(i + 30).filter((n) => contentWords(n.text).filter((w) => words.has(w)).length >= 2).length;
     out.push({
       signal: "prediction",
-      summary: `${m.author} called it: "${m.text.slice(0, 90)}"`,
+      summary: `${m.author} called it: "${cut(m.text, 90)}"`,
       score: 1 + echoes + (/mark my words|calling it|you heard it here/i.test(m.text) ? 2 : 0),
       people: [m.author],
       window,
@@ -186,7 +186,7 @@ function unanswered({ messages }: Ctx): Draft[] {
     const j = i + 31 + echo;
     out.push({
       signal: "unanswered",
-      summary: `${m.author} asked "${m.text.slice(0, 90)}" and nobody answered, but it came back later`,
+      summary: `${m.author} asked "${cut(m.text, 90)}" and nobody answered, but it came back later`,
       score: 1 + words.length * 0.3,
       people: [m.author, messages[j].author],
       window: [...around(messages, i, 2, 6), ...around(messages, j, 2, 4)],
@@ -311,7 +311,7 @@ function mediaMoments({ messages }: Ctx): Draft[] {
       const kind = m.media.find((x) => x.type !== "link")?.type ?? "link";
       return {
         signal: "media",
-        summary: `${m.author} posted a ${kind}${m.text ? ` ("${m.text.slice(0, 60)}")` : ""}: ${r.replies} messages followed in ten minutes, ${r.laughs} of them laughing`,
+        summary: `${m.author} posted a ${kind}${m.text ? ` ("${cut(m.text, 60)}")` : ""}: ${r.replies} messages followed in ten minutes, ${r.laughs} of them laughing`,
         score: (r.replies + r.laughs) / typical,
         people: [m.author],
         window: around(messages, i, 2, 14),

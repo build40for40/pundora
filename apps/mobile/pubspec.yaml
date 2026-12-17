@@ -28,6 +28,7 @@ flutter:
   assets:
     - assets/imagery/
     - assets/logo/
+    - assets/audio/
   fonts:
     # Both are SIL Open Font Licence, the brand's own faces.
     - family: Shrikhand
