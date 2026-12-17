@@ -5,7 +5,7 @@ import type { Card, CardColour, Dials, PunResponse } from "./types.js";
 
 export interface PunEngine {
   /** One pun for one story's worth of chat. */
-  pun(text: string, dials: Dials, seed: number): Promise<PunResponse>;
+  pun(text: string, dials: Dials, seed: number, context?: string): Promise<PunResponse>;
 }
 
 export const MAX_PUN_WORDS = 12;
@@ -15,8 +15,48 @@ const PUN_IMAGES = ["pint", "loaf", "thumb"];
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const clock = (h: number) => `${String(h).padStart(2, "0")}:00`;
 
+const MAX_STORY_CHARS = 950;
+const formatLine = (m: ChatMessage) => `${m.speaker}: ${m.text.replace(/\n/g, " ")}\n`;
+
+/** Build a ~950-char excerpt centered around the chosen quote so the pun always matches it. */
+function excerptAround(win: ChatMessage[], quoteIdx: number): string {
+  const quoteLine = formatLine(win[quoteIdx]!).slice(0, MAX_STORY_CHARS);
+  const lines: string[] = [quoteLine];
+  let len = quoteLine.length;
+  let lo = quoteIdx - 1;
+  let hi = quoteIdx + 1;
+
+  while (lo >= 0 || hi < win.length) {
+    let added = false;
+    if (lo >= 0) {
+      const line = formatLine(win[lo]!);
+      if (len + line.length <= MAX_STORY_CHARS) {
+        lines.unshift(line);
+        len += line.length;
+        lo--;
+        added = true;
+      } else {
+        lo = -1;
+      }
+    }
+    if (hi < win.length) {
+      const line = formatLine(win[hi]!);
+      if (len + line.length <= MAX_STORY_CHARS) {
+        lines.push(line);
+        len += line.length;
+        hi++;
+        added = true;
+      } else {
+        hi = win.length;
+      }
+    }
+    if (!added) break;
+  }
+  return lines.join("");
+}
+
 /** Split the chat into up to three windows and pick a real quote from each. */
-function stories(chat: ParsedChat): { text: string; quote: ChatMessage }[] {
+export function stories(chat: ParsedChat): { text: string; quote: ChatMessage }[] {
   const msgs = chat.messages.filter((m) => !m.media && m.text.length > 0);
   const n = 3;
   const size = Math.ceil(msgs.length / n);
@@ -30,14 +70,13 @@ function stories(chat: ParsedChat): { text: string; quote: ChatMessage }[] {
       if (safe.length < 3) continue;
       win.splice(0, win.length, ...safe);
     }
-    const quote = [...win].filter((m) => m.text.length >= 15 && m.text.length <= 140).sort((a, b) => b.text.length - a.text.length)[0];
+    const candidates = win.filter((m) => m.text.length >= 15 && m.text.length <= 140);
+    const nonUrl = candidates.filter((m) => !/https?:\/\//i.test(m.text));
+    const pool = nonUrl.length > 0 ? nonUrl : candidates;
+    const quote = [...pool].sort((a, b) => b.text.length - a.text.length)[0];
     if (!quote) continue;
-    let text = "";
-    for (const m of win) {
-      const line = `${m.speaker}: ${m.text.replace(/\n/g, " ")}\n`;
-      if (text.length + line.length > 950) break;
-      text += line;
-    }
+    const quoteIdx = win.indexOf(quote);
+    const text = excerptAround(win, quoteIdx);
     out.push({ text, quote });
   }
   return out;
@@ -102,16 +141,49 @@ export async function buildCards(
   });
 
   const picks = stories(chat);
-  for (let i = 0; i < picks.length; i++) {
-    const { text, quote } = picks[i]!;
-    let pun: PunResponse;
-    try {
-      pun = await engine.pun(text, dials, i);
-    } catch {
-      continue; // A failed story is skipped, never invented.
-    }
-    // Card check: drop anything over the brand's 12 words, or that trips the gate.
-    if (words(pun.pun) > MAX_PUN_WORDS || isNoGo(pun.pun)) continue;
+  const results = await Promise.all(
+    picks.map(async ({ text, quote }, i) => {
+      let pun: PunResponse;
+      try {
+        pun = await engine.pun(text, dials, i);
+      } catch (err) {
+        const error = err instanceof Error ? err.message : "unknown";
+        console.warn(JSON.stringify({ event: "pun_story_dropped", storyIndex: i, reason: "error", error }));
+        return null;
+      }
+
+      if (words(pun.pun) > MAX_PUN_WORDS) {
+        try {
+          pun = await engine.pun(
+            text,
+            dials,
+            i,
+            `Strictly ${MAX_PUN_WORDS} words or fewer. One crisp punchline, no long setup.`
+          );
+        } catch (err) {
+          const error = err instanceof Error ? err.message : "unknown";
+          console.warn(JSON.stringify({ event: "pun_story_dropped", storyIndex: i, reason: "retry_error", error }));
+          return null;
+        }
+      }
+
+      // Card check: drop anything over the brand's 12 words, or that trips the gate.
+      const wordCount = words(pun.pun);
+      if (wordCount > MAX_PUN_WORDS) {
+        console.warn(JSON.stringify({ event: "pun_story_dropped", storyIndex: i, reason: "too_long", wordCount }));
+        return null;
+      }
+      if (isNoGo(pun.pun)) {
+        console.warn(JSON.stringify({ event: "pun_story_dropped", storyIndex: i, reason: "no_go", wordCount }));
+        return null;
+      }
+      return { pun, quote };
+    })
+  );
+
+  for (const res of results) {
+    if (!res) continue;
+    const { pun, quote } = res;
     const idx = cards.filter((c) => c.kind === "pun").length;
     cards.push({
       id: `pun${idx + 1}`,
@@ -125,6 +197,11 @@ export async function buildCards(
       quote: { speaker: quote.speaker, text: quote.text, when: quote.date },
       alt: `${quote.speaker} said "${quote.text}". ${pun.pun}`,
     });
+  }
+
+  const punCards = cards.filter((c) => c.kind === "pun").length;
+  if (punCards < picks.length) {
+    console.warn(JSON.stringify({ event: "pun_cards_summary", storiesAttempted: picks.length, punCards }));
   }
 
   const p = persona(stats);

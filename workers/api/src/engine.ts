@@ -20,7 +20,10 @@ export function pickEngine(env: ApiEnv, fetchImpl?: typeof fetch): EngineChoice 
     return {
       name: "mock",
       promptVersion: "mock",
-      engine: { pun: async (text, dials, seed) => mockPun({ text, chilli: chilliFromDials(dials) }, seed) },
+      engine: {
+        pun: async (text, dials, seed, context) =>
+          mockPun({ text, chilli: chilliFromDials(dials), context }, seed),
+      },
     };
   }
   const apiKey = env.ANTHROPIC_API_KEY?.trim();
@@ -29,11 +32,11 @@ export function pickEngine(env: ApiEnv, fetchImpl?: typeof fetch): EngineChoice 
     name: "claude",
     promptVersion: PROMPT_VERSION,
     engine: {
-      pun: (text, dials) =>
+      pun: (text, dials, _seed, context) =>
         generatePunWithClaude({
           apiKey,
           model: env.ANTHROPIC_MODEL?.trim() || DEFAULT_ANTHROPIC_MODEL,
-          request: { text, chilli: chilliFromDials(dials) },
+          request: { text, chilli: chilliFromDials(dials), context },
           fetchImpl,
         }),
     },

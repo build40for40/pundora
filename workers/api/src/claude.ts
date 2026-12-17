@@ -27,7 +27,7 @@ export function parsePunJson(rawText: string): PunResponse {
     .trim();
 
   let jsonCandidate = withoutFences;
-  if (!jsonCandidate.startsWith("{")) {
+  if (!jsonCandidate.startsWith("{") || !jsonCandidate.endsWith("}")) {
     const start = jsonCandidate.indexOf("{");
     const end = jsonCandidate.lastIndexOf("}");
     if (start !== -1 && end !== -1 && end > start) {

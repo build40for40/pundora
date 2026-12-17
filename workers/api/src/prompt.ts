@@ -56,7 +56,7 @@ Your pun construction is grounded in computational linguistics and humor researc
    - Hard no-go rules override every chilli level: never punch at grief, illness, bereavement, trauma, financial distress, or protected characteristics (race, religion, disability, sexuality, gender), never use slurs, and never add sexual innuendo when minors are present.
 
 ## Craft Rules
-- **One pun only, ultra-punchy.** Aim for **under 110 characters** (one crisp quip). Do NOT recap the whole paragraph in a long setup clause before the punchline — assume the reader just saw the text.
+- **One pun only, 12 words or fewer.** Keep it strictly to **12 words or fewer** (and under 110 characters) — one crisp quip. Cut everything that is not the clue or the pun. Do NOT recap the whole paragraph in a long setup clause before the punchline — assume the reader just saw the text.
 - **Put the hinge word as late as possible** in the line so the reveal lands at the very end.
 - **Never signpost.** No "pun intended", no "see what I did there", no quotation marks or italics highlighting the pun word.
 - **Ban stock clichés.** Avoid overused puns like lettuce/let us, pun-ishment, un-bear-able, "on a roll", "smells fishy", "half-baked", or generic cheesy/cheese puns.
@@ -86,7 +86,7 @@ export function buildPunUserPrompt(request: PunRequest): string {
 
   parts.push(`<input_text>${request.text.trim()}</input_text>`);
   parts.push(
-    "Generate one pun for <input_text> following the linguistic framework and chilli level. Return strict JSON only."
+    "Generate one pun (12 words or fewer) for <input_text> following the linguistic framework and chilli level. Return strict JSON only."
   );
 
   return parts.join("\n\n");
