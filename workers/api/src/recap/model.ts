@@ -1,7 +1,7 @@
 import * as z from "zod/v4";
 
 /** The one place the engine names its model. */
-export const MODEL = "gpt-5.4";
+export const MODEL = "gpt-6.3-astra";
 
 export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 
