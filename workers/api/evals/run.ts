@@ -282,7 +282,7 @@ async function generateForCase(
 
   try {
     if (args.url) {
-      const endpoint = `${args.url.replace(/\/+$/, "")}/pundora/api/v1/pun`;
+      const endpoint = `${args.url.replace(/\/+$/, "")}/api/v1/pun`;
       const response = await fetch(endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },

@@ -5,7 +5,7 @@
 Day 34 of 40 for 40, built live on Twitch on Thursday 17 December 2026, a guest day with Nic, author of The Equity Estate. The problem is "Life needs more terrible puns". Work is tracked on the Superthread `day34` board, and the brief is the "Day 34 - plan & brief" page.
 
 - **Form factor:** most likely a phone app (Flutter, iOS and Android), fed through the share sheet. The repo is scaffolded for that: a Flutter app plus the Cloudflare Worker it talks to. Setup, commands and getting builds onto phones are in `README.md`.
-- **Live at:** https://build40for40.com/wrapsody/ (landing page, moving to wrapsody.lol once its DNS points at us; `/pundora/` redirects there) and https://build40for40.com/pundora/api/v1 (API).
+- **Live at:** https://wrapsody.lol/ (landing page) and https://wrapsody.lol/api/v1 (API).
 - **App ID:** `com.build40for40.pundora` on both platforms, a placeholder until store submission.
 - **Licence:** MIT (`LICENSE`).
 
@@ -17,9 +17,9 @@ Shared 40 for 40 context, services and rules live in `../AGENTS.md`.
 
 A pnpm workspace with three artifacts:
 
-- `apps/landing`: the landing page. Plain HTML in `public/wrapsody/`, served as static assets by a Cloudflare Worker named `pundora` at build40for40.com/wrapsody/. The folder is named after the URL path so the files match it, and `public/_redirects` sends the old `/pundora/` links on. Its "Wrap your own chat" section (`wrap.js`) is the web version of the app: it reads a WhatsApp `.zip` or any text file in the browser, then runs the same story engine as the app (`/recap`, then `/recap/:id/cards` and `/publish`) and hands back the story link. Add `?api=http://localhost:8787/pundora/api/v1` to point it at a local API Worker.
+- `apps/landing`: the landing page. Plain HTML in `public/`, served as static assets by a Cloudflare Worker named `pundora` at wrapsody.lol. Its "Wrap your own chat" section (`wrap.js`) is the web version of the app: it reads a WhatsApp `.zip` or any text file in the browser, then runs the same story engine as the app (`/recap`, then `/recap/:id/cards` and `/publish`) and hands back the story link. Add `?api=http://localhost:8787/api/v1` to point it at a local API Worker.
 - `apps/mobile`: the Flutter app for iOS and Android. Run Flutter commands from there. It's still the starter's one screen, which asks the API for a greeting, plus a test panel that moves the app's clock.
-- `workers/api`: the API Worker `pundora-api`, served at build40for40.com/pundora/api and `/pundora/api/*`. Run its scripts from there with pnpm.
+- `workers/api`: the API Worker `pundora-api`, served at wrapsody.lol/api, `/api/*`, and `/s/*`. Run its scripts from there with pnpm.
 - `scripts/android-keystore.sh`: makes the Android release keystore and sets its repo secrets.
 - `packages/`: where shared code goes, when there is some.
 - `docs/prd.md`: the product requirements (draft v0.15): pipeline, card fields, dials, archetypes, QA and open questions. Proposals in it are marked TBC until the team decides.
@@ -32,8 +32,8 @@ A pnpm workspace with three artifacts:
 
 From the root:
 
-- `pnpm dev`: the landing page at http://localhost:8787/wrapsody/.
-- `pnpm dev:api`: the API Worker at http://localhost:8787/pundora/api/v1 (needs `workers/api/.dev.vars`). It shares port 8787 with the landing page, so run one at a time.
+- `pnpm dev`: the landing page at http://localhost:8787/.
+- `pnpm dev:api`: the API Worker at http://localhost:8787/api/v1 (needs `workers/api/.dev.vars`). It shares port 8787 with the landing page, so run one at a time.
 - `pnpm test:api` and `pnpm typecheck:api`: the Worker's tests and typecheck.
 - `pnpm run deploy`: deploy the landing page by hand as the `40for40` wrangler profile. CI normally does it.
 
@@ -76,7 +76,7 @@ Puns are the seasoning, one or two a story. `docs/prd.md` and `docs/architecture
 ## How this repo works
 
 - **Keys stay on the server.** Model and API keys are Worker secrets (`.dev.vars` locally, Cloudflare secrets in production). Nothing secret ships in the app.
-- **One API base.** Every route lives under `/pundora/api/v1`. The app reads its base from `lib/config.dart`, which defaults to production and takes `--dart-define=API_BASE=...` for local dev.
+- **One API base.** Every route lives under `/api/v1`. The app reads its base from `lib/config.dart`, which defaults to production and takes `--dart-define=API_BASE=...` for local dev.
 - **Tests never reach the network.** The app's tests swap in `http`'s `MockClient`; the Worker's run in the Workers runtime through `@cloudflare/vitest-plugin`. App tests sit in `apps/mobile/test/`, mirroring `lib/`; Worker tests sit next to their source as `*.test.ts`.
 - **CI deploys both Workers.** Merging to `main` runs the `deploy` job in `.github/workflows/ci.yml`, on the shared `build40for40/actions`: the API first, then the landing page.
 - **The app's time comes from `lib/clock.dart`.** Never call `DateTime.now()` directly: the test panel (the bug icon, `lib/debug_panel.dart`) moves the clock ahead so timed things can be tried without waiting, and alarms booked with the phone go in at `clock.onPhone(...)`. `--dart-define=TEST_PANEL=false` leaves the panel out.

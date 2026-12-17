@@ -14,7 +14,7 @@ import {
   type PunRequest,
 } from "./types.js";
 
-const BASE_PATH = "/pundora/api/v1";
+const BASE_PATH = "/api/v1";
 
 const CORS_HEADERS: Record<string, string> = {
   "access-control-allow-origin": "*",

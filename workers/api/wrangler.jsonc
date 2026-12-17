@@ -22,9 +22,9 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RecapJob"] }],
   "routes": [
-    { "pattern": "build40for40.com/pundora/api", "zone_name": "build40for40.com" },
-    { "pattern": "build40for40.com/pundora/api/*", "zone_name": "build40for40.com" },
-    { "pattern": "build40for40.com/pundora/s/*", "zone_name": "build40for40.com" }
+    { "pattern": "wrapsody.lol/api", "zone_name": "wrapsody.lol" },
+    { "pattern": "wrapsody.lol/api/*", "zone_name": "wrapsody.lol" },
+    { "pattern": "wrapsody.lol/s/*", "zone_name": "wrapsody.lol" }
   ],
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
   "r2_buckets": [{ "binding": "RECAPS", "bucket_name": "pundora-recaps" }],

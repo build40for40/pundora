@@ -139,13 +139,13 @@ describe("createWrapped pipeline", () => {
     const result = await createWrapped(input, {
       punClient,
       store,
-      baseUrl: "https://build40for40.com/",
+      baseUrl: "https://wrapsody.lol/",
       generateId: () => "fixed-id-123",
       now: () => fixedNow,
     });
 
     expect(result.id).toBe("fixed-id-123");
-    expect(result.url).toBe("https://build40for40.com/pundora/s/fixed-id-123");
+    expect(result.url).toBe("https://wrapsody.lol/s/fixed-id-123");
     expect(result.deck.createdAt).toBe("2026-12-17T12:00:00.000Z");
 
     // 1 titlePun + 4 unpunned stories (look-1, big-1, moments-2, people-1) = 5 requested
@@ -235,7 +235,7 @@ describe("createWrapped pipeline", () => {
     const result = await createWrapped(input, {
       punClient: flakyClient,
       store,
-      baseUrl: "https://build40for40.com",
+      baseUrl: "https://wrapsody.lol",
     });
 
     expect(callCount).toBe(2);
@@ -266,7 +266,7 @@ describe("createWrapped pipeline", () => {
       {
         punClient: new StubPunClient(),
         store,
-        baseUrl: "https://build40for40.com",
+        baseUrl: "https://wrapsody.lol",
         generateId: () => "ttl-id",
       },
     );

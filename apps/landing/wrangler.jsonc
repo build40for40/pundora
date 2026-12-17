@@ -7,11 +7,7 @@
     "directory": "./public"
   },
   "routes": [
-    { "pattern": "wrapsody.lol/*", "zone_name": "wrapsody.lol" },
-    { "pattern": "build40for40.com/wrapsody", "zone_name": "build40for40.com" },
-    { "pattern": "build40for40.com/wrapsody/*", "zone_name": "build40for40.com" },
-    { "pattern": "build40for40.com/pundora", "zone_name": "build40for40.com" },
-    { "pattern": "build40for40.com/pundora/*", "zone_name": "build40for40.com" }
+    { "pattern": "wrapsody.lol/*", "zone_name": "wrapsody.lol" }
   ],
   "workers_dev": true,
   "preview_urls": true,

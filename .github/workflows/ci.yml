@@ -58,7 +58,7 @@ jobs:
         with:
           api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           working-directory: apps/landing
-          path: /wrapsody/
+          path: /
           package-manager: ${{ steps.setup.outputs.package-manager }}
 
   app:
@@ -136,7 +136,7 @@ jobs:
       - run: pnpm test
 
   deploy:
-    name: Deploy to build40for40.com/wrapsody
+    name: Deploy to wrapsody.lol
     needs: [changes, landing, app, android, ios, api]
     if: >-
       always() &&

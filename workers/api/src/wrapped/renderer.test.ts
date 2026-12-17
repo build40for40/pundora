@@ -170,7 +170,7 @@ describe("renderer", () => {
   it("renders all 7 card types with Wrapsody brand tokens and player controls", () => {
     const html = renderWrappedHtml(
       sampleDeck(),
-      "https://build40for40.com/pundora/s/recap-demo-123",
+      "https://wrapsody.lol/s/recap-demo-123",
     );
 
     expect(html.startsWith("<!DOCTYPE html>")).toBe(true);
@@ -209,7 +209,7 @@ describe("renderer", () => {
     expect(html).toContain("John, your one post was the best of the year.");
     expect(html).toContain('<mark class="pun-word">Windows</mark>');
     expect(html).toContain(
-      "https://build40for40.com/pundora/s/recap-demo-123",
+      "https://wrapsody.lol/s/recap-demo-123",
     );
   });
 
@@ -294,7 +294,7 @@ describe("renderer", () => {
     expect(html).toContain("Story not found: Wrapsody");
     expect(html).toContain("404");
     expect(html).toContain("That one came undone.");
-    expect(html).toContain('href="/wrapsody/"');
+    expect(html).toContain('href="/"');
     expect(html).toContain("aria-label=\"Wrapsody\"");
   });
 });

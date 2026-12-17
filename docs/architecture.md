@@ -20,14 +20,14 @@ flowchart LR
     C1(["Seam A: WrappedInput JSON<br/>(No raw chat, first names only)"])
 
     subgraph W["Wrapped Endpoint & Renderer (Card 615)"]
-        W1["POST /pundora/api/v1/wrapped<br/>Validate → Enrich → Assemble → Persist"]
+        W1["POST /api/v1/wrapped<br/>Validate → Enrich → Assemble → Persist"]
         W2[("RecapStore<br/>(KV / R2 + TTL)")]
-        W3["GET /pundora/s/:id<br/>9:16 HTML/CSS/SVG Story Player"]
+        W3["GET /s/:id<br/>9:16 HTML/CSS/SVG Story Player"]
         W1 --> W2 --> W3
     end
 
     subgraph P["Pun Engine (Card 614)"]
-        P1["POST /pundora/api/v1/pun<br/>{ text, chilli, context } → { pun, meanings, why }"]
+        P1["POST /api/v1/pun<br/>{ text, chilli, context } → { pun, meanings, why }"]
     end
 
     U5 --> C1 --> W1
@@ -39,21 +39,21 @@ flowchart LR
 
 | Module | Card | Owns | Does **not** own |
 | --- | --- | --- | --- |
-| **Upstream Story-Finding Pipeline** | 616 | Raw chat parsing (WhatsApp/Slack/etc.), privacy scrubbing (first names only), room profiling, archetype classification, signal mining, story scoring, 5-beat arc, toasts, verse, safety pass. | Rendering cards, storing shareable recaps, hosting `/pundora/s/:id`. |
-| **Pun Engine** | 614 | Short-text pun generation (`POST /pundora/api/v1/pun`) tuned to `chilli` (0–3) and `context`, plus prompt evals. | Long transcript parsing, story extraction, card layout. |
-| **Wrapped Endpoint & Renderer** | 615 | Validating `WrappedInput`, enriching stories/titles with puns via `PunClient`, deterministic deck assembly & inline SVG charts, persisting recap JSON with TTL, rendering the 9:16 tap-through story player (`GET /pundora/s/:id`). | Raw chat parsing, LLM story extraction, pun prompt internals. |
+| **Upstream Story-Finding Pipeline** | 616 | Raw chat parsing (WhatsApp/Slack/etc.), privacy scrubbing (first names only), room profiling, archetype classification, signal mining, story scoring, 5-beat arc, toasts, verse, safety pass. | Rendering cards, storing shareable recaps, hosting `/s/:id`. |
+| **Pun Engine** | 614 | Short-text pun generation (`POST /api/v1/pun`) tuned to `chilli` (0–3) and `context`, plus prompt evals. | Long transcript parsing, story extraction, card layout. |
+| **Wrapped Endpoint & Renderer** | 615 | Validating `WrappedInput`, enriching stories/titles with puns via `PunClient`, deterministic deck assembly & inline SVG charts, persisting recap JSON with TTL, rendering the 9:16 tap-through story player (`GET /s/:id`). | Raw chat parsing, LLM story extraction, pun prompt internals. |
 
 ---
 
-## 2. Detailed `POST /pundora/api/v1/wrapped` Pipeline
+## 2. Detailed `POST /api/v1/wrapped` Pipeline
 
 ```mermaid
 flowchart TD
-    Req["POST /pundora/api/v1/wrapped<br/>(WrappedInput JSON)"] --> V["1. Validate Schema (Zod)<br/>meta, optional stats, stories[], toasts, verse"]
+    Req["POST /api/v1/wrapped<br/>(WrappedInput JSON)"] --> V["1. Validate Schema (Zod)<br/>meta, optional stats, stories[], toasts, verse"]
     V -->|"Invalid"| Err400["400 Bad Request<br/>(structured field errors)"]
     V -->|"Valid"| Enrich["2. Pun Enrichment<br/>Find intro/stories missing a pun"]
 
-    Enrich -->|"Promise.allSettled()<br/>per story"| PunAPI["Card 614: PunClient<br/>POST /pundora/api/v1/pun<br/>{ text, chilli, context }"]
+    Enrich -->|"Promise.allSettled()<br/>per story"| PunAPI["Card 614: PunClient<br/>POST /api/v1/pun<br/>{ text, chilli, context }"]
     PunAPI -->|"Returns { pun, meanings, why }<br/>or fails gracefully → story told straight"| Deck["3. Assemble Card Deck (Deterministic)<br/>Order by 5-beat arc, attach SVG chart data,<br/>assign card themes, append toasts & verse"]
 
     Deck -.->|"Phase 2 (optional)"| Media["3b. Media Generation<br/>Text-free bg art (Gemini) + 1200×630 OG PNG<br/>(v1 fallback: CSS gradients + emoji)"]
@@ -71,17 +71,17 @@ sequenceDiagram
     participant Store as RecapStore (KV / R2)
     participant Viewer as Browser / App WebView
 
-    Caller->>Wrapped: POST /pundora/api/v1/wrapped (WrappedInput JSON)
+    Caller->>Wrapped: POST /api/v1/wrapped (WrappedInput JSON)
     Wrapped->>Wrapped: 1. Validate schema (Zod)
     par Parallel pun enrichment (for items without puns)
-        Wrapped->>Pun: POST /pundora/api/v1/pun { text, chilli, context }
+        Wrapped->>Pun: POST /api/v1/pun { text, chilli, context }
         Pun-->>Wrapped: { pun, meanings, why } (or graceful fallback)
     end
     Wrapped->>Wrapped: 3. Assemble 5-beat deck & SVG chart payloads
     Wrapped->>Store: 4. Put recap:<id> (JSON + TTL)
     Wrapped-->>Caller: 201 { id, url, cardCount, punStats, deck }
 
-    Viewer->>Wrapped: GET /pundora/s/:id
+    Viewer->>Wrapped: GET /s/:id
     Wrapped->>Store: Get recap:<id>
     Store-->>Wrapped: WrappedDeck JSON
     Wrapped-->>Viewer: 200 HTML/CSS/SVG 9:16 Story Player (0 LLM calls)
@@ -91,7 +91,7 @@ sequenceDiagram
 
 ## 3. Seam A: Upstream Pipeline → Wrapped Endpoint (`WrappedInput`)
 
-This is the contract between **Nic's upstream pipeline (Card 616)** and **`POST /pundora/api/v1/wrapped` (Card 615)**.
+This is the contract between **Nic's upstream pipeline (Card 616)** and **`POST /api/v1/wrapped` (Card 615)**.
 
 ### Integration Rules for Upstream (Card 616)
 
@@ -225,7 +225,7 @@ export interface PunClient {
 
 ### Implementations
 
-1. **`HttpPunClient` (Production):** Calls `POST /pundora/api/v1/pun` (configurable via `PUN_API_URL` env var or a Cloudflare Service Binding when both Workers are deployed). Respects per-call timeouts and surfaces errors cleanly so the caller can fall back.
+1. **`HttpPunClient` (Production):** Calls `POST /api/v1/pun` (configurable via `PUN_API_URL` env var or a Cloudflare Service Binding when both Workers are deployed). Respects per-call timeouts and surfaces errors cleanly so the caller can fall back.
 2. **`StubPunClient` (Local dev / tests / pre-614 demo):** Deterministic, zero-network pun stub used when `PUN_API_URL` is unset so the Wrapped endpoint and story player work end-to-end before Card 614 is deployed.
 
 ### Failure Handling ("Story First, Pun Second")
@@ -253,14 +253,14 @@ export interface RecapStore {
 
 | Method & Path | Purpose | Status Codes |
 | --- | --- | --- |
-| `POST /pundora/api/v1/wrapped` | Validate `WrappedInput`, enrich puns via `PunClient`, assemble deck, store in `RecapStore`. | `201` `{ id, url, cardCount, punStats, deck }`, `400` validation error |
-| `GET /pundora/api/v1/wrapped/:id` | Return the stored `WrappedDeck` JSON. | `200` JSON, `404` not found / expired |
-| `GET /pundora/s/:id` | Render the self-contained 9:16 HTML/CSS/SVG interactive story player (Web + App WebView). | `200` `text/html`, `404` friendly expired/not-found page |
-| `GET /pundora/s/demo` | Render a built-in demo recap (based on Card 616's worked example) with zero setup. | `200` `text/html` |
+| `POST /api/v1/wrapped` | Validate `WrappedInput`, enrich puns via `PunClient`, assemble deck, store in `RecapStore`. | `201` `{ id, url, cardCount, punStats, deck }`, `400` validation error |
+| `GET /api/v1/wrapped/:id` | Return the stored `WrappedDeck` JSON. | `200` JSON, `404` not found / expired |
+| `GET /s/:id` | Render the self-contained 9:16 HTML/CSS/SVG interactive story player (Web + App WebView). | `200` `text/html`, `404` friendly expired/not-found page |
+| `GET /s/demo` | Render a built-in demo recap (based on Card 616's worked example) with zero setup. | `200` `text/html` |
 
 ---
 
 ## 7. Phase 2 Extensions (Out of Scope for v1)
 
-- `GET /pundora/s/:id/og.png` — 1200×630 PNG link preview rendered with `workers-og` (Satori + resvg) or Takumi and cached in R2.
+- `GET /s/:id/og.png` — 1200×630 PNG link preview rendered with `workers-og` (Satori + resvg) or Takumi and cached in R2.
 - Optional text-free background art per story card via Gemini image generation, keeping all typography in HTML/SVG.

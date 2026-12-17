@@ -1,5 +1,5 @@
 // The original Wrapsody loop is bundled with the app and served by the API.
-export const MUSIC_AUDIO = '<audio id="wrap-jingle" src="/pundora/api/v1/viewer/audio/wrapsody-jingle.mp3" autoplay loop preload="auto"></audio>';
+export const MUSIC_AUDIO = '<audio id="wrap-jingle" src="/api/v1/viewer/audio/wrapsody-jingle.mp3" autoplay loop preload="auto"></audio>';
 
 export function musicButton(classes: string): string {
   return `<button id="wrap-music" class="${classes}" type="button">Mute music</button>`;

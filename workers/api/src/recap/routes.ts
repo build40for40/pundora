@@ -68,7 +68,7 @@ async function recapStatus(id: string, request: Request, env: Env): Promise<Resp
   const state = await env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id)).status();
   if (!state) return Response.json({ error: "not_found" }, { status: 404 });
   const origin = new URL(request.url).origin;
-  const url = state.status === "done" ? `${origin}/pundora/api/v1/recap/${id}/view` : undefined;
+  const url = state.status === "done" ? `${origin}/api/v1/recap/${id}/view` : undefined;
   return Response.json(
     { status: state.status, stage: state.stage, recap: state.recap, url, error: state.error },
     { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },

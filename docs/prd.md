@@ -59,12 +59,12 @@ Pundora is a mobile app that turns an exported WhatsApp chat into a Stories styl
 
 ## 4. Architecture and pipeline
 
-**Where things run.** The Flutter app calls the Worker, served at `build40for40.com/pundora/api/v1`. The Worker holds the Anthropic key, so the app never sees it. Generating needs a connection. At the time of writing the app has one greeting screen and a test clock panel, and the Worker only has a `/greeting` route.
+**Where things run.** The Flutter app calls the Worker, served at `wrapsody.lol/api/v1`. The Worker holds the Anthropic key, so the app never sees it. Generating needs a connection. At the time of writing the app has one greeting screen and a test clock panel, and the Worker only has a `/greeting` route.
 
 **Publishing (proposal, TBC).** The finished recap has to live somewhere a browser can reach.
 
 - Storage: a Pundora-owned R2 bucket for the card data and rendered card images, keyed by an unguessable id. The shared `40for40` D1 database belongs to the site repo, so Pundora does not write to it.
-- Viewer page: a mobile-first page at a URL such as `build40for40.com/pundora/r/<id>` (path TBC), served by the Worker or the landing app. It works at 390px with no horizontal scroll and uses the brand tokens.
+- Viewer page: a mobile-first page at a URL such as `wrapsody.lol/r/<id>` (path TBC), served by the Worker or the landing app. It works at 390px with no horizontal scroll and uses the brand tokens.
 - The chat itself is never stored. Only the finished recap is published.
 - **One tap publishes.** "I'm feeling lucky" calls Publish straight after the cards are built, then opens the share sheet. Publish has to be fast and must not need a second screen.
 
@@ -259,7 +259,7 @@ On a small phone (667px high) the carousel shrinks first and the buttons stay. T
 - *Bad import* (too short, too long, empty, unsupported language): an inline **input error**, a `--custard` panel below the field with what went wrong and how to fix it, in `--text-body`. Draft lines (TBC with the brand voice): "Not enough to work with." and "That one's empty." A file that isn't a WhatsApp export is no longer a bad import: it is read as a document.
 - *A quiet chat with no good puns:* leans on the data cards, with no message and no invented pun (section 13).
 
-**7 Viewer page (web)** (US-10, US-17). The reference is Lawrence's landing page (`apps/landing/public/pundora/index.html`), which already applies the brand on the web. `--paper` page, 390px with no horizontal scroll, 24px side margins. The cards are a horizontal scroll-snap carousel of the 9:16 card images (about 78% of the viewport wide, 320px at most, the next card peeking in), each with alt text, the way the landing page's sample story does it. Under the carousel two buttons, as on the landing page: primary "Next groan" (it becomes "Start again" on the last card) and secondary "Go back" (disabled on the first card). The logo is on each card (matched to its colour). The last card is the **summary card**, and its "Pull your own cracker" must be a real link to the app, with the plain link `build40for40.com/pundora` centred under it (the one centred item the brand allows). Footer on `--port` with `pundora-on-maroon.svg`. Motion follows the landing page: the block pops in, the cut-out drops, reduced motion shows everything at once. No account, no cookie wording. Expired or deleted links show a plain "gone" screen in the error style of screen 6. The page isn't indexed.
+**7 Viewer page (web)** (US-10, US-17). The reference is Lawrence's landing page (`apps/landing/public/index.html`), which already applies the brand on the web. `--paper` page, 390px with no horizontal scroll, 24px side margins. The cards are a horizontal scroll-snap carousel of the 9:16 card images (about 78% of the viewport wide, 320px at most, the next card peeking in), each with alt text, the way the landing page's sample story does it. Under the carousel two buttons, as on the landing page: primary "Next groan" (it becomes "Start again" on the last card) and secondary "Go back" (disabled on the first card). The logo is on each card (matched to its colour). The last card is the **summary card**, and its "Pull your own cracker" must be a real link to the app, with the plain link `wrapsody.lol` centred under it (the one centred item the brand allows). Footer on `--port` with `pundora-on-maroon.svg`. Motion follows the landing page: the block pops in, the cut-out drops, reduced motion shows everything at once. No account, no cookie wording. Expired or deleted links show a plain "gone" screen in the error style of screen 6. The page isn't indexed.
 
 ### Dials and presets
 
