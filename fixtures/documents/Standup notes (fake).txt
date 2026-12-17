@@ -1,0 +1,7 @@
+Standup notes, invented for testing
+
+The deploy pipeline broke right before lunch again. Jo said the cache was the problem, and then said the cache was not the problem, and then went to find a sandwich. We agreed the release would wait another night to prove itself.
+
+Marguerite will write up the retro. She has promised it will be short and has not promised it will be good. The dashboard is still red, but only on the bits nobody looks at.
+
+Next week: fix the cache, or at least stop blaming it. Order more biscuits for the Thursday review. Someone has to take the old monitors to the tip.

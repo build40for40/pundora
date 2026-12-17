@@ -1,6 +1,6 @@
 import { buildCards, checkCards } from "./cards.js";
 import { pickEngine } from "./engine.js";
-import { ImportError, parseWhatsApp } from "./parse.js";
+import { ImportError, parseAny } from "./parse.js";
 import { computeStats } from "./stats.js";
 import { randomToken, sha256, Store, type FeedbackRecord } from "./store.js";
 import { DEFAULT_DIALS, type ApiEnv, type Card, type Dials } from "./types.js";
@@ -63,7 +63,7 @@ export async function handleWraps(
     if (!engine) return json({ error: "Pun engine is not configured yet (ANTHROPIC_API_KEY secret is not set)." }, 503);
     let chat;
     try {
-      chat = parseWhatsApp(body.text);
+      chat = parseAny(body.text);
     } catch (e) {
       if (e instanceof ImportError) return json({ error: e.message, code: e.code }, 400);
       throw e;

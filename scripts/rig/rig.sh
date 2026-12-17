@@ -129,9 +129,10 @@ start_worker() {
 }
 
 push_fixtures() {
-  say "Putting the fake exports in the emulator's Downloads"
+  say "Putting the fake exports and documents in the emulator's Downloads"
   local f
-  for f in "$ROOT"/fixtures/whatsapp/*.txt "$ROOT"/fixtures/whatsapp/*.zip; do
+  for f in "$ROOT"/fixtures/*/*.txt "$ROOT"/fixtures/*/*.zip "$ROOT"/fixtures/*/*.md; do
+    case "$(basename "$f")" in README.md) continue ;; esac
     adb push "$f" "/sdcard/Download/$(basename "$f")" >/dev/null && echo "  $(basename "$f")"
     adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
       -d "file:///sdcard/Download/$(basename "$f" | sed 's/ /%20/g')" >/dev/null 2>&1 || true

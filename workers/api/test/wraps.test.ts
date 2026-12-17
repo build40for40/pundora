@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { handleRequest } from "../src/index.js";
-import { ImportError, parseWhatsApp } from "../src/parse.js";
+import { ImportError, parseAny, parseDocument, parseWhatsApp } from "../src/parse.js";
 import { isNoGo } from "../src/gate.js";
 
 /** An in-memory stand-in for R2. */
@@ -47,10 +47,88 @@ describe("parseWhatsApp", () => {
     const ios = Array.from({ length: 9 }, (_, i) => `[12/11/2026, 21:0${i}:11] Ann: line ${i}`).join("\n");
     expect(parseWhatsApp(ios).messages).toHaveLength(9);
   });
-  it("rejects non exports and short chats", () => {
+  it("rejects short chats", () => {
     expect(() => parseWhatsApp("hello there\nthis is a recipe")).toThrow(ImportError);
     expect(() => parseWhatsApp("12/11/2026, 09:07 - A: hi\n12/11/2026, 09:08 - B: hi\n12/11/2026, 09:09 - A: hi")).toThrow(/Not enough/);
     expect(() => parseWhatsApp("   ")).toThrow(ImportError);
+  });
+});
+
+const NOTION = `# Flat wiki
+
+> Made up for testing.
+
+## Bins
+
+The bins go out on Tuesday night and the recycling goes out on Thursday. Nobody wants to take out the rubbish, but the rota says someone has to.
+
+- [ ] Dougal: Tuesday
+- [x] Priya: last Thursday
+
+## Sourdough
+
+The starter lives on the top shelf and is fed every morning. It has been proving for fourteen hours, which is longer than any of us has proved anything.
+`;
+
+const NOTES = `Standup notes, invented.
+
+The deploy pipeline broke right before lunch again. Jo said the cache was the problem, and then said it was not, and then went to find a sandwich.
+
+Marguerite will write up the retro. She has promised it will be short and has not promised it will be good. The dashboard is still red.
+
+Next week: fix the cache, or at least stop blaming it.`;
+
+describe("documents", () => {
+  it("splits Markdown by headings and trims the furniture", () => {
+    const d = parseDocument(NOTION);
+    expect(d.kind).toBe("document");
+    expect(d.participants).toEqual([]);
+    expect(d.sections!.map((x) => x.title)).toEqual(["Flat wiki", "Bins", "Sourdough"]);
+    expect(d.sections!.some((x) => x.title === "Bins")).toBe(true);
+    expect(d.messages.every((m) => m.speaker === "")).toBe(true);
+    expect(d.messages.find((m) => m.text.startsWith("Dougal: Tuesday Priya: last Thursday"))).toBeTruthy();
+    expect(d.messages.some((m) => m.text.includes("[ ]") || m.text.includes("- "))).toBe(false);
+  });
+  it("splits plain text by paragraphs", () => {
+    const d = parseAny(NOTES);
+    expect(d.kind).toBe("document");
+    expect(d.messages).toHaveLength(4);
+  });
+  it("keeps a WhatsApp export a chat", () => {
+    expect(parseAny(CHAT).kind).toBe("chat");
+  });
+  it("keeps the empty, too short and too long errors", () => {
+    expect(() => parseAny("  \n ")).toThrow(/Empty/);
+    expect(() => parseAny("A few words only.")).toThrow(/Not enough/);
+    expect(() => parseAny("word ".repeat(100_000))).toThrow(/Too much/);
+  });
+
+  const env = { ENGINE: "mock", RECAPS: fakeBucket() };
+  it("makes a wrap from a document: text stats, real quotes, no persona", async () => {
+    for (const text of [NOTION, NOTES, `# Garden club minutes\n\n${NOTES}\n\n# Seed swap\n\n${NOTION}`]) {
+      const res = await post("/pundora/api/v1/generate", { text, chatName: "Notes" }, env);
+      expect(res.status).toBe(200);
+      const body = (await res.json()) as { cards: any[]; people: string[] };
+      expect(body.people).toEqual([]);
+      const kinds = body.cards.map((c) => c.kind);
+      expect(kinds[0]).toBe("cover");
+      expect(kinds).toContain("pun");
+      expect(kinds).not.toContain("persona");
+      expect(kinds.at(-1)).toBe("share");
+      expect(body.cards[0].label).toBe("words");
+      expect(body.cards.at(-1).tiles.map((t: any) => t.label)).toContain("topics");
+      for (const c of body.cards.filter((c) => c.kind === "pun")) {
+        expect(text).toContain(c.quote.text);
+        expect(c.quote.speaker).toBe("");
+      }
+      for (let i = 1; i < body.cards.length; i++) expect(body.cards[i].colour).not.toBe(body.cards[i - 1].colour);
+    }
+  });
+  it("answers an empty or tiny document with a code", async () => {
+    const a = await post("/pundora/api/v1/generate", { text: "   " }, env);
+    expect(((await a.json()) as { code: string }).code).toBe("empty");
+    const b = await post("/pundora/api/v1/generate", { text: "Hello." }, env);
+    expect(((await b.json()) as { code: string }).code).toBe("too_short");
   });
 });
 
@@ -84,10 +162,10 @@ describe("wrap loop", () => {
     }
   });
 
-  it("returns import errors with a code", async () => {
+  it("returns import errors with a code (not enough to work with)", async () => {
     const res = await post("/pundora/api/v1/generate", { text: "not a chat at all" }, env);
     expect(res.status).toBe(400);
-    expect(((await res.json()) as { code: string }).code).toBe("not_whatsapp");
+    expect(((await res.json()) as { code: string }).code).toBe("too_short");
   });
 
   it("503s without an engine", async () => {
