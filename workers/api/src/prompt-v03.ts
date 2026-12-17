@@ -23,8 +23,8 @@ import type { ChilliLevel, Dials } from "./types.js";
  * - Each meaning is checked against what the word meant when it was said.
  * - The line is a quick reply from somebody in the room, not a caption.
  *
- * The other "v0.3" (`v0.3-klg2016` in prompt.ts) is the single paragraph
- * prompt behind POST /pun, a separate line of work.
+ * Every pun-writing path (`POST /pun`, `/generate`, `/wrapped`, `/recap`, and
+ * the Pundora meeting app) builds on `PUN_CORE_V03`.
  */
 export const PROMPT_V03_VERSION = "v0.3.1-core";
 
@@ -178,4 +178,23 @@ export function buildMeetingUserPrompt(input: { transcript: string; chilli: Chil
     `<conversation>\n${input.transcript}\n</conversation>`,
     "Find the best puns in this meeting and write the ending. Return strict JSON only.",
   ].join("\n\n");
+}
+
+/** Single-pun output contract shared by POST /pun, /generate, /wrapped, and /recap. */
+export const SINGLE_PUN_ADDITIONS = `## Output (single pun)
+
+Apply the rules above to produce ONE pun for the given text or story. If the text touches a closed subject and cannot take a pun safely, return an empty string for \`pun\`.
+
+Return ONLY valid JSON with no markdown fences and no extra commentary:
+{
+  "pun": "The single short pun line (12 words or fewer, or empty if unsafe).",
+  "meanings": [
+    "Meaning A: concise description of the first sense and its clue",
+    "Meaning B: concise description of the second sense and its clue"
+  ],
+  "why": "One concise sentence explaining how the pun word bridges both meanings."
+}`;
+
+export function buildSinglePunSystemPrompt(): string {
+  return `${PUN_CORE_V03}\n\n${SINGLE_PUN_ADDITIONS}`;
 }
