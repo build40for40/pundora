@@ -1,5 +1,5 @@
 import { isNoGo } from "./gate.js";
-import type { ParsedChat } from "./parse.js";
+import type { ChatMessage, ParsedChat } from "./parse.js";
 import type { Stats } from "./stats.js";
 import type { Card, CardColour, Dials, PunResponse } from "./types.js";
 
