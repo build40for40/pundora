@@ -52,6 +52,8 @@ pnpm dev                          # landing page on :8787
 pnpm dev:api                      # API Worker on :8787
 pnpm test:api                     # the Worker's tests
 pnpm typecheck:api                # the Worker's typecheck
+pnpm eval                         # run the 24-case pun eval suite (needs ANTHROPIC_API_KEY, or pass -- --mock)
+pnpm eval:grade                   # open the interactive human pun grader on http://127.0.0.1:4040
 
 # apps/mobile
 flutter run                       # run on a connected device or simulator
@@ -63,6 +65,23 @@ dart format .                     # format (CI fails on unformatted code)
 pnpm types                        # regenerate worker-configuration.d.ts after changing wrangler.jsonc
 pnpm wrangler <args>              # wrangler as the 40for40 profile
 ```
+
+## Pun evals & human grader
+
+Anyone on the team can grade puns from the checked-in baseline (`workers/api/evals/baseline-v0.3.json`) with **no API key required**:
+
+```sh
+pnpm install
+pnpm eval:grade
+```
+
+Open **http://127.0.0.1:4040** in your browser:
+
+1. Enter your name in the top bar so your ratings save to `workers/api/evals/results/human-grades-<name>.json` without overwriting teammates' grades.
+2. Grade in **Blind Mode** (AI Judge scores stay hidden until you save or reveal), then check **Summary** to compare your scores against the AI Judge.
+3. Click **Copy Feedback** (Markdown) or **⬇ JSON** to share results back for prompt tuning.
+
+To run a fresh 24-case eval against Claude (using `ANTHROPIC_API_KEY` from `.env`, `workers/api/.dev.vars`, or your shell), run `pnpm eval` (or `pnpm eval -- --url https://build40for40.com`). See [workers/api/evals/README.md](workers/api/evals/README.md) for full details.
 
 ## CI and deploy
 
