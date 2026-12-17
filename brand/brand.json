@@ -8,7 +8,7 @@
     "app": "apps/mobile/lib/tokens.dart holds the same colours, and a test fails if they drift from tokens.css",
     "pictures": "Pick from imagery.set by its use line. Need one that isn't there? Add a prompt to brand/imagery/generate.py so it matches",
     "askAnAgent": "Read brand/brand.json and follow it. Use only its colours, fonts, pictures and voice, and check text colours against colour.contrast",
-    "changeIt": "Edit this file, run python3 brand/build.py, then commit what it rebuilt: tokens.css, samples/ and the PDF. Never edit those by hand"
+    "changeIt": "Edit this file, run python3 brand/build.py, then scripts/sync-viewer-assets.sh, and commit what they rebuilt. Never edit tokens.css, samples/ or the PDF by hand"
   },
   "name": {
     "app": "Wrapsody",
