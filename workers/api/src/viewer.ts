@@ -24,17 +24,20 @@ const INK: Record<CardColour, string> = {
   paper: "var(--port)",
 };
 const LOGO: Record<CardColour, string> = {
-  baize: "pundora-on-green.svg",
-  custard: "pundora-on-yellow.svg",
-  violet: "pundora-on-lilac.svg",
-  port: "pundora-on-maroon.svg",
-  paper: "pundora-on-white.svg",
+  baize: "wrapsody-on-green.svg",
+  custard: "wrapsody-on-yellow.svg",
+  violet: "wrapsody-on-lilac.svg",
+  port: "wrapsody-on-maroon.svg",
+  paper: "wrapsody-on-white.svg",
 };
-const SITE = "https://build40for40.com/pundora";
-const IMAGES = new Set(["man", "woman", "hands", "pint", "loaf", "owl", "thumb", "wave", "gift", "ginger"]);
+const SITE = "https://build40for40.com/wrapsody";
+const IMAGES = new Set(["man", "woman", "unwrap", "pint", "loaf", "owl", "thumb", "wave", "bubble", "ginger"]);
+// Stories shared before the new name can ask for pictures that have gone.
+const RENAMED: Record<string, string> = { hands: "unwrap", gift: "bubble" };
 
 function cardHtml(c: Card, i: number, total: number): string {
-  const img = c.image && IMAGES.has(c.image) ? `<img class="cut" src="${ASSET}/img/${c.image}.webp" alt="">` : "";
+  const image = RENAMED[c.image ?? ""] ?? c.image;
+  const img = image && IMAGES.has(image) ? `<img class="cut" src="${ASSET}/img/${image}.webp" alt="">` : "";
   let body = "";
   if (c.kind === "cover") {
     body = `<p class="num">${esc(c.number)}</p><p class="label">${esc(c.label)}</p><h2 class="head">${esc(c.title)}</h2>`;
@@ -45,9 +48,9 @@ function cardHtml(c: Card, i: number, total: number): string {
     body = `<p class="head" style="color:var(--custard)">${esc(p.archetype)}</p><p class="label">${esc(p.person)}</p><p class="pun">${esc(p.story)}</p><p class="label" style="color:var(--violet)">${esc(p.toast)}</p>`;
   } else if (c.kind === "share") {
     const tiles = (c.tiles ?? []).map((t) => `<li><b>${esc(t.value)}</b> ${esc(t.label)}</li>`).join("");
-    body = `<h2 class="head">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul><p class="end"><a class="pill" href="${SITE}/">Pull your own cracker</a></p><p class="end"><a class="plain" href="${SITE}/">build40for40.com/pundora</a></p>`;
+    body = `<h2 class="head">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul><p class="end"><a class="pill" href="${SITE}/">Wrap your own chat</a></p><p class="end"><a class="plain" href="${SITE}/">build40for40.com/wrapsody</a></p>`;
   }
-  return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" aria-label="${esc(c.alt)}" data-i="${i}"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Pundora" width="96">${img}${body}<span class="n">${i + 1}/${total}</span></section>`;
+  return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" aria-label="${esc(c.alt)}" data-i="${i}"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody" width="96">${img}${body}<span class="n">${i + 1}/${total}</span></section>`;
 }
 
 const PAGE_CSS = `
@@ -75,13 +78,13 @@ const HEAD = (title: string) =>
 
 export function viewerPage(chatName: string, cards: Card[]): string {
   const rail = cards.map((c, i) => cardHtml(c, i, cards.length)).join("");
-  return `${HEAD(`${chatName} on Pundora`)}<body><main><div class="rail" id="rail">${rail}</div>
-<div class="bar"><button class="btn" id="next">Next groan</button><button class="btn sec" id="back" disabled>Go back</button></div></main>
-<footer><img src="${ASSET}/img/pundora-on-maroon.svg" alt="Pundora" width="96"></footer>
+  return `${HEAD(`${chatName} on Wrapsody`)}<body><main><div class="rail" id="rail">${rail}</div>
+<div class="bar"><button class="btn" id="next">Keep unwrapping</button><button class="btn sec" id="back" disabled>Go back</button></div></main>
+<footer><img src="${ASSET}/img/wrapsody-on-maroon.svg" alt="Wrapsody" width="96"></footer>
 <script>
 const rail=document.getElementById('rail'),cs=[...rail.children],next=document.getElementById('next'),back=document.getElementById('back');
 let i=0;const go=n=>{i=Math.max(0,Math.min(cs.length-1,n));rail.scrollTo({left:cs[i].offsetLeft-rail.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-const sync=()=>{back.disabled=i===0;next.textContent=i===cs.length-1?'Start again':'Next groan'};
+const sync=()=>{back.disabled=i===0;next.textContent=i===cs.length-1?'Start again':'Keep unwrapping'};
 next.onclick=()=>{go(i===cs.length-1?0:i+1);i=i;sync()};back.onclick=()=>{go(i-1)};
 rail.addEventListener('scroll',()=>{const w=cs[0].offsetWidth+12;i=Math.round(rail.scrollLeft/w);sync()});sync();
 </script></body></html>`;

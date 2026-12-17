@@ -15,8 +15,8 @@
   --tracking-number: -0.03em;
   --text-headline: 400 2.5rem/1.06 var(--font-display);
   --tracking-headline: -0.01em;
-  --text-pun: 400 1.75rem/1.06 var(--font-display);
-  --tracking-pun: -0.01em;
+  --text-punchline: 400 1.75rem/1.06 var(--font-display);
+  --tracking-punchline: -0.01em;
   --text-label: 600 1.1875rem/1.2 var(--font-body);
   --tracking-label: 0;
   --text-button: 600 1.0625rem/1 var(--font-body);
@@ -25,6 +25,13 @@
   --tracking-body: 0;
   --text-note: 500 0.8125rem/1.35 var(--font-body);
   --tracking-note: 0;
+  --text-pun: var(--text-punchline); /* the old name, so nothing breaks */
+
+  /* Wrapping papers: use as a background */
+  --paper-lilac-stripe: linear-gradient(135deg,#c3aeff 25%,#ffffff 25% 50%,#c3aeff 50% 75%,#ffffff 75%) 0 0/33.9px 33.9px;
+  --paper-green-stripe: linear-gradient(135deg,#00804d 25%,#ffffff 25% 50%,#00804d 50% 75%,#ffffff 75%) 0 0/33.9px 33.9px;
+  --paper-custard-spot: radial-gradient(circle,#5c0f2c 22%,transparent 23%) 0 0/32px 32px,radial-gradient(circle,#5c0f2c 22%,transparent 23%) 16px 16px/32px 32px,#ffe14d;
+  --paper-port-spot: radial-gradient(circle,#ffe14d 22%,transparent 23%) 0 0/32px 32px,radial-gradient(circle,#ffe14d 22%,transparent 23%) 16px 16px/32px 32px,#5c0f2c;
 
   --space-1: 4px;
   --space-2: 8px;

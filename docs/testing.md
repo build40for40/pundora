@@ -57,7 +57,7 @@ More decisions:
 
 - Share links come from `PUBLIC_BASE` when it is set (the rig sets it to the emulator's `10.0.2.2` address), else from the request URL.
 - The viewer is at `/pundora/api/v1/r/:id` for now, because the Worker's routes are `/pundora/api/*`. The PRD's `/pundora/r/:id` needs a route change.
-- The viewer loads fonts, logo and cut-outs from build40for40.com, so the emulator needs internet for those. The logos and cut-outs are served from the landing page's `img/` folder, so a new picture needs copying there before the viewer can use it.
+- The Worker serves the viewer's fonts, logos and cut-outs itself, from `workers/api/public`. Run `scripts/sync-viewer-assets.sh` after a change to `brand/`.
 - The mock engine and the real one both go through `/generate`. The real one runs the existing single-pun prompt once per story window (the five dials are folded into the old chilli level) until Nic's v0.2 prompt lands.
 - Production has no recap bucket yet, so `/publish` answers 503 there. Creating `pundora-recaps` and binding it as `RECAPS` is a follow-up that touches the shared Cloudflare account.
 - A zipped export is unzipped on the phone, not in the Worker.
@@ -65,13 +65,13 @@ More decisions:
 ## Using the app on the emulator (the QA path)
 
 1. `make rig`. Wait for the app to open on the emulator.
-2. **Share in:** open the emulator's Files app, then Downloads, long press `WhatsApp Chat with Flat 4B (fake).zip` (or the `.txt`), Share, Pundora. Or tap **Pick a chat** in the app and choose one of them from Downloads.
-3. Pick a preset (or **Fine tune**), tap **Pull the cracker**.
+2. **Share in:** open the emulator's Files app, then Downloads, long press `WhatsApp Chat with Flat 4B (fake).zip` (or the `.txt`), Share, Wrapsody. Or tap **Pick a chat** in the app and choose one of them from Downloads.
+3. Pick a preset (or **Fine tune**), tap **Unwrap it**.
 4. On the preview tap **I'm feeling lucky**. The OS share sheet opens.
-5. Close the share sheet. **Best groan?** appears. Tap a card, or **None**.
+5. Close the share sheet. **Best bit?** appears. Tap a card, or **None**.
 6. Home now has **Your wraps**. Swipe a row left to delete it (its link stops working).
 7. **Open the link in the emulator's browser:** the bug icon (test panel, top right of Home) has **Open last link**. The viewer page loads fonts and pictures from build40for40.com, so the emulator needs internet.
-8. The other path: **Review and edit** on the preview (remove or reorder cards), **Share**, then **Share to WhatsApp** (shows the OS share sheet) and **Best groan?** after.
+8. The other path: **Review and edit** on the preview (remove or reorder cards), **Share**, then **Share to WhatsApp** (shows the OS share sheet) and **Best bit?** after.
 
 Settings (the cog) has **Delete my recaps**.
 
@@ -79,6 +79,6 @@ Fixtures to share in: `fixtures/whatsapp/`. Bad import check: share any other te
 
 ## What is built, and what is not
 
-Built: share-sheet intake (`.txt` and `.zip`, Android), **Pick a chat**, **Paste it in**, Home with and without wraps, presets, **Fine tune**, Generating, the Stories preview with **I'm feeling lucky**, **Review and edit** (remove and reorder), Share link, **Best groan?**, Your wraps on the phone with delete, Settings, and the viewer page.
+Built: share-sheet intake (`.txt` and `.zip`, Android), **Pick a chat**, **Paste it in**, Home with and without wraps, presets, **Fine tune**, Generating, the Stories preview with **I'm feeling lucky**, **Review and edit** (remove and reorder), Share link, **Best bit?**, Your wraps on the phone with delete, Settings, and the viewer page.
 
-Not built yet: **Names** (1b), the per card **Next groan** regenerate and the persona edit icons in Review and edit, **Save images**, a ten archetype persona (three tells exist: Night Owl, Joker, Curator), expiry, Lucide icons (Material outlined icons stand in), the dials' own icons, and the real engine being tuned past the single pun prompt. The app was written to the PRD's screen specs from the text, without the Claude design artifact, which could not be opened from here.
+Not built yet: **Names** (1b), the per card **Keep unwrapping** regenerate and the persona edit icons in Review and edit, **Save images**, a ten archetype persona (three tells exist: Night Owl, Joker, Curator), expiry, Lucide icons (Material outlined icons stand in), the dials' own icons, and the real engine being tuned past the single pun prompt. The app was written to the PRD's screen specs from the text, without the Claude design artifact, which could not be opened from here.

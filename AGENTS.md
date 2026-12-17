@@ -1,28 +1,30 @@
-# Pundora
+# Wrapsody
+
+**The name:** the product is Wrapsody. The day started as Pundora, a pun engine, so the repo, the Workers (`pundora`, `pundora-api`), the API path, the app ID and the Dart package still say `pundora`. Leave those alone: renaming them breaks teammates' work and shared links. Anything a person can see says Wrapsody. Pundora may come back as its own stretch app (see `brand/pundora/`).
 
 Day 34 of 40 for 40, built live on Twitch on Thursday 17 December 2026, a guest day with Nic, author of The Equity Estate. The problem is "Life needs more terrible puns". Work is tracked on the Superthread `day34` board, and the brief is the "Day 34 - plan & brief" page.
 
 - **Form factor:** most likely a phone app (Flutter, iOS and Android), fed through the share sheet. The repo is scaffolded for that: a Flutter app plus the Cloudflare Worker it talks to. Setup, commands and getting builds onto phones are in `README.md`.
-- **Live at:** https://build40for40.com/pundora/ (landing page) and https://build40for40.com/pundora/api/v1 (API).
+- **Live at:** https://build40for40.com/wrapsody/ (landing page, moving to wrapsody.lol once its DNS points at us; `/pundora/` redirects there) and https://build40for40.com/pundora/api/v1 (API).
 - **App ID:** `com.build40for40.pundora` on both platforms, a placeholder until store submission.
 - **Licence:** MIT (`LICENSE`).
 
 Shared 40 for 40 context, services and rules live in `../AGENTS.md`.
 
-**Before building any UI or writing any copy, read `brand/brand.json`.** It holds the colours, type, logo, pictures, components and voice.
+**Before building any UI or writing any copy, read `brand/brand.json`.** It holds the colours, type, logo, wrapping, pictures, components and voice, and starts with how to use it.
 
 ## Layout
 
 A pnpm workspace with three artifacts:
 
-- `apps/landing`: the landing page. Plain HTML in `public/pundora/`, served as static assets by a Cloudflare Worker named `pundora` at build40for40.com/pundora/. The folder is named after the URL path so the files match it.
+- `apps/landing`: the landing page. Plain HTML in `public/wrapsody/`, served as static assets by a Cloudflare Worker named `pundora` at build40for40.com/wrapsody/. The folder is named after the URL path so the files match it, and `public/_redirects` sends the old `/pundora/` links on.
 - `apps/mobile`: the Flutter app for iOS and Android. Run Flutter commands from there. It's still the starter's one screen, which asks the API for a greeting, plus a test panel that moves the app's clock.
 - `workers/api`: the API Worker `pundora-api`, served at build40for40.com/pundora/api and `/pundora/api/*`. Run its scripts from there with pnpm.
 - `scripts/android-keystore.sh`: makes the Android release keystore and sets its repo secrets.
 - `packages/`: where shared code goes, when there is some.
 - `docs/prd.md`: the product requirements (draft v0.15): pipeline, card fields, dials, archetypes, QA and open questions. Proposals in it are marked TBC until the team decides.
 - `docs/architecture.md`: the three-module architecture (Card 616 upstream pipeline, Card 614 pun engine, Card 615 wrapped endpoint & story renderer), Mermaid diagrams, and exact JSON integration seams.
-- `brand/`: the brand guidelines. `brand.json` is the source; `python3 brand/build.py` rebuilds `tokens.css`, `samples/` and `pundora-brand-guidelines.pdf` from it, so never edit those by hand. `logo/` has one SVG per background and `imagery/` the photo cut-outs.
+- `brand/`: the brand guidelines. `brand.json` is the source; `python3 brand/build.py` rebuilds `tokens.css`, `samples/` and `wrapsody-brand-guidelines.pdf` from it, so never edit those by hand. Then run `scripts/sync-viewer-assets.sh`, which copies the logos and pictures to the API Worker for shared stories. `logo/` has one SVG per background and `imagery/` the gift wrapped cut-outs. `pundora/` is the complete separate brand for Pundora: don't use it for Wrapsody.
 
 `pnpm-workspace.yaml` lists the packages (`apps/*`, `packages/*`, `workers/*`), the only lockfile is the root `pnpm-lock.yaml`, and the pnpm version is pinned in the root `package.json`. Run `pnpm install` from the root and `pnpm --filter <package> add <dep>` to add a dependency. Never npm or yarn, and never a `package-lock.json`. A new dependency with an install script needs an entry under `allowBuilds` in `pnpm-workspace.yaml`. Flutter is pinned in `apps/mobile/pubspec.yaml`.
 
@@ -30,7 +32,7 @@ A pnpm workspace with three artifacts:
 
 From the root:
 
-- `pnpm dev`: the landing page at http://localhost:8787/pundora/.
+- `pnpm dev`: the landing page at http://localhost:8787/wrapsody/.
 - `pnpm dev:api`: the API Worker at http://localhost:8787/pundora/api/v1 (needs `workers/api/.dev.vars`). It shares port 8787 with the landing page, so run one at a time.
 - `pnpm test:api` and `pnpm typecheck:api`: the Worker's tests and typecheck.
 - `pnpm run deploy`: deploy the landing page by hand as the `40for40` wrangler profile. CI normally does it.
@@ -59,21 +61,17 @@ Changes reach `main` through PRs with auto-merge (`gh pr merge --auto --squash`)
 
 ## The problem
 
-Everyday writing is all business, and humour is what pulls you out of tunnel vision. AI is brilliant at spotting patterns, and puns are patterns, but the best pun depends on who's talking and what's going on. Pundora is a pun engine: give it some text, from one paragraph to a whole group chat, and it finds the stories in it and lets the puns out, as spicy as you dare.
+A group chat holds a year of in-jokes, near misses and plans that never happened, then it all scrolls away. Wrapsody finds the good bits and gives them back to the people who wrote them.
 
-There's no submission on the site for this one: it came out of the guest session, and the text above is drawn from the brief.
+The day's problem on the site came out of the guest session, as "Life needs more terrible puns". The team then moved from puns to the story of the group, with a pun now and then.
 
 ## What we're building
 
-Pundora, an AI pun engine. Short text goes in, puns come out, tuned to the context and to a chilli level for how spicy they get. The name is the Pandora's box joke: puns are shameful, and the tech lets them out at scale.
+Wrapsody: your group chat, wrapped. You export a chat (WhatsApp first, through Export chat and the share button) and share it into the app. It comes back as a Spotify Wrapped style story: daft numbers, real quotes, who's who and the funniest moments. The story goes back to the group as a link.
 
-You export a transcript from wherever it lives (a WhatsApp chat through its Export chat and share button, a Slack thread, Granola meeting notes, an email chain) and share it into Pundora. It comes back as a Spotify Wrapped style story, like an Instagram story: punny takeaways, data, infographics and the funniest moments. Each story can be shared back to the group it came from, over WhatsApp, email or text, as a link.
+Puns are the seasoning, one or two a story. `docs/prd.md` and `docs/architecture.md` were written when puns were the whole point, so where they disagree with this section or with `brand/brand.json` on name, words or look, these win.
 
-1. **MVP:** one short paragraph in, one pun out. Evals run a set of inputs through it and score the output, so the prompt can be tuned against them.
-2. **Breakdown:** split and chunk a long input into stories or takeaways.
-3. **Pun engine over the stories:** each story becomes a pun.
-4. **Visuals:** each story also becomes a few images, short clips or infographic cards.
-5. **Share back:** a link to the stories, sent back to the group it came from.
+**Stretch, Pundora:** a separate app that listens to a meeting or reads a transcript and points out the pun opportunities, the way Pineapple sits beside the main app on Day 25.
 
 ## How this repo works
 
@@ -91,6 +89,8 @@ You export a transcript from wherever it lives (a WhatsApp chat through its Expo
 - **Module architecture & integration seams:** see [docs/architecture.md](docs/architecture.md) for the three-module split (Card 616 upstream story-finding pipeline, Card 614 pun engine, Card 615 wrapped endpoint & 9:16 story renderer) and the exact JSON contracts between them.
 
 ## From the brief and plan
+
+Written in the morning, when this was Pundora.
 
 **Why it matters:** humour pulls you out of tunnel vision and gives you perspective, and that shift helps things stick. Puns are the "lowest" form of humour, which makes them achievable, and they're meant to be terrible.
 

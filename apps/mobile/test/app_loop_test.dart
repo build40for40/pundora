@@ -56,7 +56,7 @@ Map<String, dynamic> card(
     },
   },
   if (kind == 'share') ...{
-    'title': 'Pull your own cracker',
+    'title': 'Wrap your own chat',
     'tiles': [
       {'label': 'messages', 'value': '26'},
     ],
@@ -169,7 +169,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('preset-2')));
       await tester.pump();
-      await tester.tap(find.text('Pull the cracker'));
+      await tester.tap(find.text('Unwrap it'));
       await tester.pumpAndSettle(const Duration(seconds: 1));
       expect(rig.bodies['POST /generate']!['dials']['cheek'], 2);
       expect(find.text('4 stories ready'), findsOneWidget);
@@ -180,7 +180,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(platform.shared, ['http://10.0.2.2:8787/pundora/api/v1/r/abc']);
       expect(rig.bodies['POST /publish']!['path'], 'lucky');
-      expect(find.text('Best groan?'), findsOneWidget);
+      expect(find.text('Best bit?'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('groan-pun2')));
       await tester.pumpAndSettle();
@@ -206,7 +206,7 @@ void main() {
 
   testWidgets('None and back both record a skip', (tester) async {
     final (c, _, rig) = await boot(tester, chat: chat);
-    await tester.tap(find.text('Pull the cracker'));
+    await tester.tap(find.text('Unwrap it'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.text("I'm feeling lucky"));
     await tester.pumpAndSettle();
@@ -222,7 +222,7 @@ void main() {
     tester,
   ) async {
     final (_, _, rig) = await boot(tester, chat: chat);
-    await tester.tap(find.text('Pull the cracker'));
+    await tester.tap(find.text('Unwrap it'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tester.tap(find.text('Review and edit'));
     await tester.pumpAndSettle();
@@ -248,7 +248,7 @@ void main() {
       final (_, _, rig) = await boot(tester, chat: chat);
       rig.generateStatus = 400;
       rig.generateCode = 'not_whatsapp';
-      await tester.tap(find.text('Pull the cracker'));
+      await tester.tap(find.text('Unwrap it'));
       await tester.pumpAndSettle(const Duration(seconds: 1));
       expect(find.byKey(const Key('import-error')), findsOneWidget);
       expect(
@@ -260,10 +260,10 @@ void main() {
       await tester.pumpAndSettle();
       rig.generateStatus = 503;
       rig.generateCode = 'upstream';
-      await tester.tap(find.text('Pull the cracker'));
+      await tester.tap(find.text('Unwrap it'));
       await tester.pumpAndSettle(const Duration(seconds: 1));
-      expect(find.text('Pull again'), findsOneWidget);
-      expect(find.textContaining('That one was a dud'), findsOneWidget);
+      expect(find.text('Wrap it again'), findsOneWidget);
+      expect(find.textContaining('That one came undone'), findsOneWidget);
     },
   );
 

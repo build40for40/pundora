@@ -167,7 +167,7 @@ describe("charts", () => {
 });
 
 describe("renderer", () => {
-  it("renders all 7 card types with Pundora brand tokens and player controls", () => {
+  it("renders all 7 card types with Wrapsody brand tokens and player controls", () => {
     const html = renderWrappedHtml(
       sampleDeck(),
       "https://build40for40.com/pundora/s/recap-demo-123",
@@ -291,10 +291,10 @@ describe("renderer", () => {
     const html = renderNotFoundHtml();
 
     expect(html.startsWith("<!DOCTYPE html>")).toBe(true);
-    expect(html).toContain("Story not found — Pundora");
+    expect(html).toContain("Story not found: Wrapsody");
     expect(html).toContain("404");
-    expect(html).toContain("That one was a dud.");
-    expect(html).toContain('href="/pundora/"');
-    expect(html).toContain("aria-label=\"Pundora\"");
+    expect(html).toContain("That one came undone.");
+    expect(html).toContain('href="/wrapsody/"');
+    expect(html).toContain("aria-label=\"Wrapsody\"");
   });
 });

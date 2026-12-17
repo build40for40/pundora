@@ -1,14 +1,33 @@
+import { ImportError } from "../parse.js";
+import type { ApiEnv } from "../types.js";
 import { buildDemoDeck } from "./fixtures.js";
+import { chatToWrappedInput } from "./from-chat.js";
 import { createWrapped } from "./pipeline.js";
-import { HttpPunClient, StubPunClient, type PunClient } from "./pun-client.js";
+import {
+  ClaudePunClient,
+  HttpPunClient,
+  MockEnginePunClient,
+  StubPunClient,
+  type PunClient,
+} from "./pun-client.js";
 import { renderNotFoundHtml, renderWrappedHtml } from "./renderer.js";
 import { validateWrappedInput } from "./schema.js";
-import { KvRecapStore, MemoryRecapStore, type KvStoreLike, type RecapStore } from "./store.js";
+import {
+  KvRecapStore,
+  MemoryRecapStore,
+  R2RecapStore,
+  type KvStoreLike,
+  type R2BucketLike,
+  type RecapStore,
+} from "./store.js";
+import type { ChilliLevel } from "./types.js";
 
 const WRAPPED_API_PATH = "/pundora/api/v1/wrapped";
+const WRAPPED_FROM_CHAT_PATH = "/pundora/api/v1/wrapped/from-chat";
 const WRAPPED_API_PREFIX = `${WRAPPED_API_PATH}/`;
 const STORY_DEMO_PATH = "/pundora/s/demo";
 const STORY_PREFIX = "/pundora/s/";
+const MAX_CHAT_CHARS = 2_000_000;
 
 const HTML_HEADERS = {
   "Content-Type": "text/html; charset=utf-8",
@@ -16,8 +35,9 @@ const HTML_HEADERS = {
 
 const defaultMemoryStore = new MemoryRecapStore();
 
-export interface WrappedEnv {
+export interface WrappedEnv extends Partial<Pick<ApiEnv, "ANTHROPIC_API_KEY" | "ANTHROPIC_MODEL" | "ENGINE" | "PUBLIC_BASE">> {
   RECAPS_KV?: KvStoreLike;
+  RECAPS?: R2BucketLike;
   PUN_API_URL?: string;
   PUBLIC_BASE_URL?: string;
 }
@@ -25,6 +45,7 @@ export interface WrappedEnv {
 export interface WrappedRouteDeps {
   store?: RecapStore;
   punClient?: PunClient;
+  fetchImpl?: typeof fetch;
   ttlSeconds?: number;
   generateId?: () => string;
   now?: () => Date;
@@ -40,13 +61,28 @@ function methodNotAllowed(allow: string): Response {
 function resolveStore(env: WrappedEnv, deps?: WrappedRouteDeps): RecapStore {
   if (deps?.store) return deps.store;
   if (env.RECAPS_KV) return new KvRecapStore(env.RECAPS_KV);
+  if (env.RECAPS) return new R2RecapStore(env.RECAPS);
   return defaultMemoryStore;
 }
 
 function resolvePunClient(env: WrappedEnv, deps?: WrappedRouteDeps): PunClient {
   if (deps?.punClient) return deps.punClient;
   if (env.PUN_API_URL && env.PUN_API_URL.trim().length > 0) {
-    return new HttpPunClient({ url: env.PUN_API_URL.trim() });
+    return new HttpPunClient({
+      url: env.PUN_API_URL.trim(),
+      fetchImpl: deps?.fetchImpl,
+    });
+  }
+  if (env.ENGINE === "mock") {
+    return new MockEnginePunClient();
+  }
+  const apiKey = env.ANTHROPIC_API_KEY?.trim();
+  if (apiKey) {
+    return new ClaudePunClient({
+      apiKey,
+      model: env.ANTHROPIC_MODEL,
+      fetchImpl: deps?.fetchImpl,
+    });
   }
   return new StubPunClient();
 }
@@ -54,6 +90,9 @@ function resolvePunClient(env: WrappedEnv, deps?: WrappedRouteDeps): PunClient {
 function resolveBaseUrl(request: Request, env: WrappedEnv): string {
   if (env.PUBLIC_BASE_URL && env.PUBLIC_BASE_URL.trim().length > 0) {
     return env.PUBLIC_BASE_URL.trim().replace(/\/+$/, "");
+  }
+  if (env.PUBLIC_BASE && env.PUBLIC_BASE.trim().length > 0) {
+    return env.PUBLIC_BASE.trim().replace(/\/pundora\/api\/v1\/?$/, "").replace(/\/+$/, "");
   }
   return new URL(request.url).origin;
 }
@@ -105,6 +144,89 @@ export async function handleWrappedRequest(
     const baseUrl = resolveBaseUrl(request, env);
 
     const result = await createWrapped(validation.data, {
+      punClient,
+      store,
+      baseUrl,
+      ...(deps?.ttlSeconds !== undefined ? { ttlSeconds: deps.ttlSeconds } : {}),
+      ...(deps?.generateId !== undefined ? { generateId: deps.generateId } : {}),
+      ...(deps?.now !== undefined ? { now: deps.now } : {}),
+    });
+
+    return Response.json(result, { status: 201 });
+  }
+
+  // POST /pundora/api/v1/wrapped/from-chat
+  if (pathname === WRAPPED_FROM_CHAT_PATH) {
+    if (request.method !== "POST") {
+      return methodNotAllowed("POST");
+    }
+
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
+      return Response.json(
+        { error: "invalid_json", message: "Request body must be valid JSON" },
+        { status: 400 },
+      );
+    }
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return Response.json(
+        { error: "validation_error", message: "Request body must be a JSON object" },
+        { status: 400 },
+      );
+    }
+
+    const record = body as Record<string, unknown>;
+    if (typeof record.text !== "string" || record.text.trim().length === 0) {
+      return Response.json(
+        { error: "validation_error", code: "empty", message: "'text' must be a non-empty string" },
+        { status: 400 },
+      );
+    }
+    if (record.text.length > MAX_CHAT_CHARS) {
+      return Response.json(
+        { error: "validation_error", code: "too_long", message: "Chat export is too large" },
+        { status: 400 },
+      );
+    }
+
+    let chilli: ChilliLevel = 1;
+    if (record.chilli !== undefined) {
+      if (
+        typeof record.chilli !== "number" ||
+        !Number.isInteger(record.chilli) ||
+        record.chilli < 0 ||
+        record.chilli > 3
+      ) {
+        return Response.json(
+          { error: "validation_error", message: "'chilli' must be an integer between 0 and 3" },
+          { status: 400 },
+        );
+      }
+      chilli = record.chilli as ChilliLevel;
+    }
+
+    let wrappedInput;
+    try {
+      wrappedInput = chatToWrappedInput(record.text, {
+        chatName: typeof record.chatName === "string" ? record.chatName : undefined,
+        chilli,
+        roomContext: typeof record.roomContext === "string" ? record.roomContext : undefined,
+      });
+    } catch (err) {
+      if (err instanceof ImportError) {
+        return Response.json({ error: err.message, code: err.code }, { status: 400 });
+      }
+      throw err;
+    }
+
+    const store = resolveStore(env, deps);
+    const punClient = resolvePunClient(env, deps);
+    const baseUrl = resolveBaseUrl(request, env);
+
+    const result = await createWrapped(wrappedInput, {
       punClient,
       store,
       baseUrl,

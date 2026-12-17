@@ -1,3 +1,6 @@
+import { generatePunWithClaude } from "../claude.js";
+import { mockPun } from "../mock.js";
+import { DEFAULT_ANTHROPIC_MODEL } from "../types.js";
 import type { ChilliLevel } from "./types.js";
 
 export interface PunRequest {
@@ -170,6 +173,60 @@ function hashString(input: string): number {
     hash = Math.imul(hash, 16777619);
   }
   return hash >>> 0;
+}
+
+export interface ClaudePunClientOptions {
+  apiKey: string;
+  model?: string;
+  fetchImpl?: typeof fetch;
+}
+
+/** In-process adapter to Card 614's Claude pun engine (`workers/api/src/claude.ts`). */
+export class ClaudePunClient implements PunClient {
+  private readonly apiKey: string;
+  private readonly model: string;
+  private readonly fetchImpl?: typeof fetch;
+
+  constructor(options: ClaudePunClientOptions) {
+    this.apiKey = options.apiKey;
+    this.model = options.model?.trim() || DEFAULT_ANTHROPIC_MODEL;
+    this.fetchImpl = options.fetchImpl;
+  }
+
+  async generatePun(req: PunRequest, signal?: AbortSignal): Promise<PunResponse> {
+    if (signal?.aborted) {
+      throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+    }
+    return generatePunWithClaude({
+      apiKey: this.apiKey,
+      model: this.model,
+      request: {
+        text: req.text,
+        chilli: req.chilli,
+        ...(req.context !== undefined ? { context: req.context } : {}),
+      },
+      fetchImpl: this.fetchImpl,
+    });
+  }
+}
+
+/** In-process adapter to Card 614's mock pun engine (`workers/api/src/mock.ts`). */
+export class MockEnginePunClient implements PunClient {
+  private seed = 0;
+
+  async generatePun(req: PunRequest, signal?: AbortSignal): Promise<PunResponse> {
+    if (signal?.aborted) {
+      throw signal.reason ?? new DOMException("The operation was aborted.", "AbortError");
+    }
+    return mockPun(
+      {
+        text: req.text,
+        chilli: req.chilli,
+        ...(req.context !== undefined ? { context: req.context } : {}),
+      },
+      this.seed++,
+    );
+  }
 }
 
 export class StubPunClient implements PunClient {

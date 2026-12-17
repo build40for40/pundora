@@ -69,14 +69,14 @@ jobs:
         run: |
           mkdir -p release
           for abi in arm64-v8a armeabi-v7a x86_64; do
-            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "release/pundora-$VERSION-$abi.apk"
+            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "release/wrapsody-$VERSION-$abi.apk"
           done
       - name: Remove the keystore
         if: always()
         run: rm -f "$RUNNER_TEMP/release.jks"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: pundora-android-${{ steps.version.outputs.version }}
+          name: wrapsody-android-${{ steps.version.outputs.version }}
           path: |
             apps/mobile/release/*.apk
             apps/mobile/build/app/outputs/bundle/release/app-release.aab
@@ -90,7 +90,7 @@ jobs:
           gh release create "v$VERSION" release/*.apk \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "Pundora $VERSION" \
+            --title "Wrapsody $VERSION" \
             --notes "Most phones want the arm64-v8a APK. armeabi-v7a is for old phones and x86_64 for emulators." \
             --generate-notes \
             --latest
@@ -109,9 +109,9 @@ jobs:
           cache: true
       - run: flutter build ios --release --no-codesign --build-number=${{ github.run_number }}
       - name: Zip Runner.app
-        run: cd build/ios/iphoneos && zip -qr "$GITHUB_WORKSPACE/apps/mobile/pundora-ios-unsigned.zip" Runner.app
+        run: cd build/ios/iphoneos && zip -qr "$GITHUB_WORKSPACE/apps/mobile/wrapsody-ios-unsigned.zip" Runner.app
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: pundora-ios-unsigned-${{ github.run_number }}
-          path: apps/mobile/pundora-ios-unsigned.zip
+          name: wrapsody-ios-unsigned-${{ github.run_number }}
+          path: apps/mobile/wrapsody-ios-unsigned.zip
           retention-days: 30
