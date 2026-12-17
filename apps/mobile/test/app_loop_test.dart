@@ -1,0 +1,301 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:pundora/api.dart';
+import 'package:pundora/clock.dart';
+import 'package:pundora/controller.dart';
+import 'package:pundora/main.dart';
+import 'package:pundora/models.dart';
+import 'package:pundora/services.dart';
+import 'package:pundora/wraps_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class FakePlatform implements Platform {
+  FakePlatform({this.initial});
+  ChatSource? initial;
+  final shared = <String>[];
+  final opened = <String>[];
+  @override
+  Future<ChatSource?> initialShare() async => initial;
+  @override
+  Stream<ChatSource> get shares => const Stream.empty();
+  @override
+  Future<ChatSource?> pickChat() async => initial;
+  @override
+  Future<void> shareLink(String url) async => shared.add(url);
+  @override
+  Future<void> openLink(String url) async => opened.add(url);
+}
+
+Map<String, dynamic> card(
+  String id,
+  String kind,
+  String colour, {
+  String? pun,
+}) => {
+  'id': id,
+  'kind': kind,
+  'colour': colour,
+  'alt': 'alt $id',
+  if (kind == 'cover') ...{
+    'title': 'Flat 4B (fake)',
+    'number': '26',
+    'label': 'messages',
+  },
+  if (kind == 'pun') ...{
+    'kicker': 'Story 1',
+    'punchline': pun,
+    'quote': {
+      'speaker': 'Dougal',
+      'text': 'Nobody wants the rubbish',
+      'when': '16/11/2026',
+    },
+  },
+  if (kind == 'share') ...{
+    'title': 'Pull your own cracker',
+    'tiles': [
+      {'label': 'messages', 'value': '26'},
+    ],
+  },
+};
+
+class Rig {
+  final calls = <String>[];
+  final bodies = <String, Map<String, dynamic>>{};
+  int generateStatus = 200;
+  String generateCode = '';
+
+  Api get api => Api(
+    base: Uri.parse('http://10.0.2.2:8787/pundora/api/v1'),
+    client: MockClient((r) async {
+      final path = r.url.path.replaceFirst('/pundora/api/v1', '');
+      calls.add('${r.method} $path');
+      if (r.body.isNotEmpty) {
+        bodies['${r.method} $path'] =
+            jsonDecode(r.body) as Map<String, dynamic>;
+      }
+      if (path == '/generate') {
+        if (generateStatus != 200) {
+          return http.Response(
+            jsonEncode({'error': 'x', 'code': generateCode}),
+            generateStatus,
+          );
+        }
+        return http.Response(
+          jsonEncode({
+            'chatName': 'Flat 4B (fake)',
+            'promptVersion': 'mock',
+            'engine': 'mock',
+            'cards': [
+              card('cover', 'cover', 'baize'),
+              card(
+                'pun1',
+                'pun',
+                'custard',
+                pun: 'Nobody wants to take out the rubbish, but someone has to refuse.',
+              ),
+              card(
+                'pun2',
+                'pun',
+                'violet',
+                pun: 'The quiz team lost by one point, but we had a ball.',
+              ),
+              card('share', 'share', 'paper'),
+            ],
+          }),
+          200,
+        );
+      }
+      if (path == '/publish') {
+        return http.Response(
+          jsonEncode({
+            'id': 'id${calls.length}abcdefghijklmn',
+            'url': 'http://10.0.2.2:8787/pundora/api/v1/r/abc',
+            'deleteToken': 'tok',
+          }),
+          200,
+        );
+      }
+      return http.Response('{"ok":true}', 200);
+    }),
+  );
+}
+
+Future<(AppController, FakePlatform, Rig)> boot(
+  WidgetTester tester, {
+  ChatSource? chat,
+}) async {
+  SharedPreferences.setMockInitialValues({});
+  tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  final rig = Rig();
+  final platform = FakePlatform(initial: chat);
+  final c = AppController(
+    api: rig.api,
+    platform: platform,
+    store: WrapsStore(),
+    clock: Clock(),
+  );
+  await tester.pumpWidget(PundoraApp(controller: c));
+  await tester.pump(const Duration(milliseconds: 100));
+  return (c, platform, rig);
+}
+
+const chat = ChatSource(
+  name: 'Flat 4B (fake)',
+  text: '12/11/2026, 09:07 - A: hi',
+);
+
+void main() {
+  testWidgets('first open has no wraps section and no explanations', (
+    tester,
+  ) async {
+    await boot(tester);
+    expect(find.text('Pick a chat'), findsOneWidget);
+    expect(find.text('Paste it in'), findsOneWidget);
+    expect(find.text('Your wraps'), findsNothing);
+  });
+
+  testWidgets(
+    'the whole loop: share in, lucky, share sheet, best groan, Your wraps, delete',
+    (tester) async {
+      final (c, platform, rig) = await boot(tester, chat: chat);
+      expect(find.text('Flat 4B (fake)'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('preset-2')));
+      await tester.pump();
+      await tester.tap(find.text('Pull the cracker'));
+      await tester.pumpAndSettle(const Duration(seconds: 1));
+      expect(rig.bodies['POST /generate']!['dials']['cheek'], 2);
+      expect(find.text('4 stories ready'), findsOneWidget);
+      expect(find.text('Hot'), findsOneWidget);
+      expect(find.text("I'm feeling lucky"), findsOneWidget);
+
+      await tester.tap(find.text("I'm feeling lucky"));
+      await tester.pumpAndSettle();
+      expect(platform.shared, ['http://10.0.2.2:8787/pundora/api/v1/r/abc']);
+      expect(rig.bodies['POST /publish']!['path'], 'lucky');
+      expect(find.text('Best groan?'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('groan-pun2')));
+      await tester.pumpAndSettle();
+      expect(
+        rig.bodies['POST /recaps/${c.wraps.first.id}/feedback']!['bestGroan'],
+        'pun2',
+      );
+
+      expect(find.text('Your wraps'), findsOneWidget);
+      expect(find.text('Flat 4B (fake)'), findsWidgets);
+      expect(c.wraps, hasLength(1));
+
+      await tester.drag(
+        find.byKey(Key('wrap-${c.wraps.first.id}')),
+        const Offset(-500, 0),
+      );
+      await tester.pumpAndSettle();
+      expect(c.wraps, isEmpty);
+      expect(rig.calls.any((x) => x.startsWith('DELETE /recaps/')), isTrue);
+      expect(find.text('Your wraps'), findsNothing);
+    },
+  );
+
+  testWidgets('None and back both record a skip', (tester) async {
+    final (c, _, rig) = await boot(tester, chat: chat);
+    await tester.tap(find.text('Pull the cracker'));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.text("I'm feeling lucky"));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('None'));
+    await tester.pumpAndSettle();
+    expect(
+      rig.bodies['POST /recaps/${c.wraps.first.id}/feedback']!['bestGroan'],
+      isNull,
+    );
+  });
+
+  testWidgets('Review and edit removes a card, then Share shows the link', (
+    tester,
+  ) async {
+    final (_, _, rig) = await boot(tester, chat: chat);
+    await tester.tap(find.text('Pull the cracker'));
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.tap(find.text('Review and edit'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('remove-pun2')));
+    await tester.pump();
+    await tester.tap(find.text('Share'));
+    await tester.pumpAndSettle();
+    final sent = rig.bodies['POST /publish']!;
+    expect(sent['path'], 'edit');
+    expect((sent['cards'] as List).map((c) => c['id']), [
+      'cover',
+      'pun1',
+      'share',
+    ]);
+    expect(sent['signals']['removed'], 1);
+    expect(find.text('Share to WhatsApp'), findsOneWidget);
+    expect(find.text('Copy link'), findsOneWidget);
+  });
+
+  testWidgets(
+    'a bad import shows the inline error and a dud shows Pull again',
+    (tester) async {
+      final (_, _, rig) = await boot(tester, chat: chat);
+      rig.generateStatus = 400;
+      rig.generateCode = 'not_whatsapp';
+      await tester.tap(find.text('Pull the cracker'));
+      await tester.pumpAndSettle(const Duration(seconds: 1));
+      expect(find.byKey(const Key('import-error')), findsOneWidget);
+      expect(
+        find.textContaining("That's not a WhatsApp export"),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Pick a chat'));
+      await tester.pumpAndSettle();
+      rig.generateStatus = 503;
+      rig.generateCode = 'upstream';
+      await tester.tap(find.text('Pull the cracker'));
+      await tester.pumpAndSettle(const Duration(seconds: 1));
+      expect(find.text('Pull again'), findsOneWidget);
+      expect(find.textContaining('That one was a dud'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Fine tune shows Custom and Settings deletes every recap', (
+    tester,
+  ) async {
+    final (c, _, _) = await boot(tester, chat: chat);
+    await tester.tap(find.text('Fine tune'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('dial0-4')));
+    await tester.pump();
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('custom')), findsOneWidget);
+
+    await c.store.add(
+      WrapEntry(
+        id: 'zzzzzzzzzzzz',
+        url: 'u',
+        deleteToken: 't',
+        chatName: 'Old',
+        createdAt: DateTime(2026, 11, 1),
+        punIds: const [],
+      ),
+    );
+    await c.start();
+    await tester.pump();
+    expect(find.text('Old'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('settings')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete my recaps'));
+    await tester.pumpAndSettle();
+    expect(c.wraps, isEmpty);
+  });
+}
