@@ -16,5 +16,8 @@ dist/
 # wrangler state
 .wrangler/
 
+# eval run outputs
+workers/api/evals/results/
+
 # macOS
 .DS_Store

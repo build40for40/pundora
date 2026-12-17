@@ -22,11 +22,20 @@ jobs:
       - uses: build40for40/actions/setup@v1
         id: setup
       - run: pnpm --filter landing exec wrangler deploy --dry-run
+      - run: pnpm --filter pundora-api run typecheck
+      - run: pnpm --filter pundora-api test
+      - run: pnpm --filter pundora-api exec wrangler deploy --dry-run
       - uses: build40for40/actions/preview-worker@v1
         with:
           api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           working-directory: apps/landing
           path: /pundora/
+          package-manager: ${{ steps.setup.outputs.package-manager }}
+      - uses: build40for40/actions/preview-worker@v1
+        with:
+          api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          working-directory: workers/api
+          path: /pundora/api/v1/health
           package-manager: ${{ steps.setup.outputs.package-manager }}
 
   deploy:
@@ -43,4 +52,9 @@ jobs:
         with:
           api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           working-directory: apps/landing
+          package-manager: ${{ steps.setup.outputs.package-manager }}
+      - uses: build40for40/actions/deploy-worker@v1
+        with:
+          api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          working-directory: workers/api
           package-manager: ${{ steps.setup.outputs.package-manager }}
