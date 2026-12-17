@@ -41,3 +41,6 @@ apps/mobile/android/key.properties
 *.keystore
 .rig/
 workers/api/evals/recap/results/
+
+# Real chats for trying the app locally. Never commit these.
+local-chats/
