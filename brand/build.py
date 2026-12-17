@@ -3,7 +3,7 @@
     python3 brand/build.py
 
 It checks the contrast ratios, then writes brand/tokens.css, the sample story cards in brand/samples/ and
-brand/pundora-brand-guidelines.pdf. Needs Google Chrome and the internet (for Google Fonts), nothing else.
+brand/wrapsody-brand-guidelines.pdf. Needs Google Chrome and the internet (for Google Fonts), nothing else.
 Set CHROME if Chrome isn't in the usual macOS place.
 """
 import html, json, math, os, subprocess, sys, tempfile
@@ -44,6 +44,19 @@ if sum(b["colour"]["proportions"][g] for g in ("base", "anchor", "accent")) != 1
     sys.exit("The colour proportions don't add up to 100")
 
 
+# --- flat wrapping papers, for blocks of colour ------------------------------
+def stripes(a, b, size=12):
+    t = f"{size * 2 * math.sqrt(2):.1f}px"  # one tile, so the edges stay sharp in the PDF too
+    return f"linear-gradient(135deg,{a} 25%,{b} 25% 50%,{a} 50% 75%,{b} 75%) 0 0/{t} {t}"
+
+
+def spots(paper, dot, size=32):  # two grids, one shifted by half a step
+    return f"radial-gradient(circle,{dot} 22%,transparent 23%) 0 0/{size}px {size}px,radial-gradient(circle,{dot} 22%,transparent 23%) {size // 2}px {size // 2}px/{size}px {size}px,{paper}"
+
+
+PAPERS = {p["token"]: (stripes if p["pattern"] == "stripe" else spots)(*(HEX[c] for c in p["colours"])) for p in b["wrapping"]["papers"]}
+
+
 # --- tokens.css -----------------------------------------------------------
 def tokens():
     o = ["/* Made by brand/build.py from brand/brand.json. Change that, not this. */", ":root {"]
@@ -53,6 +66,8 @@ def tokens():
         fam = "display" if s["family"] == "Shrikhand" else "body"
         n = s["name"].lower()
         o += [f"  --text-{n}: {s['weight']} {s['size'] / 16:g}rem/{s['lineHeight']} var(--font-{fam});", f"  --tracking-{n}: {s['tracking']};"]
+    o += ["  --text-pun: var(--text-punchline); /* the old name, so nothing breaks */", "", "  /* Wrapping papers: use as a background */"]
+    o += [f"  --{k}: {v.lower()};" for k, v in PAPERS.items()]
     o += [""] + [f"  --space-{i}: {v}px;" for i, v in enumerate(b["layout"]["spacing"], 1)]
     o += [""] + [f"  --radius-{k}: {v};" for k, v in b["layout"]["radii"].items()] + ["}", ""]
     open(os.path.join(HERE, "tokens.css"), "w").write("\n".join(o))
@@ -76,8 +91,13 @@ def pic(name, css):
 
 
 def card(bg, fg, *body, svg=""):
-    logo = f'<img src="logo/pundora-on-{LOGO[bg]}.svg" style="left:18px;top:18px;width:156px">'
+    logo = f'<img src="logo/wrapsody-on-{LOGO[bg]}.svg" style="left:18px;top:18px;width:156px">'
     return f'<div class="card" style="background:{bg};color:{fg}">{"".join(body)}<svg width="360" height="640">{svg}</svg>{logo}</div>'
+
+
+def cover():
+    tag = f'<div style="left:40px;top:404px;width:280px;height:158px;background:{W};padding:24px 24px 0;transform:rotate(-2deg)"><p class="lab">To: Sunday Football</p><p style="font:400 34px/1.04 Shrikhand;margin:8px 0 12px;white-space:nowrap;letter-spacing:-.01em">You lot, 2026</p><img src="logo/wrapsody-on-white.svg" style="width:150px;margin-left:-3px"></div>'
+    return f'<div class="card" style="background:{Y};color:{K}">' + pic("front", "left:-34px;top:0;width:428px") + tag + "</div>"
 
 
 def noobs():
@@ -88,9 +108,9 @@ def noobs():
         o += f'<path transform="translate({x:.1f} {y})" d="M0 0h31v18h-20l-6 6v-6h-5z" fill="{c}"/>'
         o += text(x + 15.5, y + 13, words[(i * 5 + i // 4) % 4], 11.5, W if c == K else K, "middle", 700)
     return card(G, W, block(f"right:-50px;top:70px;width:230px;height:230px;border-radius:50%;background:{Y}"),
-        '<div class="crop" style="height:300px">' + pic("wave", "left:172px;top:66px;width:196px") + "</div>",
+        '<div class="crop" style="height:300px">' + pic("wave", "right:8px;top:36px;height:264px") + "</div>",
         at("num", 84, "51", "font-size:112px"), at("lab", 196, "noobs joined<br>your chat", left=24),
-        at("pun", 490, "All 51 got a hello. That's proper hi fidelity."), at("note", 602, "One bubble for every welcome message"), svg=o)
+        at("line", 490, "All 51 got a hello. Suspiciously polite."), at("note", 602, "One bubble for every welcome message"), svg=o)
 
 
 def gifs():
@@ -100,9 +120,9 @@ def gifs():
         h, x = n * 1.25, 24 + i * 26.4
         o += f'<path d="M{x:.1f} 520v-{h - 4:.1f}q0-4 4-4h12q4 0 4 4v{h - 4:.1f}z" fill="{G if i == 11 else K}"/>' + text(x + 10, 535, "JFMAMJJASOND"[i], 11, K, "middle")
     o += text(24 + 11 * 26.4 + 10, 414, "79", 14, K, "middle", 700)
-    return card(L, K, block(f"right:0;top:0;width:170px;height:235px;background:{Y}"), pic("gift", "left:170px;top:54px;width:184px"),
+    return card(L, K, block(f"right:0;top:0;width:170px;height:235px;background:{Y}"), pic("bubble", "left:142px;top:56px;width:206px"),
         at("num", 246, "500", "font-size:104px", 18), at("lab", 346, "GIFs shared. That's<br>more than one a day.", left=24),
-        at("pun", 554, 'You lot are seriously <span class="nb">gif-ted.</span>'), svg=o)
+        at("line", 554, "Words were never your thing."), svg=o)
 
 
 def owls():
@@ -112,8 +132,8 @@ def owls():
         o += f'<line x1="{180 + 112 * math.cos(a):.1f}" y1="{248 + 112 * math.sin(a):.1f}" x2="{180 + r * math.cos(a):.1f}" y2="{248 + r * math.sin(a):.1f}" stroke="{Y if i == 23 else W}" stroke-width="15"/>'
     for s, x, y in (("midnight", 180, 153), ("6am", 270, 252), ("noon", 180, 351), ("6pm", 90, 252)):
         o += text(x, y, s, 11, Y, "middle")
-    return card(K, W, pic("owl", "left:142px;top:166px;height:166px"), at("num", 426, "11pm", f"font-size:66px;color:{Y}"),
-        at("lab", 492, "is when your chat wakes up", left=24), at("pun", 530, "Owl be honest, you all need an early night."), at("note", 606, "Longer bar, more messages in that hour"), svg=o)
+    return card(K, W, pic("owl", "left:136px;top:161px;height:176px"), at("num", 426, "11pm", f"font-size:66px;color:{Y}"),
+        at("lab", 492, "is when your chat wakes up", left=24), at("line", 530, "Owl be honest, you all need an early night."), at("note", 606, "Longer bar, more messages in that hour"), svg=o)
 
 
 def thumbs():
@@ -121,10 +141,10 @@ def thumbs():
     for i, (n, p) in enumerate((("Priya", 25), ("Dave", 18), ("Mo", 14), ("Jess", 11))):
         y, w = 372 + i * 34, p * 8.4
         o += text(24, y + 16, n, 15, K) + f'<path d="M78 {y}h{w - 4:.1f}q4 0 4 4v14q0 4-4 4h-{w - 4:.1f}z" fill="{G if i == 0 else K}"/>' + text(86 + w, y + 16, f"{p}%", 15, K, "start", 700)
-    return card(Y, K, block(f"right:0;top:0;width:170px;height:345px;background:{L}"),
-        '<div class="crop" style="height:345px">' + pic("thumb", "left:180px;top:92px;width:178px") + "</div>",
+    return card(Y, K, block(f"right:0;top:0;width:170px;height:345px;background:{stripes(L, W, 14)}"),
+        '<div class="crop" style="height:345px">' + pic("thumb", "left:176px;top:60px;width:184px") + "</div>",
         at("num", 98, "25%", "font-size:56px"), at("lab", 164, "of all messages<br>came from Priya", left=24),
-        at("pun", 526, "Thumb people just can't stop typing."), at("note", 604, "The other 32% was everybody else"), svg=o)
+        at("line", 526, "Priya, your thumbs must be exhausted."), at("note", 604, "The other 32% was everybody else"), svg=o)
 
 
 def pints():
@@ -134,32 +154,33 @@ def pints():
         o += f'<path d="M{x:.1f} {y}h22l-3 32h-16z" fill="{G if full else "none"}" stroke="{K}" stroke-width="2"/>'
         if full:
             o += f'<rect x="{x - 1:.1f}" y="{y - 3}" width="24" height="8" rx="4" fill="{W}" stroke="{K}" stroke-width="2"/>'
-    return card(L, K, block(f"right:0;top:0;width:150px;height:292px;background:{Y}"), pic("pint", "left:228px;top:50px;height:216px"),
+    return card(L, K, block(f"right:0;top:0;width:150px;height:292px;background:{Y}"), pic("pint", "left:214px;top:38px;height:246px"),
         at("num", 84, "37", "font-size:108px", 18), at("lab", 190, 'times someone said<br>"pub soon?"<br>You went twice.', left=24),
-        at("pun", 506, "A classic case of pour planning."), at("note", 590, "Full pints are the ones that happened"), svg=o)
+        at("line", 506, "2027 is the year. Probably."), at("note", 590, "Full pints are the ones that happened"), svg=o)
 
 
 def quote():
-    return card(G, K, block(f"left:40px;top:74px;width:280px;height:280px;border-radius:50%;background:{Y}"), block(f"left:0;top:316px;width:360px;height:64px;background:{L}"),
-        block(f"left:0;top:380px;width:360px;height:260px;background:{W}"), pic("loaf", "left:40px;top:72px;width:280px"),
-        at("pun", 402, "Dave never brought the bread. He's been loafing ever since.", "font-size:32px"),
+    return card(G, K, block(f"left:40px;top:74px;width:280px;height:280px;border-radius:50%;background:{Y}"), block(f"left:0;top:316px;width:360px;height:64px;background:{stripes(L, W, 10)}"),
+        block(f"left:0;top:380px;width:360px;height:260px;background:{W}"), pic("loaf", "left:52px;top:56px;width:256px"),
+        at("line", 402, "Nine months on, Dave still hasn't brought the bread.", "font-size:32px"),
         at("note", 582, '<b>Dave, 14 March:</b> "sorry all, never got round to the bread"', "font-size:14px"))
 
 
 def summary():
     def tile(x, y, w, h, bg, fg, n, t, size=46):
         return f'<div class="tile" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{bg};color:{fg}"><b style="font-size:{size}px">{n}</b>{t}</div>'
-    return card(W, K, at("pun", 64, "2026 is pun<br>and done.", "font-size:40px"), tile(22, 168, 316, 108, K, W, "19,248", "messages. You do have jobs, right?"),
-        tile(22, 282, 155, 118, L, K, "500", "GIFs"), tile(183, 282, 155, 118, G, W, "51", "noobs, all greeted"), tile(22, 406, 155, 118, Y, K, "11pm", "peak nonsense", 40), tile(183, 406, 155, 118, T, K, "2", "pub trips out of 37"),
-        at("btn", 540, "Pull your own cracker", "position:absolute;width:316px"), at("note", 608, "build40for40.com/pundora", "width:360px;text-align:center", 0))
+    inner = card(W, K, at("line", 58, "That's a wrap<br>on 2026.", "font-size:38px"), tile(22, 156, 316, 104, K, W, "19,248", "messages. You do have jobs, right?"),
+        tile(22, 266, 155, 112, L, K, "500", "GIFs"), tile(183, 266, 155, 112, G, W, "51", "noobs, all greeted"), tile(22, 384, 155, 112, Y, K, "11pm", "peak nonsense", 40), tile(183, 384, 155, 112, T, K, "2", "pub trips out of 37"),
+        at("btn", 516, "Wrap your own chat", "position:absolute;width:316px"), at("note", 582, b["name"]["url"], "width:360px;text-align:center", 0))
+    return f'<div class="card" style="background:{stripes(G, W, 12)}"><div style="left:14px;top:14px;width:332px;height:612px;overflow:hidden;background:{W}"><div style="margin:-6px 0 0 -14px">{inner}</div></div></div>'
 
 
-CARDS = {"1-noobs": noobs(), "2-gifs": gifs(), "3-dave": quote(), "4-night-owls": owls(), "5-thumbs": thumbs(), "6-pub-soon": pints(), "7-summary": summary()}
+CARDS = {"0-cover": cover(), "1-noobs": noobs(), "2-gifs": gifs(), "3-dave": quote(), "4-night-owls": owls(), "5-thumbs": thumbs(), "6-pub-soon": pints(), "7-summary": summary()}
 
 CSS = f"""*{{box-sizing:border-box;margin:0}}html{{-webkit-print-color-adjust:exact}}body{{font:500 20px/1.45 Figtree;color:{K}}}
 .card{{width:360px;height:640px;position:relative;overflow:hidden;flex:none}}.card>*,.crop>*{{position:absolute;display:block}}.card svg{{left:0;top:0;font-family:Figtree}}
-.crop{{left:0;top:0;width:360px;overflow:hidden}}.num{{font:400 104px/.9 Shrikhand;letter-spacing:-.03em;white-space:nowrap}}.pun{{font:400 28px/1.06 Shrikhand;letter-spacing:-.01em;width:322px}}
-.lab{{font:600 19px/1.2 Figtree}}.note{{font:500 13px/1.35 Figtree;width:320px}}.nb{{white-space:nowrap}}
+.crop{{left:0;top:0;width:360px;overflow:hidden}}.num{{font:400 104px/.9 Shrikhand;letter-spacing:-.03em;white-space:nowrap}}.line{{font:400 28px/1.06 Shrikhand;letter-spacing:-.01em;width:322px}}
+.lab{{font:600 19px/1.2 Figtree}}.note{{font:500 13px/1.35 Figtree;width:320px}}
 .tile{{padding:14px;font:600 14px/1.3 Figtree}}.tile b{{display:block;font-family:Shrikhand;font-weight:400;line-height:.9;letter-spacing:-.03em;margin-bottom:8px}}
 .btn{{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;background:{K};color:{W};font:600 17px/1 Figtree;white-space:nowrap}}"""
 
@@ -184,15 +205,19 @@ def abs_pic(name, css):
 
 def pages():
     I, C, V = b["idea"], b["colour"], b["voice"]
-    out = [f"""<section class="page"><div class="abs" style="left:860px;top:0;width:740px;height:600px;background:{G}"></div><div class="abs" style="left:1000px;top:90px;width:480px;height:480px;border-radius:50%;background:{Y}"></div>
-<div class="abs" style="left:860px;top:600px;width:740px;height:300px;background:{L}"></div><div class="abs" style="left:860px;top:0;width:740px;height:600px;overflow:hidden">{abs_pic("man", "left:75px;top:74px;width:590px")}</div>
-{abs_pic("hands", "left:850px;top:620px;width:760px")}<img class="abs" src="logo/pundora-on-white.svg" style="left:72px;top:72px;width:700px">
-<div class="abs" style="left:80px;top:330px;width:720px;font:400 82px/1.04 Shrikhand;letter-spacing:-.015em">You said it.<br>We made it<br>punderful.</div>
-<p class="abs lead" style="left:80px;top:650px">{e(I['subline'])}</p><p class="abs" style="left:80px;top:790px">Brand guidelines {b['version']}, direction: {e(b['name']['direction'])}<br>Day 34 of 40 for 40, December 2026</p></section>"""]
+    burst = "left:101px;top:76px;width:693px"
+    out = [f"""<section class="page"><div class="abs" style="left:800px;top:0;width:800px;height:900px;overflow:hidden;background:{G}"><div class="abs" style="left:-50px;top:0;width:900px;height:900px">{abs_pic("man", burst)}{abs_pic("torn", "left:0;top:0;width:900px")}<div class="abs" style="left:0;top:0;width:900px;height:405px;overflow:hidden">{abs_pic("man", burst)}</div></div></div><img class="abs" src="logo/wrapsody-on-white.svg" style="left:72px;top:72px;width:620px">
+<div class="abs" style="left:80px;top:330px;width:700px;font:400 78px/1.04 Shrikhand;letter-spacing:-.015em">You said it.<br>We wrapped it.</div>
+<p class="abs lead" style="left:80px;top:530px">{e(I['subline'])}</p><p class="abs" style="left:80px;top:790px">Brand guidelines {b['version']}, direction: {e(b['name']['direction'])}<br>Day 34 of 40 for 40, December 2026</p></section>"""]
     out.append(page("The idea", f"""<div class="row"><div class="col" style="flex:1.1"><h2>{e(I['metaphor'])}</h2><p class="lead">{e(I['summary'])}</p><h2 style="margin-top:34px">How it should feel</h2><p>{e(b['frame']['feeling'])}</p><h2 style="margin-top:34px">Who it's for</h2><p>{e(b['frame']['who'])}</p></div>
 <div class="col"><h2>What we stick to</h2>{ul(b['principles']['items'], 'ol')}<h2 style="margin-top:30px">What it never is</h2><div class="sm">{ul(I['never'])}</div></div></div>""", Y))
-    tiles = "".join(f'<div style="background:{bg};color:{fg};padding:40px 24px 18px;border:{"2px solid " + T if bg == W else "0"}"><img src="logo/pundora-on-{LOGO[bg]}.svg" style="display:block;width:100%;max-width:410px;margin:0 auto 26px"><code>pundora-on-{LOGO[bg]}.svg</code></div>' for bg, fg in ((W, K), (G, W), (L, K), (Y, K), (K, W)))
-    out.append(page("The logo", f"""<p class="lead" style="width:1100px;margin:-12px 0 30px">{e(b['logo']['summary'])}</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">{tiles}<div style="padding:6px 0 0 16px" class="sm"><h2>The rules</h2>{ul(b['logo']['rules'])}</div></div>"""))
+    tiles = "".join(f'<div style="background:{bg};color:{fg};padding:40px 24px 18px;border:{"2px solid " + T if bg == W else "0"}"><img src="logo/wrapsody-on-{LOGO[bg]}.svg" style="display:block;width:100%;max-width:410px;margin:0 auto 26px"><code>wrapsody-on-{LOGO[bg]}.svg</code></div>' for bg, fg in ((W, K), (G, W), (L, K), (Y, K), (K, W)))
+    out.append(page("The logo", f"""<p class="lead" style="width:1300px;margin:-12px 0 30px">{e(b['logo']['summary'])}</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">{tiles}<div style="padding:6px 0 0 16px" class="sm"><h2>The rules</h2>{ul(b['logo']['rules'])}</div></div>"""))
+    Q = b["wrapping"]
+    papers = "".join(f'<div><div style="height:150px;background:{PAPERS[p["token"]]};border:{"2px solid " + T}"></div><p class="sm" style="margin-top:8px"><b>{p["name"]}</b><br>{e(p["use"])}</p></div>' for p in Q["papers"])
+    parts = "".join(f"<li><b>{p['name']}.</b> {e(p['use'])}</li>" for p in Q["parts"])
+    out.append(page("The wrapping", f"""<p class="lead" style="width:1000px;margin:-12px 0 28px">{e(Q['summary'])}</p><div style="width:1010px"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">{papers}</div>
+<div class="row sm" style="margin-top:26px;gap:40px"><div class="col"><h2>The parts</h2><ul>{parts}</ul></div><div class="col"><h2>The rules</h2>{ul(Q['rules'])}</div></div></div><div class="abs" style="right:80px;top:72px;zoom:1.14">{CARDS["0-cover"]}</div>"""))
     sw = ""
     for c in PAL:
         fg = W if c["name"] in ("Port", "Faded Port", "Baize") else K
@@ -211,28 +236,30 @@ def pages():
     rows = "".join(f'<div style="display:flex;align-items:baseline;gap:24px;border-top:2px solid {K};padding:9px 0 10px"><div class="sm" style="width:210px;flex:none"><b>{s["name"]}</b><br>{s["size"]}px, {s["family"]} {s["weight"]}</div><div style="font:{s["weight"]} {s["size"]}px/{s["lineHeight"]} {s["family"]};letter-spacing:{s["tracking"]};white-space:nowrap">{e(s["sample"])}</div></div>' for s in b["typography"]["scale"])
     faces = "".join(f'<div style="margin-bottom:22px"><div style="font:{400 if f["family"] == "Shrikhand" else 700} 64px/1.1 {f["family"]}">{f["family"]}</div><p class="sm">{e(f["use"])}</p></div>' for f in b["typography"]["faces"])
     out.append(page("Type", f"""<div class="row"><div class="col" style="flex:.8">{faces}<div class="sm">{ul(b['typography']['rules'])}</div><p class="sm">Both free on Google Fonts.</p></div><div class="col" style="flex:1.2">{rows}</div></div>""", L))
-    bgs = [G, L, Y, L, K, Y, G, Y, L, G]
+    bgs = [T] + [colour(s["on"][0]) for s in b["imagery"]["set"][1:]]
     pics = "".join(f'<div><div style="background:{bgs[i]};height:210px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding-top:14px"><img src="{s["file"]}" style="max-width:94%;max-height:100%;display:block"></div><div style="font:600 15px/1.3 Figtree;margin-top:7px">{e(s["what"])}</div><div style="font:500 14px/1.3 Figtree">{e(s["use"])}</div></div>' for i, s in enumerate(b["imagery"]["set"]))
-    out.append(page("Pictures", f"""<p style="width:1150px;margin:-14px 0 24px">{e(b['imagery']['summary'])}</p><div class="row" style="gap:40px"><div style="width:1000px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px 14px">{pics}</div><div class="col sm"><h2>The rules</h2>{ul(b['imagery']['rules'])}<h2 style="margin-top:20px">Mood only</h2>{ul(b['imagery']['referenceOnly'])}</div></div>"""))
+    out.append(page("Pictures", f"""<p style="width:1150px;margin:-14px 0 24px">{e(b['imagery']['summary'])}</p><div class="row" style="gap:40px"><div style="width:1000px;display:grid;grid-template-columns:repeat(6,1fr);gap:18px 14px">{pics}</div><div class="col sm" style="font-size:15px"><h2 style="margin-bottom:6px">The rules</h2>{ul(b['imagery']['rules'])}<h2 style="margin:12px 0 6px">Mood only</h2>{ul(b['imagery']['referenceOnly'])}</div></div>"""))
     names = list(CARDS)
-    show = "".join(f'<div style="zoom:.78">{CARDS[n]}</div>' for n in names[:5])
+    show = "".join(f'<div style="zoom:.78">{CARDS[n]}</div>' for n in names[1:6])
     out.append(page("Story cards", f"""<div style="display:flex;justify-content:space-between">{show}</div><div class="row sm" style="margin-top:28px"><div class="col">{ul(b['layout']['rules'][1:4])}</div><div class="col">{ul(b['layout']['rules'][4:] + b['colour']['rules'][:1])}</div></div>""", T))
     comp = {i["name"]: i["spec"] for i in b["components"]["items"]}
     parts = "".join(f'<p class="sm" style="margin-bottom:10px"><b>{e(n)}.</b> {e(comp[n])}</p>' for n in comp if n not in ("Stat card", "Quote card", "Summary card"))
-    btns = f'<div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:24px"><span class="btn">Pull the cracker</span><span class="btn" style="background:none;color:{K};border:2px solid {K}">Not now</span><span class="btn" style="background:{T};color:{HEX["Faded Port"]}">Pull the cracker</span><span class="btn" style="outline:3px solid {K};outline-offset:3px">Next groan</span></div>'
-    out.append(page("Last cards and app parts", f"""<div class="row"><div style="zoom:.98;display:flex;gap:20px">{CARDS[names[5]]}{CARDS[names[6]]}</div><div class="col">{btns}{parts}</div></div>"""))
+    btns = f'<div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:24px"><span class="btn">Unwrap it</span><span class="btn" style="background:none;color:{K};border:2px solid {K}">Not now</span><span class="btn" style="background:{T};color:{HEX["Faded Port"]}">Unwrap it</span><span class="btn" style="outline:3px solid {K};outline-offset:3px">Keep unwrapping</span></div>'
+    out.append(page("Last cards and app parts", f"""<div class="row"><div style="zoom:.98;display:flex;gap:20px">{CARDS[names[6]]}{CARDS[names[7]]}</div><div class="col">{btns}{parts}</div></div>"""))
     swap = "".join(f'<tr><td style="padding:12px 24px 12px 0;text-decoration:line-through">{e(x)}</td><td style="padding:12px 0;font-weight:700">{e(y)}</td></tr>' for x, y in V["insteadOf"])
-    out.append(page("How it talks", f"""<div class="row"><div class="col">{ul(V['rules'])}<h2 style="margin-top:28px">Say this instead</h2><table style="border-collapse:collapse;font-size:19px;line-height:1.35">{swap}</table></div>
+    out.append(page("How it talks", f"""<div class="row"><div class="col"><div class="sm">{ul(V['rules'])}</div><h2 style="margin-top:28px">Say this instead</h2><table style="border-collapse:collapse;font-size:19px;line-height:1.35">{swap}</table></div>
 <div class="col" style="font:400 38px/1.1 Shrikhand">{"".join(f'<p style="margin-bottom:26px;color:{Y if i % 2 else W}">{e(s)}</p>' for i, s in enumerate(V['samples']))}</div></div>{abs_pic("ginger", "right:80px;bottom:-60px;height:330px")}""", K, W))
     q = b["openQuestions"]["items"]
     moves = ul(b["motion"]["rules"])
-    files = "".join(f"<li><b>{f}</b>: {w}</li>" for f, w in (("brand.json", "every rule here, for people and coding agents. Change this one"), ("tokens.css", "colours, type and spacing for the web"), ("logo/", "five SVGs, one per background"), ("imagery/", "the cut-outs, and the script that makes more"), ("samples/", "the story cards at full size"), ("build.py", "rebuilds this PDF, the tokens and the samples")))
-    out.append(page("Movement, files and what's left", f"""<div class="row"><div class="col"><h2>How it moves</h2>{moves}<h2 style="margin-top:30px">Still to decide</h2>{ul(q)}</div><div class="col"><h2>What's in the brand folder</h2><ul>{files}</ul></div></div>{abs_pic("woman", "right:120px;bottom:0;height:400px")}""", G, W))
+    use = "".join(f"<li><b>{n}.</b> {e(b['howToUse'][k])}</li>" for n, k in (("Anyone", "start"), ("Web", "web"), ("App", "app"), ("Pictures", "pictures"), ("Coding agents", "askAnAgent"), ("To change it", "changeIt")))
+    files = "".join(f"<li><b>{f}</b>: {w}</li>" for f, w in (("brand.json", "every rule here, for people and coding agents. Change this one"), ("tokens.css", "colours, type and spacing for the web"), ("logo/", "five SVGs, one per background"), ("imagery/", "the wrapped cut-outs, and the script that makes more"), ("samples/", "the story cards at full size"), ("build.py", "rebuilds this PDF, the tokens and the samples"), ("pundora/", "the complete brand for Pundora, the stretch app")))
+    out.append(page("Movement, files and what's left", f"""<div class="row"><div class="col"><h2>How it moves</h2>{moves}<h2 style="margin-top:30px">Still to decide</h2>{ul(q)}</div><div class="col"><h2>What's in the brand folder</h2><ul>{files}</ul></div></div>{abs_pic("woman", "right:120px;bottom:0;height:330px")}""", G, W))
+    out.append(page("How to use all this", f"""<div class="row"><div class="col" style="flex:1.5"><ul>{use}</ul><p style="margin-top:20px">From outside the repo: <b>raw.githubusercontent.com/build40for40/pundora/main/brand/brand.json</b></p></div><div class="col"></div></div>{abs_pic("bubble", "right:70px;top:230px;width:480px")}""", L))
     return "".join(out)
 
 
 def chrome(markup, *args):
-    doc = f'<!doctype html><meta charset="utf-8"><base href="file://{HERE}/"><title>Pundora brand guidelines</title><link rel="stylesheet" href="{FONTS}"><style>{CSS}{PAGE}</style>{markup}'
+    doc = f'<!doctype html><meta charset="utf-8"><base href="file://{HERE}/"><title>Wrapsody brand guidelines</title><link rel="stylesheet" href="{FONTS}"><style>{CSS}{PAGE}</style>{markup}'
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
         f.write(doc)
     try:
@@ -245,5 +272,5 @@ if __name__ == "__main__":
     tokens()
     for name, markup in CARDS.items():
         chrome(f'<div style="zoom:3">{markup}</div>', "--window-size=1080,1920", f"--screenshot={HERE}/samples/{name}.png")
-    chrome(pages(), "--no-pdf-header-footer", f"--print-to-pdf={HERE}/pundora-brand-guidelines.pdf")
-    print("Built tokens.css, samples/ and pundora-brand-guidelines.pdf")
+    chrome(pages(), "--no-pdf-header-footer", f"--print-to-pdf={HERE}/wrapsody-brand-guidelines.pdf")
+    print("Built tokens.css, samples/ and wrapsody-brand-guidelines.pdf")

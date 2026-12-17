@@ -7,6 +7,8 @@
     "directory": "./public"
   },
   "routes": [
+    { "pattern": "build40for40.com/wrapsody", "zone_name": "build40for40.com" },
+    { "pattern": "build40for40.com/wrapsody/*", "zone_name": "build40for40.com" },
     { "pattern": "build40for40.com/pundora", "zone_name": "build40for40.com" },
     { "pattern": "build40for40.com/pundora/*", "zone_name": "build40for40.com" }
   ],
