@@ -20,7 +20,7 @@ A pnpm workspace with three artifacts:
 - `workers/api`: the API Worker `pundora-api`, served at build40for40.com/pundora/api and `/pundora/api/*`. Run its scripts from there with pnpm.
 - `scripts/android-keystore.sh`: makes the Android release keystore and sets its repo secrets.
 - `packages/`: where shared code goes, when there is some.
-- `docs/prd.md`: the product requirements (draft v0.10): pipeline, card fields, dials, archetypes, QA and open questions. Proposals in it are marked TBC until the team decides.
+- `docs/prd.md`: the product requirements (draft v0.13): pipeline, card fields, dials, archetypes, QA and open questions. Proposals in it are marked TBC until the team decides.
 - `docs/architecture.md`: the three-module architecture (Card 616 upstream pipeline, Card 614 pun engine, Card 615 wrapped endpoint & story renderer), Mermaid diagrams, and exact JSON integration seams.
 - `brand/`: the brand guidelines. `brand.json` is the source; `python3 brand/build.py` rebuilds `tokens.css`, `samples/` and `pundora-brand-guidelines.pdf` from it, so never edit those by hand. `logo/` has one SVG per background and `imagery/` the photo cut-outs.
 
@@ -49,7 +49,7 @@ Run wrangler as `pnpm --filter <package> wrangler <args>` (or `pnpm wrangler <ar
 - **When `apps/mobile/` changes:** format check, analyze and tests, then an Android debug build and an iOS build without codesigning.
 - **When `workers/api/` or the root pnpm files change:** the Worker's typecheck and tests.
 - **On a push to `main`:** one `deploy` job, which never runs if any job failed. It deploys `workers/api` first, only when it changed, then the landing page last, so the page never calls a route that isn't live yet.
-- **`check`:** the last job, always runs and fails if any other job failed or was cancelled. It's the one check `main` requires, so jobs skipped by the path filter never block a PR.
+- **`check`:** the last job, always runs and fails unless every other job succeeded or was skipped, so a job that failed, was cancelled or never got a runner blocks it. It's the one check `main` requires, so jobs skipped by the path filter never block a PR.
 
 Deploys use the `CLOUDFLARE_API_TOKEN` organisation secret. `ANTHROPIC_API_KEY`, also an organisation secret, travels through CI to the API Worker as a Worker secret; if it isn't set, the Worker keeps whatever value it already has.
 

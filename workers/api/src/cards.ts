@@ -1,0 +1,174 @@
+import { isNoGo } from "./gate.js";
+import type { ChatMessage, ParsedChat } from "./parse.js";
+import type { Stats } from "./stats.js";
+import type { Card, CardColour, Dials, PunResponse } from "./types.js";
+
+export interface PunEngine {
+  /** One pun for one story's worth of chat. */
+  pun(text: string, dials: Dials, seed: number): Promise<PunResponse>;
+}
+
+export const MAX_PUN_WORDS = 12;
+const PUN_COLOURS: CardColour[] = ["custard", "violet", "baize"];
+const PUN_IMAGES = ["pint", "loaf", "thumb"];
+
+const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+const clock = (h: number) => `${String(h).padStart(2, "0")}:00`;
+
+/** Split the chat into up to three windows and pick a real quote from each. */
+function stories(chat: ParsedChat): { text: string; quote: ChatMessage }[] {
+  const msgs = chat.messages.filter((m) => !m.media && m.text.length > 0);
+  const n = 3;
+  const size = Math.ceil(msgs.length / n);
+  const out: { text: string; quote: ChatMessage }[] = [];
+  for (let i = 0; i < n; i++) {
+    const win = msgs.slice(i * size, (i + 1) * size);
+    if (win.length === 0) continue;
+    // A closed section never makes a card, not even as the story.
+    if (win.some((m) => isNoGo(m.text))) {
+      const safe = win.filter((m) => !isNoGo(m.text));
+      if (safe.length < 3) continue;
+      win.splice(0, win.length, ...safe);
+    }
+    const quote = [...win].filter((m) => m.text.length >= 15 && m.text.length <= 140).sort((a, b) => b.text.length - a.text.length)[0];
+    if (!quote) continue;
+    let text = "";
+    for (const m of win) {
+      const line = `${m.speaker}: ${m.text.replace(/\n/g, " ")}\n`;
+      if (text.length + line.length > 950) break;
+      text += line;
+    }
+    out.push({ text, quote });
+  }
+  return out;
+}
+
+function persona(stats: Stats): Card["persona"] | undefined {
+  const by = <K extends keyof Stats["perPerson"][number]>(k: K) =>
+    [...stats.perPerson].sort((a, b) => (b[k] as number) - (a[k] as number))[0]!;
+  const owl = by("night");
+  if (owl.night >= 2) {
+    return {
+      archetype: "The Night Owl",
+      person: owl.name,
+      story: `${owl.night} messages between midnight and 5am.`,
+      toast: "Get some sleep.",
+      figures: [
+        { label: "after midnight", value: String(owl.night) },
+        { label: "messages", value: String(owl.posts) },
+      ],
+    };
+  }
+  const joker = by("laughsReceived");
+  if (joker.laughsReceived >= 2) {
+    return {
+      archetype: "The Joker",
+      person: joker.name,
+      story: `${joker.laughsReceived} laughs in reply to their messages.`,
+      toast: "Keep them coming.",
+      figures: [{ label: "laughs", value: String(joker.laughsReceived) }],
+    };
+  }
+  const curator = by("media");
+  if (curator.media >= 2) {
+    return {
+      archetype: "The Curator",
+      person: curator.name,
+      story: `${curator.media} pictures, GIFs and clips shared.`,
+      toast: "Our librarian.",
+      figures: [{ label: "shared", value: String(curator.media) }],
+    };
+  }
+  return undefined; // No clear tell, no persona card.
+}
+
+export async function buildCards(
+  chat: ParsedChat,
+  stats: Stats,
+  chatName: string,
+  dials: Dials,
+  engine: PunEngine
+): Promise<Card[]> {
+  const cards: Card[] = [];
+  cards.push({
+    id: "cover",
+    kind: "cover",
+    colour: "baize",
+    image: "man",
+    title: chatName,
+    number: String(stats.total),
+    label: "messages",
+    alt: `${chatName}: ${stats.total} messages from ${stats.people} people.`,
+  });
+
+  const picks = stories(chat);
+  for (let i = 0; i < picks.length; i++) {
+    const { text, quote } = picks[i]!;
+    let pun: PunResponse;
+    try {
+      pun = await engine.pun(text, dials, i);
+    } catch {
+      continue; // A failed story is skipped, never invented.
+    }
+    // Card check: drop anything over the brand's 12 words, or that trips the gate.
+    if (words(pun.pun) > MAX_PUN_WORDS || isNoGo(pun.pun)) continue;
+    const idx = cards.filter((c) => c.kind === "pun").length;
+    cards.push({
+      id: `pun${idx + 1}`,
+      kind: "pun",
+      colour: PUN_COLOURS[idx % PUN_COLOURS.length]!,
+      image: PUN_IMAGES[idx % PUN_IMAGES.length],
+      kicker: `Story ${idx + 1}`,
+      setup: quote.text,
+      punchline: pun.pun,
+      reveal: { a: pun.meanings[0], b: pun.meanings[1] },
+      quote: { speaker: quote.speaker, text: quote.text, when: quote.date },
+      alt: `${quote.speaker} said "${quote.text}". ${pun.pun}`,
+    });
+  }
+
+  const p = persona(stats);
+  if (p) {
+    cards.push({
+      id: "persona",
+      kind: "persona",
+      colour: "port",
+      image: p.archetype === "The Night Owl" ? "owl" : undefined,
+      persona: p,
+      alt: `${p.archetype}: ${p.person}. ${p.story} ${p.toast}`,
+    });
+  }
+
+  cards.push({
+    id: "share",
+    kind: "share",
+    colour: "paper",
+    title: "Pull your own cracker",
+    tiles: [
+      { label: "messages", value: String(stats.total) },
+      { label: "people", value: String(stats.people) },
+      { label: "GIFs and pictures", value: String(stats.media) },
+      { label: "busiest hour", value: clock(stats.busiestHour) },
+    ],
+    alt: `${stats.total} messages, ${stats.people} people.`,
+  });
+  return cards;
+}
+
+/** Re-check cards that came back from the app before they are published. */
+export function checkCards(input: unknown): Card[] | null {
+  if (!Array.isArray(input) || input.length < 2 || input.length > 12) return null;
+  const kinds = new Set(["cover", "pun", "persona", "share"]);
+  const cols = new Set(["baize", "custard", "violet", "port", "paper"]);
+  const out: Card[] = [];
+  for (const c of input) {
+    if (!c || typeof c !== "object") return null;
+    const card = c as Card;
+    if (typeof card.id !== "string" || !kinds.has(card.kind) || !cols.has(card.colour)) return null;
+    if (JSON.stringify(card).length > 4000) return null;
+    if (card.kind === "pun" && (!card.punchline || words(card.punchline) > MAX_PUN_WORDS)) return null;
+    if (isNoGo(JSON.stringify([card.punchline, card.setup, card.quote?.text]))) return null;
+    out.push(card);
+  }
+  return out;
+}

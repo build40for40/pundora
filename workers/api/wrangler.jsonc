@@ -7,11 +7,26 @@
   "secrets": {
     "required": ["ANTHROPIC_API_KEY"]
   },
+  "vars": {
+    "ANTHROPIC_MODEL": "claude-sonnet-5-5"
+  },
   "routes": [
     { "pattern": "build40for40.com/pundora/api", "zone_name": "build40for40.com" },
     { "pattern": "build40for40.com/pundora/api/*", "zone_name": "build40for40.com" }
   ],
   "workers_dev": false,
   "preview_urls": false,
-  "observability": { "enabled": true }
+  "env": {
+    "rig": {
+      "name": "pundora-api-rig",
+      "account_id": "9b4d3e616e55585a0ae844f424717b43",
+      "r2_buckets": [{ "binding": "RECAPS", "bucket_name": "pundora-recaps-local" }]
+    }
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
 }
