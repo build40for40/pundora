@@ -44,3 +44,6 @@ workers/api/evals/recap/results/
 
 # Real chats for trying the app locally. Never commit these.
 local-chats/
+
+# Agent worktrees
+.claude/worktrees/
