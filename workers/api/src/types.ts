@@ -15,6 +15,8 @@ export interface PunResponse {
 export interface ApiEnv {
   ANTHROPIC_API_KEY?: string;
   ANTHROPIC_MODEL?: string;
+  /** "mock" swaps the model for canned puns. Local dev only. */
+  ENGINE?: string;
 }
 
 export const MAX_TEXT_LENGTH = 1000;
