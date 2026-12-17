@@ -1,6 +1,6 @@
 # Pundora: product requirements
 
-Status: v0.13, a working draft from Day 34. It is v0.10 (the brand integrated into the UX, sections 6 and 8) plus no sign-in in v1 (US-32), plus several wraps on one phone (US-28 to US-31) and a live test rig (section 10), plus the feedback loop: one tap after sharing that feeds the evals (US-24 to US-27, screen 4b, sections 10 and 11). Anything marked **TBC** is waiting on a person or a decision. The team keeps the discussion copy and the swarm notes in its own tools, so this file is the part that belongs next to the code.
+Status: v0.14, a working draft from Day 34. It is v0.10 (the brand integrated into the UX, sections 6 and 8) plus any text or Markdown file as an input, not just WhatsApp (US-34, US-35), plus no sign-in in v1 (US-32), plus several wraps on one phone (US-28 to US-31) and a live test rig (section 10), plus the feedback loop: one tap after sharing that feeds the evals (US-24 to US-27, screen 4b, sections 10 and 11). Anything marked **TBC** is waiting on a person or a decision. The team keeps the discussion copy and the swarm notes in its own tools, so this file is the part that belongs next to the code.
 
 Owners: Lawrence (branding), Nic (story evals and pun logic), Ben (pun quality evals), Samira (PRD and build).
 
@@ -20,6 +20,7 @@ Links: Wireframes (Figma): https://www.figma.com/design/84zmpuR86amgKSVSOL0GUQ .
 - **The UX doesn't explain cards, privacy or safety.** No consent sheet, no warnings, no fine print, no confirmation tickboxes. The interface assumes the most lax privacy and safety stance.
 - **Apple-style UX.** The next step is always obvious from the buttons and the hierarchy. Little body text, no instructions.
 - **The persona card is included by default**, including on the lucky path.
+- **Any text or Markdown file works, not just WhatsApp.** The Worker parses WhatsApp when it recognises the format and otherwise reads the file as a document with no speakers (US-34, US-35). The app says "file" and "something" instead of "chat", and never asks the user what type it is.
 - **No sign-in, no OAuth in v1.** Nothing in the app needs an account. The share sheet, the export import and the viewer page all work without one, and the phone proves ownership with a delete token. Optional sign-in to back up the wraps list is a later feature (US-33), and Instagram posting (which would need OAuth) is out of v1.
 - **Many wraps on one phone.** Home keeps a "Your wraps" list of everything the phone has made, newest first, stored on the phone only. A repeat export of the same chat is just another wrap. No accounts, no merging, no server side library.
 - **The app learns from every recap, with at most one tap.** After sharing, one screen asks "Best groan?" and the answer feeds the evals. Everything else is read from what people do anyway (regenerate, remove, reorder, lucky or edit). No ratings, no free text, no survey. Viewer reactions are a later option.
@@ -39,7 +40,7 @@ Pundora is a mobile app that turns an exported WhatsApp chat into a Stories styl
 
 **Non-goals (not today)**
 
-- Chrome extension, Slack, email or meeting-notes inputs.
+- Chrome extension, and a Slack export (it is JSON in a zip, not Markdown). A pasted Slack thread already works through Paste it in. Email and meeting notes work only as text or Markdown files (US-34).
 - Live WhatsApp access (no API, so export only, with paste as a fallback).
 - Accounts, a pun archive, or social features.
 - Full video with music (stretch, see section 9).
@@ -72,7 +73,7 @@ Each stage has a fixed input and output so people and agents can build them in p
 
 | Stage | Input | Output |
 | --- | --- | --- |
-| Ingest | WhatsApp export (.txt or .zip from the share sheet), or pasted text | Clean messages with speaker labels and ids, participants, date range, length |
+| Ingest | WhatsApp export (.txt or .zip from the share sheet), any other .txt or .md file (a Notion export, meeting notes, a doc), a zip of .md files, or pasted text | Clean messages with speaker labels and ids, participants, date range, length |
 | Stats (Worker, new) | Clean messages | Counts for the data cards and the archetype tells: total messages, GIFs, new joiners greeted, busiest hour, and per person posts, threads started, replies and reactions received, laughter markers in replies, links and media shared, posting hours, longest silence. Plain code, no model |
 | Breakdown (Nic, TBC) | Clean messages | List of stories: title, summary, people, source quote, lens (the kind of chat: housing, school, work and so on). Not in prompt v0.1, which segments by mood (open, careful, closed) rather than by story |
 | Room read (in prompt v0.1) | `<conversation>`, optional `<metadata>`, `<dials>` | `room_card`: speakers and roles, purpose, temperature, existing humour, the five dials in force and the reasoning. Then `sections`, each `open`, `careful` or `closed` with a reason. The user's dials override the room read's own, but never the no-go rules |
@@ -130,7 +131,7 @@ Format: `US-n`, As a / I want / So that. Every story has an ID so wireframes and
 **Input**
 
 - US-1: As a user, I can export a WhatsApp chat and share it into Pundora (or paste text as a fallback), so that I can start without any setup.
-- US-2: As a user, I see a clear message if the file isn't a WhatsApp export, or the chat is too short, too long, empty or in an unsupported language.
+- US-2: As a user, I see a clear message if the file is too short, too long, empty or in an unsupported language. A file that isn't a WhatsApp export is not an error: it is read as a document (US-34).
 - US-3 **(changed)**: As a user, I can set five dials from 0 to 4 before I generate (appetite, cheek, innuendo, groan, reach), each with a plain English label and an example, so that the puns suit the people in the chat. A few presets set all five at once, and I can then change any dial. Any dial I set is used as I set it, except where the no-go rules forbid it. The app doesn't say when one was held back.
 
 **Generating**
@@ -169,6 +170,8 @@ Format: `US-n`, As a / I want / So that. Every story has an ID so wireframes and
 **No sign-in (new)**
 
 - US-32: As a user, I can use the whole app, from import to link to Your wraps, without signing in, creating an account or granting any permission beyond the share sheet. The viewer page needs none either.
+- US-34: As a user, I can share in any .txt or .md file, such as a Notion export, meeting notes or a doc, and get a wrap the same way as from a chat. The app does not ask what kind of file it is.
+- US-35: As a user, a file with no speakers still gets a full wrap: Breakdown splits it by headings or paragraphs, the stats are about the text (topics, words, longest section) and not about people, and the persona card is left out. No screen says why.
 - US-33 **(later, not in v1)**: As a user, I can optionally sign in (Sign in with Apple or Google, through the shared WorkOS AuthKit app) to back up my wraps list and delete tokens, so a new phone keeps them. Signing in is never required. If any third party sign in is offered on iOS, Sign in with Apple must be offered too.
 
 **Feedback (new)**
@@ -212,7 +215,7 @@ Mobile app, 390px wide, in the brand (section 8). Every screen cites the story I
 
 **1a Home and import** (US-1, US-2, US-3). Paper screen with the logo (`pundora-on-white.svg`, at least 96px wide) top left. One block of `--violet` holds the `man.webp` cut-out on a `--custard` circle. Under it the brand tagline in `--text-headline`: "You said it. We made it punderful." (a brand line, not an explanation).
 
-- *Empty state:* primary button "Pick a chat", secondary button "Paste it in". WhatsApp's Export chat share sheet also lands here with the chat already picked.
+- *Empty state:* the line "Share something in. Chats, notes, docs.", then primary button "Pick a file" and secondary button "Paste it in". WhatsApp's Export chat share sheet, or any app's share sheet with a text or Markdown file, also lands here with the file already picked.
 - *Chat picked:* the headline shrinks away and the screen shows the chat name (an input style row: `--tissue`, square, 52px tall, `--port` text), then the **chilli level** component as the preset picker: four choices, Mild, Medium, Hot, Extra hot (values 0 to 3 map to the presets in the table below), each at least 48px, each with its word as well as chillies, the chosen one `--port` with `--paper` text. Then the primary button "Pull the cracker". Two text links under it: "Names" (opens 1b) and "Fine tune" (opens 1c). Touching a dial in 1c shows the preset as "Custom".
 
 **1b Names** (US-21). Header: back arrow (Lucide `arrow-left`), title "Who's in" in `--text-label`. One row per person: input style (`--tissue`, 52px tall), the first name in `--port`, and a trailing Lucide `check` for "in". Selected rows are `--port` with `--paper` text, the same style as the chilli level choices. A person can be "In" (default), or marked "No label", which leaves them out of the archetypes but keeps them in the recap. Primary button "Done". Row states and the "No label" gesture (a second tap, or a trailing Lucide `tag-off`) are TBC with Lawrence, because the brand has no toggle or list row.
@@ -246,8 +249,8 @@ On a small phone (667px high) the carousel shrinks first and the buttons stay. T
 **6 Errors and empty states** (US-2, US-5). One block of `--custard` with the `ginger.webp` cut-out (the brand's picture for errors and empty screens), the headline in `--text-pun`, and one button.
 
 - *Generation or publish failed:* "That one was a dud. Try pulling it again." Primary "Pull again", text link "Cancel". The same retry covers a lucky path publish failure.
-- *Nothing in the app yet:* "Nothing to groan at yet. Share a chat in." Primary "Pick a chat".
-- *Bad import* (not a WhatsApp export, too short, too long, empty, unsupported language): an inline **input error**, a `--custard` panel below the field with what went wrong and how to fix it, in `--text-body`. Draft lines (TBC with the brand voice): "That's not a WhatsApp export. Try Export chat in WhatsApp." and "Not enough chat to work with."
+- *Nothing in the app yet:* "Nothing to groan at yet. Share something in." Primary "Pick a file".
+- *Bad import* (too short, too long, empty, unsupported language): an inline **input error**, a `--custard` panel below the field with what went wrong and how to fix it, in `--text-body`. Draft lines (TBC with the brand voice): "Not enough to work with." and "That one's empty." A file that isn't a WhatsApp export is no longer a bad import: it is read as a document.
 - *A quiet chat with no good puns:* leans on the data cards, with no message and no invented pun (section 13).
 
 **7 Viewer page (web)** (US-10, US-17). The reference is Lawrence's landing page (`apps/landing/public/pundora/index.html`), which already applies the brand on the web. `--paper` page, 390px with no horizontal scroll, 24px side margins. The cards are a horizontal scroll-snap carousel of the 9:16 card images (about 78% of the viewport wide, 320px at most, the next card peeking in), each with alt text, the way the landing page's sample story does it. Under the carousel two buttons, as on the landing page: primary "Next groan" (it becomes "Start again" on the last card) and secondary "Go back" (disabled on the first card). The logo is on each card (matched to its colour). The last card is the **summary card**, and its "Pull your own cracker" must be a real link to the app, with the plain link `build40for40.com/pundora` centred under it (the one centred item the brand allows). Footer on `--port` with `pundora-on-maroon.svg`. Motion follows the landing page: the block pops in, the cut-out drops, reduced motion shows everything at once. No account, no cookie wording. Expired or deleted links show a plain "gone" screen in the error style of screen 6. The page isn't indexed.
@@ -349,7 +352,7 @@ Decision for the team: is video in or out of today's MVP? The earlier draft reco
 
 - **Traceability:** every story has at least one test, and every screen cites a story. Nothing is "done" with a gap.
 - **Functional:** each acceptance criterion becomes a test case.
-- **Import checks:** real WhatsApp exports from iOS and Android, with and without media, in .txt and .zip form, plus a non-WhatsApp file.
+- **Import checks:** real WhatsApp exports from iOS and Android, with and without media, in .txt and .zip form, plus a non-WhatsApp file, which must now come through as a document wrap, not an error.
 - **Lucky path checks (new):** one tap on "I'm feeling lucky" creates the link and opens the share sheet, with no other screen, sheet, tickbox or toast in between. The recap includes the persona card. The link opens on a second phone. If publishing fails, the sharer gets the same retry as US-5.
 - **Edit path checks (new):** "Review and edit" opens 3c, and every edit (regenerate, remove, reorder, change or hide persona, leave someone out) carries into the published recap.
 - **No explanatory copy (new):** screen 3 and the share flow contain none of the warnings, fine print, sublabels or instructions listed in section 6. Reviewers check each screen against the "doesn't explain itself" principle.
@@ -401,6 +404,12 @@ Accepted risks, for the record: the recap quotes people in the chat and can labe
 - Share rate (links created per recap made), the split between "I'm feeling lucky" and "Review and edit", and how many viewers tap through to the app.
 
 ## 13. Open questions
+
+**Other inputs (team)**
+
+- **Notion and zips:** a Notion export is Markdown, or a zip of many .md files. Does the zip become one wrap with a section per page (current idea), or one wrap per file?
+- **Slack:** the export is JSON in a zip, so it is out of v1. Is a Slack parser worth a later day, or does Paste it in cover it?
+- **Pick a file:** "Pick a file" or "Choose a file" (current pick is "Pick a file", to match the voice).
 
 **Many wraps (team)**
 
