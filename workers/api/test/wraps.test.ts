@@ -101,8 +101,12 @@ describe("wrap loop", () => {
     expect(pub.status).toBe(200);
     const { id, url, deleteToken } = (await pub.json()) as { id: string; url: string; deleteToken: string };
     expect(id.length).toBeGreaterThanOrEqual(20);
-    expect(url).toBe(`${BASE}/r/${id}`);
+    expect(url).toBe(`${BASE.replace(/\/api\/v1$/, "")}/s/${id}`);
 
+    // The share link and the old /r/ link serve the same page.
+    const shared = await call(`/pundora/s/${id}`, {}, env);
+    expect(shared.status).toBe(200);
+    expect(await shared.text()).toContain("Keep unwrapping");
     const page = await call(`/pundora/api/v1/r/${id}`, {}, env);
     expect(page.status).toBe(200);
     expect(page.headers.get("x-robots-tag")).toContain("noindex");
@@ -123,6 +127,8 @@ describe("wrap loop", () => {
     expect(del.status).toBe(200);
     const gone = await call(`/pundora/api/v1/r/${id}`, {}, env);
     expect(gone.status).toBe(404);
+    // Once deleted, the share link falls through to the story player, which does not know it either.
+    expect((await call(`/pundora/s/${id}`, {}, env)).status).toBe(404);
     expect(await gone.text()).toContain("gone");
   });
 

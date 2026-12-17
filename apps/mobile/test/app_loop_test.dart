@@ -114,7 +114,7 @@ class Rig {
         return http.Response(
           jsonEncode({
             'id': 'id${calls.length}abcdefghijklmn',
-            'url': 'http://10.0.2.2:8787/pundora/api/v1/r/abc',
+            'url': 'http://10.0.2.2:8787/pundora/s/abc',
             'deleteToken': 'tok',
           }),
           200,
@@ -178,7 +178,7 @@ void main() {
 
       await tester.tap(find.text("I'm feeling lucky"));
       await tester.pumpAndSettle();
-      expect(platform.shared, ['http://10.0.2.2:8787/pundora/api/v1/r/abc']);
+      expect(platform.shared, ['http://10.0.2.2:8787/pundora/s/abc']);
       expect(rig.bodies['POST /publish']!['path'], 'lucky');
       expect(find.text('Best bit?'), findsOneWidget);
 

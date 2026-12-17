@@ -42,6 +42,23 @@ async function readJson(request: Request): Promise<Record<string, unknown> | nul
 }
 
 /** Returns a response if the path is one of ours, otherwise null. */
+/** Share links live at /pundora/s/:id, next to the story player. The API base is that path plus /api/v1. */
+export function siteBase(apiBase: string): string {
+  return apiBase.replace(/\/api\/v1\/?$/, "");
+}
+
+/**
+ * GET /pundora/s/:id for a published recap. Returns null when the id is not one
+ * of ours (or there is no store), so the story player can try it next.
+ */
+export async function serveSharedRecap(request: Request, path: string, env: ApiEnv): Promise<Response | null> {
+  const m = /^\/pundora\/s\/([\w-]{10,64})$/.exec(path);
+  if (!m || request.method !== "GET" || !env.RECAPS) return null;
+  const rec = await new Store(env.RECAPS).getRecap(m[1]!);
+  if (!rec) return null;
+  return html(viewerPage(rec.chatName, rec.cards), 200);
+}
+
 export async function handleWraps(
   request: Request,
   path: string,
@@ -119,7 +136,7 @@ export async function handleWraps(
       cardCount: cards.length,
     };
     await store.putFeedback(fb);
-    return json({ id, url: `${deps.baseUrl}/r/${id}`, deleteToken }, 200);
+    return json({ id, url: `${siteBase(deps.baseUrl)}/s/${id}`, deleteToken }, 200);
   }
 
   const view = /^\/r\/([\w-]{10,64})$/.exec(rel);

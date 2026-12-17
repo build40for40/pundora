@@ -1,6 +1,6 @@
 import { generatePunWithClaude, ModelUpstreamError } from "./claude.js";
 import { mockPun } from "./mock.js";
-import { handleWraps } from "./wraps.js";
+import { handleWraps, serveSharedRecap } from "./wraps.js";
 import { handleRecap } from "./recap/routes.ts";
 import { handleWrappedRequest, type WrappedEnv } from "./wrapped/routes.js";
 import { PROMPT_VERSION } from "./prompt.js";
@@ -236,6 +236,9 @@ export async function handleRequest(
       return jsonResponse({ error: message }, status);
     }
   }
+
+  const shared = await serveSharedRecap(request, path, env);
+  if (shared) return shared;
 
   const wrappedResponse = await handleWrappedRequest(
     request,
