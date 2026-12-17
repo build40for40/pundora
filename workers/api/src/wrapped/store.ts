@@ -10,6 +10,54 @@ export interface RecapStore {
 
 export type KvStoreLike = Pick<KVNamespace, "get" | "put">;
 
+export interface R2ObjectLike {
+  text(): Promise<string>;
+}
+
+export interface R2BucketLike {
+  get(key: string): Promise<R2ObjectLike | null>;
+  put(key: string, value: string): Promise<unknown>;
+}
+
+export const R2_WRAPPED_PREFIX = "wrapped/";
+
+interface R2WrappedRecord {
+  deck: WrappedDeck;
+  expiresAt: number;
+}
+
+export class R2RecapStore implements RecapStore {
+  private readonly bucket: R2BucketLike;
+  private readonly now: () => number;
+
+  constructor(bucket: R2BucketLike, now: () => number = () => Date.now()) {
+    this.bucket = bucket;
+    this.now = now;
+  }
+
+  async put(id: string, deck: WrappedDeck, ttlSeconds: number): Promise<void> {
+    const record: R2WrappedRecord = {
+      deck,
+      expiresAt: this.now() + ttlSeconds * 1000,
+    };
+    await this.bucket.put(`${R2_WRAPPED_PREFIX}${id}.json`, JSON.stringify(record));
+  }
+
+  async get(id: string): Promise<WrappedDeck | null> {
+    const obj = await this.bucket.get(`${R2_WRAPPED_PREFIX}${id}.json`);
+    if (!obj) return null;
+    try {
+      const parsed = JSON.parse(await obj.text()) as R2WrappedRecord;
+      if (typeof parsed.expiresAt === "number" && this.now() >= parsed.expiresAt) {
+        return null;
+      }
+      return parsed.deck ?? null;
+    } catch {
+      return null;
+    }
+  }
+}
+
 export class KvRecapStore implements RecapStore {
   private readonly kv: KvStoreLike;
 
