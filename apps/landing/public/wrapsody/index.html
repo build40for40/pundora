@@ -144,6 +144,10 @@
       .heat input:checked + span { background: var(--paper); color: var(--port); }
       .heat input:focus-visible + span { outline: 3px solid var(--paper); outline-offset: 3px; }
       .wrap .row { margin-top: 28px; }
+      .steps { margin-top: 20px; padding-left: 1.4em; display: grid; gap: 8px; }
+      .steps[hidden] { display: none; }
+      .steps li::marker { font-family: var(--display); }
+      .wrap .heat { margin-top: 24px; }
       .note { margin-top: 24px; padding: 16px; background: var(--custard); color: var(--port); font-weight: 600; }
       .busy { font: 400 1.75rem/1.06 var(--display); margin-top: 32px; }
       .link { margin-top: 24px; padding: 14px 16px; background: var(--paper); color: var(--port); font-weight: 600; overflow-wrap: anywhere; }
@@ -211,7 +215,27 @@
       <section class="wrap" id="wrap">
         <div>
           <h2>Wrap your own chat</h2>
-          <p>No app needed. In WhatsApp, open the group, tap its name, then Export chat, Without media. Save the file and drop it here.</p>
+          <p>No app needed. Get your chat out of WhatsApp, then pick it here.</p>
+          <fieldset class="heat" id="phone">
+            <legend>Your phone</legend>
+            <label><input type="radio" name="phone" value="iphone" checked><span>iPhone</span></label>
+            <label><input type="radio" name="phone" value="android"><span>Android</span></label>
+          </fieldset>
+          <ol class="steps" id="steps-iphone">
+            <li>Open the group chat in WhatsApp and tap its name at the top.</li>
+            <li>Scroll right to the bottom and tap <b>Export chat</b>.</li>
+            <li>Tap <b>Attach media</b>.</li>
+            <li>Tap <b>Save to Files</b>, then <b>Save</b>.</li>
+            <li>Come back here, tap <b>Pick your chat</b> and choose the file.</li>
+          </ol>
+          <ol class="steps" id="steps-android" hidden>
+            <li>Open the group chat in WhatsApp and tap its name at the top.</li>
+            <li>Scroll right to the bottom and tap <b>Export chat</b>. No luck? Tap <b>&#8942;</b>, then <b>More</b>, then <b>Export chat</b>.</li>
+            <li>Tap <b>Include media</b>.</li>
+            <li>Save it to your phone, in <b>Files</b> or <b>Drive</b>.</li>
+            <li>Come back here, tap <b>Pick your chat</b> and choose the file.</li>
+          </ol>
+          <p class="small">We only read the words. Your photos and videos never leave your phone.</p>
           <form id="wrapform">
             <label class="drop" id="drop">
               <input type="file" id="file" accept=".zip,.txt,.md,text/plain,application/zip">
