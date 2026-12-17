@@ -15,7 +15,7 @@ const PRESETS = [
 ];
 // A zip can be any size: only the chat inside it is read. A bare text file is read whole.
 const MAX_TEXT_BYTES = 20 * 1024 * 1024;
-const MAX_CHARS = 2_000_000; // workers/api/src/wraps.ts MAX_CHAT_CHARS
+const MAX_CHAT_BYTES = 20 * 1024 * 1024; // workers/api/src/recap/ingest.ts MAX_EXPORT_BYTES
 const TEXT = /\.(txt|md|markdown)$/i;
 
 class Oops extends Error {}
@@ -97,10 +97,10 @@ async function readExport(file) {
   return { name: friendlyName(file.name), text: parts.join("\n\n") };
 }
 
-async function post(path, body) {
+async function call(path, init) {
   let res;
   try {
-    res = await fetch(`${API}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    res = await fetch(`${API}${path}`, init);
   } catch {
     throw new Oops("We couldn't reach the wrapping room. Check your connection and try again.");
   }
@@ -108,8 +108,35 @@ async function post(path, body) {
   if (res.ok) return json;
   if (json.code === "empty") throw new Oops("That one's empty.");
   if (json.code === "too_short") throw new Oops("Not enough to work with. Try a busier chat.");
-  if (json.code === "too_long") throw new Oops("That's a lot of chat. Try exporting a shorter one.");
+  if (json.code === "too_long" || json.error === "too_large") throw new Oops("That's a lot of chat. Try exporting a shorter one.");
+  if (json.error === "unreadable_export") throw new Oops("We couldn't read that one. Try exporting the chat again.");
   throw new Oops("That one came undone. Try wrapping it again.");
+}
+
+const post = (path, body) => call(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * The story engine, as the app runs it (apps/mobile/lib/api.dart): start a recap job with the chat's text,
+ * ask how it's getting on every two seconds, then take its cards. onStage hears the engine's stage names.
+ */
+async function recap(chat, dials, onStage) {
+  const form = new FormData();
+  form.append("group_name", chat.name);
+  form.append("dials", JSON.stringify(dials));
+  form.append("file", new Blob([chat.text], { type: "text/plain" }), "chat.txt");
+  const { id } = await call("/recap", { method: "POST", body: form });
+  if (typeof id !== "string") throw new Oops("That one came undone. Try wrapping it again.");
+  const giveUp = Date.now() + 12 * 60 * 1000;
+  for (;;) {
+    const b = await call(`/recap/${id}`);
+    if (b.status === "done") break;
+    if (b.status === "failed") throw new Oops("That one came undone. Try wrapping it again.");
+    if (b.stage) onStage(b.stage);
+    if (Date.now() > giveUp) throw new Oops("That took too long. Try wrapping it again.");
+    await wait(2000);
+  }
+  return call(`/recap/${id}/cards`);
 }
 
 if (typeof document !== "undefined") {
@@ -153,10 +180,11 @@ if (typeof document !== "undefined") {
       busy.textContent = "Reading your chat";
       const chat = await readExport(chosen);
       if (!chat.text.trim()) throw new Oops("That one's empty.");
-      if (chat.text.length > MAX_CHARS) throw new Oops("That's a lot of chat. Try exporting a shorter one.");
-      busy.textContent = "Finding the good bits";
-      const g = await post("/generate", { text: chat.text, chatName: chat.name, dials });
-      busy.textContent = "Wrapping it up";
+      if (new Blob([chat.text]).size > MAX_CHAT_BYTES) throw new Oops("That's a lot of chat. Try exporting a shorter one.");
+      // The app's three steps: reading, finding stories, putting it together.
+      const g = await recap(chat, dials, (stage) => {
+        busy.textContent = { finding_stories: "Finding the good bits", writing_puns: "Finding the good bits", composing: "Wrapping it up", checking: "Wrapping it up" }[stage] ?? "Reading your chat";
+      });
       const p = await post("/publish", {
         cards: g.cards, chatName: g.chatName, dials, preset, path: "lucky",
         signals: { source: "web" }, promptVersion: g.promptVersion, engine: g.engine,

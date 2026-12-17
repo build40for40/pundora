@@ -20,4 +20,13 @@ describe("api", () => {
     expect((await call("/pundora/api/v1/nope")).status).toBe(404);
     expect((await call("/pundora")).status).toBe(404);
   });
+
+  it("lets the web version call the recap from another origin", async () => {
+    const preflight = await call("/pundora/api/v1/recap", { method: "OPTIONS" });
+    expect(preflight.status).toBe(204);
+    expect(preflight.headers.get("access-control-allow-origin")).toBe("*");
+    const status = await call("/pundora/api/v1/recap/AAAAAAAAAAAAAAAAAAAAAA");
+    expect(status.status).toBe(404);
+    expect(status.headers.get("access-control-allow-origin")).toBe("*");
+  });
 });
