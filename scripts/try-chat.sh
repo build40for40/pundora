@@ -42,7 +42,10 @@ echo "$res" | jq -e '.cards' >/dev/null 2>&1 || { echo "No cards: $res"; exit 1;
 
 echo "$res" | jq -r '"\n\(.chatName)  (\(.engine), prompt \(.promptVersion), \(.people | length) people)\n"'
 echo "$res" | jq -r '.cards[] |
-  if .kind == "cover" then "COVER     \(.title): \(.number) \(.label)"
+  if .kind == "story" then "STORY     \(.number) \(.title)\n          \(.body)"
+  elif .kind == "toast" then "TOAST     \([.toasts[] | "\(.title): \(.body)"] | join("\n          "))"
+  elif .kind == "poem" then "POEM      \(.title)\n\(.verses | join("\n\n"))"
+  elif .kind == "cover" then "COVER     \(.title): \(.number) \(.label)"
   elif .kind == "pun" then "PUN       \(.punchline)\n          \(.setup)\n          \(.quote.speaker): \"\(.quote.text)\""
   elif .kind == "persona" then "PERSONA   \(.persona.archetype): \(.persona.person). \(.persona.story) \(.persona.toast)"
   else "SHARE     \([.tiles[] | "\(.value) \(.label)"] | join(", "))" end'

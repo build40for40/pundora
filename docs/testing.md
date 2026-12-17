@@ -87,12 +87,12 @@ Not built yet: **Names** (1b), the per card **Keep unwrapping** regenerate and t
 
 ## The app now uses the story engine
 
-The app no longer calls `POST /generate`. It starts a recap job (`POST /pundora/api/v1/recap`, multipart, the chat text as `chat.txt` plus the dials), polls `GET /recap/:id` until it is done, then takes the cards from `GET /recap/:id/cards`, which turns Nic's recap into the same card shape `/generate` used (`src/recap/to-cards.ts`). Publish, the viewer, Best groan and Your wraps are unchanged. `/generate` is still there but nothing calls it.
+The app no longer calls `POST /generate`. It starts a recap job (`POST /pundora/api/v1/recap`, multipart, the chat text as `chat.txt` plus the dials), polls `GET /recap/:id` until it is done, then takes the cards from `GET /recap/:id/cards`, which builds the ten-card story deck in `src/recap/to-cards.ts`. Open `GET /recap/:id/view` to see those same cards in the browser, or publish from the app to check sharing.
 
 - With no key the rig runs the **fake** story engine (`RECAP_MODEL=fake`), so the output is canned but the plumbing is real.
 - The real engine takes a few minutes, so the app shows its three stage segments while it waits, and gives up after 12 minutes.
-- A wrap is about 11 cards: the cover, up to 4 pun cards, 1 number card, up to 3 people toasts, a group toast ("Cheers") and the share card. A pun card is the one line and nothing else (no setup, no quote). The toasts show a glass (the pint picture stands in until the brand has someone cheersing). The poem is not shown.
-- Cards are drawn on a 360 x 640 canvas with a picture zone above a text zone, and the text is sized to fit (`fit()` in `viewer.ts`, `fitSize()` in `widgets.dart`, same sums), so nothing runs off a card or sits under a picture.
+- A wrap has at most ten cards. It selects illustrated story highlights in Claude’s order, keeps the big callouts and first names, pairs up to two toasts per card, and ends with the full poem.
+- The app recap does not call the pun engine. On the app preview and shared link, check that the original jingle starts by default and that mute and unmute work. Browsers may wait for the first interaction before playing sound.
 - `scripts/try-chat.sh local-chats/yourchat.txt` runs the same flow from the terminal.
 
 ## The engine debugger
@@ -103,6 +103,6 @@ To see what each stage of the story engine was asked and what it answered, start
 DEBUG=1 scripts/try-chat.sh local-chats/yourchat.txt "Group name"
 ```
 
-It prints a link like `http://localhost:8787/pundora/api/v1/recap/<id>/debug`. The page refreshes itself while the job works, and shows for each stage: its instructions, what it was given, what it answered, how long it took and whether it had to retry. The pun stage shows each story beside its pun, and the judge stage shows every score and which puns were kept. Below that is what the code did (counts, candidate moments, kept and dropped stories, safety cuts) and the cards the app gets. `.../recap/<id>/trace` is the same data as JSON.
+It prints a link like `http://localhost:8787/pundora/api/v1/recap/<id>/debug`. The page refreshes itself while the job works, and shows for each stage: its instructions, what it was given, what it answered, how long it took and whether it had to retry. Below that is what the code did (counts, candidate moments, kept and dropped stories, safety cuts) and the cards the app gets. `.../recap/<id>/trace` is the same data as JSON.
 
 It keeps the chat text, so it only works when `RECAP_DEBUG` is on and the job was started with debug. Production never has it on, and it answers 404 there.

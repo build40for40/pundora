@@ -1,3 +1,4 @@
+import { MUSIC_AUDIO, MUSIC_SCRIPT, musicButton } from "./wrap-music.ts";
 import type { Card, CardColour } from "./types.js";
 
 const esc = (s: string | undefined) =>
@@ -67,6 +68,18 @@ function cardHtml(c: Card, i: number, total: number): string {
     const text = [p.story, p.toast].filter(Boolean).join(" ");
     const size = fit(text, 24, 15, 230, BODY, 1.3);
     body = `<p class="head" style="color:var(--custard);font-size:${px(fit(p.archetype, 40, 24, 50, DISPLAY, 1.06))}">${esc(p.archetype)}</p><p class="label">${esc(p.person)}</p><p class="toast" style="font-size:${px(size)}">${esc(text)}</p>`;
+  } else if (c.kind === "story" || c.kind === "toast" || c.kind === "poem") {
+    const names = c.people?.length ? `<p class="names">${esc(new Intl.ListFormat("en-GB").format(c.people))}</p>` : "";
+    const title = `<h2 class="head">${esc(c.title)}</h2>`;
+    if (c.kind === "story") {
+      body = `${title}<p class="prose">${esc(c.body)}</p>${names}`;
+    } else if (c.kind === "toast") {
+      body = `${(c.toasts ?? []).map((t) => `<div class="toast-entry"><h2 class="head">${esc(t.title)}</h2><p class="prose">${esc(t.body)}</p></div>`).join("")}${names}`;
+    } else {
+      body = `${title}${(c.verses ?? []).map((verse) => `<p class="prose verse">${esc(verse)}</p>`).join("")}`;
+    }
+    const callout = c.number ? `<div class="callout"><p class="num${c.number.length > 8 ? " wide" : ""}">${esc(c.number)}</p><p class="label">${esc(c.label)}</p></div>` : "";
+    return `<section class="card story-deck" style="background:var(--${c.colour});color:${INK[c.colour]}" aria-label="${esc(c.alt)}" data-i="${i}"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody"><span class="n">${i + 1}/${total}</span>${img || callout ? `<div class="feature">${callout}<div class="art">${img}</div></div>` : ""}<div class="copy" role="region" aria-label="${esc(c.title)}" tabindex="0">${body}</div></div></section>`;
   } else if (c.kind === "share") {
     const tiles = (c.tiles ?? []).map((t) => `<li><b>${esc(t.value)}</b> ${esc(t.label)}</li>`).join("");
     body = `<h2 class="head" style="font-size:${px(fit(c.title ?? "", 40, 24, 100, DISPLAY, 1.06))}">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul><p class="end"><a class="pill" href="${SITE}/">Wrap your own chat</a></p><p class="end"><a class="plain" href="${SITE}/">build40for40.com/wrapsody</a></p>`;
@@ -94,6 +107,15 @@ main{padding:var(--space-5)}
 .plain{color:inherit;font:500 calc(13 * var(--u))/1.35 var(--font-body)}
 .bar{display:flex;flex-direction:column;gap:var(--space-3);margin-top:var(--space-4)}
 footer{background:var(--port);padding:var(--space-5)}
+.story-deck .in{padding-top:calc(66 * var(--u))}
+.story-deck .feature{height:calc(144 * var(--u));flex:none;display:flex;align-items:center;gap:calc(10 * var(--u))}
+.story-deck .callout{flex:1.4;min-width:0}.story-deck .num{font-size:calc(52 * var(--u));white-space:normal;overflow-wrap:anywhere}.story-deck .num.wide{font-size:calc(35 * var(--u))}
+.story-deck .art{height:100%;flex:1;min-width:0;text-align:right}.story-deck .art img{height:100%;max-width:100%;object-fit:contain}
+.story-deck .copy{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:calc(12 * var(--u)) calc(4 * var(--u)) calc(2 * var(--u))}
+.story-deck .head{font-size:calc(30 * var(--u));overflow-wrap:anywhere}
+.story-deck .prose{white-space:pre-line;font-size:calc(19 * var(--u));line-height:1.35;margin:calc(10 * var(--u)) 0}
+.story-deck .names{font:600 calc(15 * var(--u))/1.3 var(--font-body);margin:calc(12 * var(--u)) 0 0}
+.story-deck .toast-entry+.toast-entry,.story-deck .verse+.verse{margin-top:calc(22 * var(--u))}
 .gone{background:var(--custard);padding:var(--space-5);min-height:60vh;display:flex;flex-direction:column;justify-content:flex-end}
 @media (prefers-reduced-motion:no-preference){.card{animation:pop .25s ease-out both}}@keyframes pop{from{transform:scale(.96);opacity:0}}
 `;
@@ -104,10 +126,12 @@ const HEAD = (title: string) =>
 export function viewerPage(chatName: string, cards: Card[]): string {
   const rail = cards.map((c, i) => cardHtml(c, i, cards.length)).join("");
   return `${HEAD(`${chatName} on Wrapsody`)}<body><main><div class="rail" id="rail">${rail}</div>
-<div class="bar"><button class="btn" id="next">Keep unwrapping</button><button class="btn sec" id="back" disabled>Go back</button></div></main>
+${MUSIC_AUDIO}
+<div class="bar">${musicButton("btn sec")}<button class="btn" id="next">Keep unwrapping</button><button class="btn sec" id="back" disabled>Go back</button></div></main>
 <footer><img src="${ASSET}/img/wrapsody-on-maroon.svg" alt="Wrapsody" width="96"></footer>
 <script>
 const rail=document.getElementById('rail'),cs=[...rail.children],next=document.getElementById('next'),back=document.getElementById('back');
+${MUSIC_SCRIPT}
 let i=0;const go=n=>{i=Math.max(0,Math.min(cs.length-1,n));rail.scrollTo({left:cs[i].offsetLeft-rail.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const sync=()=>{back.disabled=i===0;next.textContent=i===cs.length-1?'Start again':'Keep unwrapping'};
 next.onclick=()=>{go(i===cs.length-1?0:i+1);i=i;sync()};back.onclick=()=>{go(i-1)};

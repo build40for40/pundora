@@ -31,7 +31,7 @@ export type PipelineInput = {
   groupName?: string;
   dials?: Partial<Licence>;
   model: ModelClient;
-  puns: PunClient;
+  puns?: PunClient;
   onStage?: (stage: Stage) => Promise<void> | void;
   onStats?: (stats: Stats) => Promise<void> | void;
   debug?: boolean;
@@ -68,7 +68,8 @@ export async function runPipeline(input: PipelineInput): Promise<StoredRecap> {
     schema: RoomProfile,
     input: { group_name: input.groupName, period, stats: statsForModel(stats), sample: sample(chat.messages, SAMPLE_MESSAGES) },
   });
-  const licence = applyDials(rawProfile.licence, input.dials, rawProfile.vulnerability_floor);
+  const dials = input.puns ? input.dials : { ...input.dials, appetite: 0 };
+  const licence = applyDials(rawProfile.licence, dials, rawProfile.vulnerability_floor);
   const profile: RoomProfile = {
     ...rawProfile,
     licence,
@@ -95,8 +96,11 @@ export async function runPipeline(input: PipelineInput): Promise<StoredRecap> {
   const kept = filterStories(mined.stories, { allowed, said, removed, known: new Set(chat.messages.map((m) => m.id)) });
 
   // 5. Puns for the stories that stayed.
-  await stage("writing_puns");
-  const stories: StoryWithPun[] = licence.appetite === 0 ? kept : await addPuns(kept, profile, input.puns, model);
+  let stories: StoryWithPun[] = kept;
+  if (input.puns && licence.appetite > 0) {
+    await stage("writing_puns");
+    stories = await addPuns(kept, profile, input.puns, model);
+  }
 
   // 6. Compose.
   await stage("composing");
@@ -134,7 +138,13 @@ export async function runPipeline(input: PipelineInput): Promise<StoredRecap> {
   if (checked.cards.length < 10) warnings.push(`only ${checked.cards.length} cards left after the safety check`);
   if (!period.full_year && /\byear\b/i.test(checked.title)) checked.title = `${input.groupName ?? "The chat"}: ${period.label}`;
 
-  const out: StoredRecap = { ...checked, group_name: input.groupName, warnings: warnings.length ? warnings : undefined };
+  const out: StoredRecap = {
+    ...checked,
+    cards: input.puns ? checked.cards : checked.cards.map((card) => ({ ...card, pun: "" })),
+    group_name: input.groupName,
+    participants: stats.people.map((person) => person.name).filter((name) => !removed.includes(name)),
+    warnings: warnings.length ? warnings : undefined,
+  };
   if (input.debug) out.diagnostics = diagnostics(stats, profile, packed.candidates, stories, mined.dropped, cuts);
   return out;
 }

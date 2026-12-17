@@ -328,7 +328,7 @@ void main() {
     final (c, _, _) = await boot(tester, chat: chat);
     await tester.tap(find.text('Fine tune'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('dial0-4')));
+    await tester.tap(find.byKey(const Key('dial1-4')));
     await tester.pump();
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();

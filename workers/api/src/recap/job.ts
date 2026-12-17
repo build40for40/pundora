@@ -3,8 +3,7 @@ import { FakeModel } from "./fake-model.ts";
 import type { Ingested } from "./ingest.ts";
 import { AnthropicModel, type ModelClient } from "./model.ts";
 import { runPipeline } from "./pipeline.ts";
-import { Trace, TracingModel, TracingPunClient, type TraceEvent } from "./trace.ts";
-import { Card614PunClient, ClaudePunClient, type PunClient } from "./pun.ts";
+import { Trace, TracingModel, type TraceEvent } from "./trace.ts";
 import type { Licence, Stage, Stats, StoredRecap } from "./types.ts";
 
 const DAY = 86_400_000;
@@ -68,14 +67,11 @@ export class RecapJob extends DurableObject<Env> {
 
   private async run(input: JobInput): Promise<void> {
     let model = this.model();
-    let puns = this.punClient(model);
     let trace: Trace | undefined;
     if (input.debug) {
       // Each call is saved as it finishes, so the debug page fills in while the job is still working.
       trace = new Trace((e) => this.ctx.storage.put(`trace:${String(e.n).padStart(4, "0")}`, e));
       model = new TracingModel(model, trace);
-      // The fake engine writes puns through the model, so those calls are already traced.
-      puns = this.env.RECAP_MODEL === "fake" ? this.punClient(model) : new TracingPunClient(this.punClient(model), trace);
     }
     let stats: Stats | undefined;
     try {
@@ -85,7 +81,6 @@ export class RecapJob extends DurableObject<Env> {
         dials: input.dials,
         debug: input.debug,
         model,
-        puns,
         onStats: (computed) => {
           stats = computed;
         },
@@ -111,16 +106,6 @@ export class RecapJob extends DurableObject<Env> {
 
   private model(): ModelClient {
     return this.env.RECAP_MODEL === "fake" ? new FakeModel() : new AnthropicModel(this.env.ANTHROPIC_API_KEY ?? "");
-  }
-
-  private punClient(model: ModelClient): PunClient {
-    if (this.env.RECAP_MODEL === "fake") {
-      return new ClaudePunClient(model);
-    }
-    return new Card614PunClient({
-      apiKey: this.env.ANTHROPIC_API_KEY ?? "",
-      model: this.env.ANTHROPIC_MODEL,
-    });
   }
 
   private save(state: JobState) {

@@ -89,9 +89,8 @@ function cardsHtml(state: JobState): string {
   const rows = g.cards
     .map((c, i) => `<tr><td>${i + 1}</td><td>${esc(c.kind)}</td><td>${esc(c.image ?? "")}</td><td>${esc(c.punchline ?? c.persona?.story ?? (c.number ? `${c.number} ${c.label ?? ""}` : c.title ?? ""))}</td></tr>`)
     .join("");
-  const poem = state.recap.poem;
   return `<section><h2>The cards the app gets (${g.cards.length})</h2><table><tr><th>#</th><th>Kind</th><th>Picture</th><th>Line</th></tr>${rows}</table>
-<p class="note">Left out of the app: the engine wrote ${state.recap.cards.length} cards, ${state.recap.toasts.length} toasts and a ${poem?.verses.length ?? 0} verse poem.</p>
+<p class="note">The app keeps up to ten cards and pairs toasts.</p>
 ${block("The engine's own recap, before the app picks cards", state.recap)}</section>`;
 }
 

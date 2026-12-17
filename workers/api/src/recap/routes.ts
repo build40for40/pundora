@@ -1,6 +1,7 @@
 import { MAX_EXPORT_BYTES, UnreadableExport, ingest } from "./ingest.ts";
 import { debugPage } from "./debug-page.ts";
-import { recapToGenerated } from "./to-cards.ts";
+import { recapToCards, recapToGenerated } from "./to-cards.ts";
+import { viewerPage } from "../viewer.ts";
 import type { Licence } from "./types.ts";
 
 const DIALS = ["appetite", "cheek", "innuendo", "groan", "reach"] as const;
@@ -20,6 +21,7 @@ export async function handleRecap(request: Request, path: string, base: string, 
   if (job !== null) {
     if (request.method !== "GET") return methodNotAllowed("GET");
     if (job.endsWith("/cards")) return recapCards(job.slice(0, -"/cards".length), env);
+    if (job.endsWith("/view")) return recapView(job.slice(0, -"/view".length), env);
     if (job.endsWith("/trace") || job.endsWith("/debug")) return recapDebug(job.slice(0, job.lastIndexOf("/")), job.endsWith("/trace"), env);
     return recapStatus(job, request, env);
   }
@@ -66,7 +68,7 @@ async function recapStatus(id: string, request: Request, env: Env): Promise<Resp
   const state = await env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id)).status();
   if (!state) return Response.json({ error: "not_found" }, { status: 404 });
   const origin = new URL(request.url).origin;
-  const url = state.status === "done" ? `${origin}/pundora/s/${id}` : undefined;
+  const url = state.status === "done" ? `${origin}/pundora/api/v1/recap/${id}/view` : undefined;
   return Response.json(
     { status: state.status, stage: state.stage, recap: state.recap, url, error: state.error },
     { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
@@ -98,6 +100,16 @@ async function recapCards(id: string, env: Env): Promise<Response> {
   const engine = env.RECAP_MODEL === "fake" ? "mock" : "claude";
   return Response.json(recapToGenerated(state.recap, engine), {
     headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
+  });
+}
+
+async function recapView(id: string, env: Env): Promise<Response> {
+  if (!/^[A-Za-z0-9_-]{22}$/.test(id)) return Response.json({ error: "not_found" }, { status: 404 });
+  const state = await env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id)).status();
+  if (!state?.recap) return Response.json({ error: "not_found" }, { status: 404 });
+  const recap = state.recap;
+  return new Response(viewerPage(recap.group_name || recap.title, recapToCards(recap)), {
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
   });
 }
 

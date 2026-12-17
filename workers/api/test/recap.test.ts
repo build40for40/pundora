@@ -33,7 +33,7 @@ describe("recap", async () => {
     expect(id).toMatch(/^[A-Za-z0-9_-]{22}$/);
     const done = await poll(id);
     expect(done.status).toBe("done");
-    expect(done.url).toBe(`https://build40for40.com/pundora/s/${id}`);
+    expect(done.url).toBe(`https://build40for40.com/pundora/api/v1/recap/${id}/view`);
     expect(done.recap).toMatchObject({ group_name: "Thursday Five", period: { label: "the last eight weeks" } });
     expect((done.recap?.diagnostics as { licence: { cheek: number } }).licence.cheek).toBe(1);
 
@@ -52,6 +52,12 @@ describe("recap", async () => {
     const html = await storyRes.text();
     expect(html).toContain("Thursday Five");
     expect(html).toContain("<svg");
+    const preview = await call(`/pundora/api/v1/recap/${id}/view`);
+    expect(preview.status).toBe(200);
+    const previewHtml = await preview.text();
+    expect(previewHtml).toContain("Mute music");
+    expect(previewHtml).toContain("wrapsody-jingle.mp3");
+    expect(previewHtml).toContain("story-deck");
   });
 
   it("hands the finished recap to the app as cards, and they publish", async () => {
@@ -63,11 +69,12 @@ describe("recap", async () => {
     expect(res.status).toBe(200);
     const g = (await res.json()) as { chatName: string; engine: string; promptVersion: string; cards: { kind: string; id: string }[] };
     expect(g.chatName).toBe("Thursday Five");
-    expect(g.promptVersion).toBe("story-engine-v1");
-    expect(g.cards[0]!.kind).toBe("cover");
-    expect(g.cards.at(-1)!.kind).toBe("share");
+    expect(g.promptVersion).toBe("story-engine-v2");
+    expect(g.cards[0]!.kind).toBe("story");
+    expect(g.cards.at(-1)!.kind).toBe("poem");
     expect(g.cards.length).toBeGreaterThan(4);
-    expect(g.cards.length).toBeLessThanOrEqual(20);
+    expect(g.cards.length).toBeLessThanOrEqual(10);
+    expect(g.cards.some((card) => card.kind === "pun")).toBe(false);
     const pub = await call("/pundora/api/v1/publish", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -87,7 +94,7 @@ describe("recap", async () => {
     const t = (await res.json()) as { status: string; events: { n: number; kind: string; stage: string; ms: number; input: unknown; output?: unknown }[] };
     expect(t.status).toBe("done");
     const stages = new Set(t.events.map((e) => e.stage));
-    for (const s of ["room_profile", "story_miner", "pun", "pun_judge", "composer", "safety"]) expect(stages).toContain(s);
+    expect([...stages]).toEqual(["room_profile", "story_miner", "composer", "safety"]);
     expect(t.events.every((e) => typeof e.ms === "number" && e.input !== undefined && e.output !== undefined)).toBe(true);
     expect(t.events.map((e) => e.n)).toEqual([...t.events.map((e) => e.n)].sort((a, b) => a - b));
 
@@ -97,7 +104,7 @@ describe("recap", async () => {
     const html = await page.text();
     expect(html).toContain("Engine debugger");
     expect(html).toContain("Reading the room");
-    expect(html).toContain("Judging puns");
+    expect(html).toContain("The app keeps up to ten cards and pairs toasts.");
     expect(html).not.toContain('http-equiv="refresh"');
 
     const plain = (await (await upload(fixture.content, "football.txt")).json()) as { id: string };

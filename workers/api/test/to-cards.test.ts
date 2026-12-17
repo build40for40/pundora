@@ -26,37 +26,34 @@ const recap: StoredRecap = {
 };
 
 describe("recapToCards", () => {
-  const cards = recapToCards(recap);
-
-  it("makes a cover first and a share card last", () => {
-    expect(cards[0]).toMatchObject({ kind: "cover", number: "4,212", label: "Messages" });
-    expect(cards.at(-1)!.kind).toBe("share");
-  });
-
-  it("makes pun cards that are the pun alone, and one number card", () => {
-    const puns = cards.filter((c) => c.kind === "pun");
-    expect(puns.map((c) => c.punchline)).toEqual(["Someone has to refuse."]);
-    expect(puns[0]!.kicker).toBe("Dougal");
-    expect(puns[0]!.quote).toBeUndefined();
-    expect(puns[0]!.setup).toBeUndefined();
-    expect(cards.filter((c) => c.kind === "cover" && c.number === "212")).toHaveLength(1);
-    expect(cards.some((c) => c.number === "9")).toBe(false);
-    expect(JSON.stringify(cards)).not.toContain("thirteen");
-  });
-
-  it("ends with up to three different people toasting, then the room, all with a glass in hand", () => {
-    const toasts = cards.filter((c) => c.kind === "persona");
-    expect(toasts.map((c) => c.persona!.person)).toEqual(["Priya", "Dougal", "Mo", "Everyone"]);
-    expect(toasts.at(-1)!.persona!.archetype).toBe("Cheers");
+  it("keeps the story text, illustrations and big callouts and finishes with paired toasts and a poem", () => {
+    const cards = recapToCards(recap);
+    expect(cards).toHaveLength(9);
+    expect(cards[0]).toMatchObject({ kind: "story", number: "4,212", label: "Messages", body: "A busy one.", image: "man" });
+    expect(cards[1]).toMatchObject({ kind: "story", people: ["Dougal"] });
+    expect(JSON.stringify(cards)).not.toContain("Someone has to refuse.");
+    const toasts = cards.filter((c) => c.kind === "toast");
+    expect(toasts.map(({ toasts: pair }) => pair!.length)).toEqual([2, 2, 2]);
+    expect(toasts.at(-1)?.toasts?.at(-1)?.title).toBe("Cheers, everyone");
     expect(toasts.every((c) => c.image === "pint")).toBe(true);
-    expect(cards.at(-2)).toBe(toasts.at(-1));
+    expect(cards.at(-1)).toMatchObject({ kind: "poem", title: "Ode", verses: ["Verse one."] });
+    expect(checkCards(cards)).toEqual(cards);
   });
 
-  it("stays short", () => {
-    expect(cards.length).toBeLessThanOrEqual(12);
-  });
-
-  it("passes the publish check", () => {
-    expect(checkCards(cards)).not.toBeNull();
+  it("caps a large deck at ten, keeps one story per beat and lists participants on the final toast", () => {
+    const beats = ["big_picture", "moments", "people", "turn", "look_ahead"] as const;
+    const roster = ["Priya", "Dougal", "Mo", "Sam", "Nico", "Cal"];
+    const cards = recapToCards({
+      ...recap,
+      participants: roster,
+      cards: beats.flatMap((beat) => Array.from({ length: 5 }, () => ({ ...recap.cards[0]!, beat, title: beat }))),
+      toasts: [...Array.from({ length: 12 }, (_, i) => ({ person: "Priya", text: `Toast ${i}` })), { text: "Cheers!" }],
+    });
+    expect(cards).toHaveLength(10);
+    expect(cards.filter((c) => c.kind === "story").map((c) => c.title)).toEqual(beats);
+    const toasts = cards.filter((c) => c.kind === "toast");
+    expect(toasts.every((c) => c.toasts!.length <= 2)).toBe(true);
+    expect(toasts.at(-1)?.people).toEqual(roster);
+    expect(cards.at(-1)?.kind).toBe("poem");
   });
 });
