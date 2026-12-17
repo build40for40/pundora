@@ -3,6 +3,7 @@ import { FakeModel } from "./fake-model.ts";
 import type { Ingested } from "./ingest.ts";
 import { AnthropicModel, type ModelClient } from "./model.ts";
 import { runPipeline } from "./pipeline.ts";
+import { Trace, TracingModel, TracingPunClient, type TraceEvent } from "./trace.ts";
 import { Card614PunClient, ClaudePunClient, type PunClient } from "./pun.ts";
 import type { Licence, Stage, Stats, StoredRecap } from "./types.ts";
 
@@ -48,6 +49,12 @@ export class RecapJob extends DurableObject<Env> {
     return state;
   }
 
+  /** Every recorded model call, in order. Empty unless the job ran with debug on. */
+  async debugEvents(): Promise<TraceEvent[]> {
+    const rows = await this.ctx.storage.list<TraceEvent>({ prefix: "trace:" });
+    return [...rows.values()];
+  }
+
   async alarm(): Promise<void> {
     const state = await this.ctx.storage.get<JobState>("state");
     if (!state) return;
@@ -60,8 +67,16 @@ export class RecapJob extends DurableObject<Env> {
   }
 
   private async run(input: JobInput): Promise<void> {
-    const model = this.model();
-    const puns = this.punClient(model);
+    let model = this.model();
+    let puns = this.punClient(model);
+    let trace: Trace | undefined;
+    if (input.debug) {
+      // Each call is saved as it finishes, so the debug page fills in while the job is still working.
+      trace = new Trace((e) => this.ctx.storage.put(`trace:${String(e.n).padStart(4, "0")}`, e));
+      model = new TracingModel(model, trace);
+      // The fake engine writes puns through the model, so those calls are already traced.
+      puns = this.env.RECAP_MODEL === "fake" ? this.punClient(model) : new TracingPunClient(this.punClient(model), trace);
+    }
     let stats: Stats | undefined;
     try {
       const recap = await runPipeline({
@@ -79,12 +94,14 @@ export class RecapJob extends DurableObject<Env> {
           if (state?.status === "working") await this.save({ ...state, stage });
         },
       });
+      if (trace) await Promise.all(trace.pending);
       const state = await this.ctx.storage.get<JobState>("state");
       if (!state) return;
       await this.save({ ...state, status: "done", stage: undefined, recap, stats });
       await this.ctx.storage.setAlarm(state.expiresAt);
     } catch (error) {
       console.error("recap failed", error instanceof Error ? error.message : error);
+      if (trace) await Promise.all(trace.pending);
       const state = await this.ctx.storage.get<JobState>("state");
       if (!state) return;
       await this.save({ ...state, status: "failed", stage: undefined, error: DUD });

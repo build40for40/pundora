@@ -1,4 +1,5 @@
 import { MAX_EXPORT_BYTES, UnreadableExport, ingest } from "./ingest.ts";
+import { debugPage } from "./debug-page.ts";
 import { recapToGenerated } from "./to-cards.ts";
 import type { Licence } from "./types.ts";
 
@@ -19,6 +20,7 @@ export async function handleRecap(request: Request, path: string, base: string, 
   if (job !== null) {
     if (request.method !== "GET") return methodNotAllowed("GET");
     if (job.endsWith("/cards")) return recapCards(job.slice(0, -"/cards".length), env);
+    if (job.endsWith("/trace") || job.endsWith("/debug")) return recapDebug(job.slice(0, job.lastIndexOf("/")), job.endsWith("/trace"), env);
     return recapStatus(job, request, env);
   }
   return null;
@@ -69,6 +71,21 @@ async function recapStatus(id: string, request: Request, env: Env): Promise<Resp
     { status: state.status, stage: state.stage, recap: state.recap, url, error: state.error },
     { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
   );
+}
+
+/**
+ * Stage by stage, what the engine was asked and answered (needs RECAP_DEBUG=true and a job started with debug=1).
+ * /trace is the JSON, /debug a page that refreshes itself while the job is working.
+ */
+async function recapDebug(id: string, json: boolean, env: Env): Promise<Response> {
+  if (env.RECAP_DEBUG !== "true" || !/^[A-Za-z0-9_-]{22}$/.test(id)) return Response.json({ error: "not_found" }, { status: 404 });
+  const stub = env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id));
+  const state = await stub.status();
+  if (!state) return Response.json({ error: "not_found" }, { status: 404 });
+  const events = await stub.debugEvents();
+  const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
+  if (json) return Response.json({ status: state.status, stage: state.stage, events }, { headers });
+  return new Response(debugPage(id, state, events), { headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } });
 }
 
 /** The finished recap as the app's cards, in the same shape POST /generate answers with. 409 while it is still working. */

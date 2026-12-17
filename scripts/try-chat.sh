@@ -17,9 +17,11 @@ base="${API_BASE:-http://localhost:8787/pundora/api/v1}"
 command -v jq >/dev/null || { echo "Needs jq (brew install jq)"; exit 1; }
 [ -f "$file" ] || { echo "No such file: $file"; exit 1; }
 
-id="$(curl -sS -X POST "$base/recap" -F "file=@$file;filename=chat.txt" ${name:+-F "group_name=$name"} | jq -r '.id // empty')"
+# DEBUG=1 records every stage (needs the Worker started with RECAP_DEBUG=true) and prints a link to the debugger.
+id="$(curl -sS -X POST "$base/recap" -F "file=@$file;filename=chat.txt" ${name:+-F "group_name=$name"} ${DEBUG:+-F debug=1} | jq -r '.id // empty')"
 [ -n "$id" ] || { echo "The Worker would not start a recap (is it running, and is ANTHROPIC_API_KEY set?)"; exit 1; }
 echo "Recap $id started. The real engine takes a few minutes."
+[ -z "${DEBUG:-}" ] || echo "Debugger (fills in as it goes): $base/recap/$id/debug"
 last=""
 while true; do
   st="$(curl -sS "$base/recap/$id")"
@@ -31,6 +33,10 @@ while true; do
   [ "$stage" = "$last" ] || { echo "  $stage"; last="$stage"; }
   sleep 3
 done
+if [ -n "${DEBUG:-}" ]; then
+  echo; echo "Stage timings:"
+  curl -sS "$base/recap/$id/trace" | jq -r '.events | group_by(.stage)[] | "  \(.[0].stage): \(length) call(s), \((map(.ms)|add)/1000|floor)s"'
+fi
 res="$(curl -sS "$base/recap/$id/cards")"
 echo "$res" | jq -e '.cards' >/dev/null 2>&1 || { echo "No cards: $res"; exit 1; }
 

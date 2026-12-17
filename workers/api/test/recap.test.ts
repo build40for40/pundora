@@ -79,6 +79,40 @@ describe("recap", async () => {
     expect((await call("/pundora/api/v1/recap/AAAAAAAAAAAAAAAAAAAAAA/cards")).status).toBe(404);
   });
 
+  it("records every stage for the debugger, and keeps nothing for a job that wasn't started with debug", async () => {
+    const { id } = (await (await upload(fixture.content, "football.txt", { debug: "1" })).json()) as { id: string };
+    await poll(id);
+    const res = await call(`/pundora/api/v1/recap/${id}/trace`);
+    expect(res.status).toBe(200);
+    const t = (await res.json()) as { status: string; events: { n: number; kind: string; stage: string; ms: number; input: unknown; output?: unknown }[] };
+    expect(t.status).toBe("done");
+    const stages = new Set(t.events.map((e) => e.stage));
+    for (const s of ["room_profile", "story_miner", "pun", "pun_judge", "composer", "safety"]) expect(stages).toContain(s);
+    expect(t.events.every((e) => typeof e.ms === "number" && e.input !== undefined && e.output !== undefined)).toBe(true);
+    expect(t.events.map((e) => e.n)).toEqual([...t.events.map((e) => e.n)].sort((a, b) => a - b));
+
+    const page = await call(`/pundora/api/v1/recap/${id}/debug`);
+    expect(page.status).toBe(200);
+    expect(page.headers.get("content-type")).toContain("text/html");
+    const html = await page.text();
+    expect(html).toContain("Engine debugger");
+    expect(html).toContain("Reading the room");
+    expect(html).toContain("Judging puns");
+    expect(html).not.toContain('http-equiv="refresh"');
+
+    const plain = (await (await upload(fixture.content, "football.txt")).json()) as { id: string };
+    await poll(plain.id);
+    const none = (await (await call(`/pundora/api/v1/recap/${plain.id}/trace`)).json()) as { events: unknown[] };
+    expect(none.events).toEqual([]);
+  });
+
+  it("hides the debugger when RECAP_DEBUG is not on", async () => {
+    const worker = (await import("../src/index.ts")).default;
+    const { env } = await import("cloudflare:workers");
+    const response = await worker.fetch(new Request("https://build40for40.com/pundora/api/v1/recap/AAAAAAAAAAAAAAAAAAAAAA/debug") as never, { ...env, RECAP_DEBUG: "false" });
+    expect(response.status).toBe(404);
+  });
+
   it("rejects a file that isn't a chat, bad dials and a missing file", async () => {
     expect((await upload("shopping list: eggs")).status).toBe(400);
     expect((await upload(fixture.content, "chat.txt", { dials: '{"spice":3}' })).status).toBe(400);

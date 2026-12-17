@@ -92,3 +92,15 @@ The app no longer calls `POST /generate`. It starts a recap job (`POST /pundora/
 - A wrap is about 11 cards: the cover, up to 4 pun cards, 1 number card, up to 3 people toasts, a group toast ("Cheers") and the share card. A pun card is the one line and nothing else (no setup, no quote). The toasts show a glass (the pint picture stands in until the brand has someone cheersing). The poem is not shown.
 - Cards are drawn on a 360 x 640 canvas with a picture zone above a text zone, and the text is sized to fit (`fit()` in `viewer.ts`, `fitSize()` in `widgets.dart`, same sums), so nothing runs off a card or sits under a picture.
 - `scripts/try-chat.sh local-chats/yourchat.txt` runs the same flow from the terminal.
+
+## The engine debugger
+
+To see what each stage of the story engine was asked and what it answered, start the local Worker with `RECAP_DEBUG=true` (add that line to `workers/api/.dev.vars`, or run `wrangler dev --var RECAP_DEBUG:true`), then run a chat with `DEBUG=1`:
+
+```bash
+DEBUG=1 scripts/try-chat.sh local-chats/yourchat.txt "Group name"
+```
+
+It prints a link like `http://localhost:8787/pundora/api/v1/recap/<id>/debug`. The page refreshes itself while the job works, and shows for each stage: its instructions, what it was given, what it answered, how long it took and whether it had to retry. The pun stage shows each story beside its pun, and the judge stage shows every score and which puns were kept. Below that is what the code did (counts, candidate moments, kept and dropped stories, safety cuts) and the cards the app gets. `.../recap/<id>/trace` is the same data as JSON.
+
+It keeps the chat text, so it only works when `RECAP_DEBUG` is on and the job was started with debug. Production never has it on, and it answers 404 there.
