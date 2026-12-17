@@ -1,6 +1,6 @@
 # Pundora: product requirements
 
-Status: v0.11, a working draft from Day 34. It is v0.10 (the brand integrated into the UX, sections 6 and 8) plus the feedback loop: one tap after sharing that feeds the evals (US-24 to US-27, screen 4b, sections 10 and 11). Anything marked **TBC** is waiting on a person or a decision. The team keeps the discussion copy and the swarm notes in its own tools, so this file is the part that belongs next to the code.
+Status: v0.12, a working draft from Day 34. It is v0.10 (the brand integrated into the UX, sections 6 and 8) plus several wraps on one phone (US-28 to US-31) and a live test rig (section 10), plus the feedback loop: one tap after sharing that feeds the evals (US-24 to US-27, screen 4b, sections 10 and 11). Anything marked **TBC** is waiting on a person or a decision. The team keeps the discussion copy and the swarm notes in its own tools, so this file is the part that belongs next to the code.
 
 Owners: Lawrence (branding), Nic (story evals and pun logic), Ben (pun quality evals), Samira (PRD and build).
 
@@ -20,6 +20,7 @@ Links: Wireframes (Figma): https://www.figma.com/design/84zmpuR86amgKSVSOL0GUQ .
 - **The UX doesn't explain cards, privacy or safety.** No consent sheet, no warnings, no fine print, no confirmation tickboxes. The interface assumes the most lax privacy and safety stance.
 - **Apple-style UX.** The next step is always obvious from the buttons and the hierarchy. Little body text, no instructions.
 - **The persona card is included by default**, including on the lucky path.
+- **Many wraps on one phone.** Home keeps a "Your wraps" list of everything the phone has made, newest first, stored on the phone only. A repeat export of the same chat is just another wrap. No accounts, no merging, no server side library.
 - **The app learns from every recap, with at most one tap.** After sharing, one screen asks "Best groan?" and the answer feeds the evals. Everything else is read from what people do anyway (regenerate, remove, reorder, lucky or edit). No ratings, no free text, no survey. Viewer reactions are a later option.
 - **One thing stays, invisibly:** the Worker still applies Nic's no-go rules and drops anything from a closed section. It adds no screens and no copy.
 
@@ -157,6 +158,13 @@ Format: `US-n`, As a / I want / So that. Every story has an ID so wireframes and
 - US-18: As a sharer, I can delete my recap from settings, and the link stops working straight away.
 - US-19: As a sharer, my link lasts N days (TBC). The app doesn't need to tell me.
 
+**Your wraps (new)**
+
+- US-28: As a user, I see a "Your wraps" list on Home, newest first, each row showing the chat name and the date. Tapping a row reopens that wrap's share screen (link, copy, share again).
+- US-29: As a user, I can delete one wrap by swiping its row, and its link stops working straight away. "Delete my recaps" in settings deletes all of them.
+- US-30: As a user, if I import the same chat again, I get another wrap and another row. Nothing is merged or compared.
+- US-31 **(later, not in v1)**: As a user, I can see how this wrap differs from the last one for the same chat.
+
 **Feedback (new)**
 
 - US-24 **(new)**: As a user, after I share, I see one question, "Best groan?", with three of my cards to choose from. One tap records my pick and takes me home.
@@ -224,6 +232,8 @@ On a small phone (667px high) the carousel shrinks first and the buttons stay. T
 **4 Share link** (US-9). Shown after "Share" in 3c only. On the lucky path it is skipped: the share sheet opens straight away. A read-only input (`--tissue`) shows the link. Primary button "Share to WhatsApp". Secondary button "Copy link". Text links "More apps" and "Save images". No tickbox, no review wording, no delete here.
 
 **4b Best groan** (US-24, US-25). Appears when the user comes back from the share sheet, on the lucky path and the edit path alike, and whether or not the message was sent (the OS doesn't say). Paper screen, nothing else on it. Title "Best groan?" in the display font (`--text-headline`). Three of the recap's pun cards in a row as 9:16 thumbnails, the three best by the engine's own order. No primary button: a tap on a card is the answer, and it goes straight to Home (1a, with the new recap in "Your wraps" once that exists). A text link "None" sits below, centred. Back, swipe away and doing nothing are all a skip. It shows once per recap. No explanation, no thanks message, no toast.
+
+**1a, with wraps** (US-28, US-29, US-30). Once the phone has made a wrap, Home gets a "Your wraps" section under the buttons, in `--text-label`. One input style row per wrap (`--tissue`, 52px): the chat name on the left, the date in `--text-note` on the right. A tap opens screen 4 for that wrap. Swipe left reveals a `--port` trash-2 action that deletes it. With no wraps the section doesn't appear at all, so the first-open screen is unchanged. The list is read from the phone, and no screen explains that.
 
 **5 Settings** (US-18). Paper screen, header with back arrow and "Settings". A short list of input style rows (`--tissue`, 52px): "Delete my recaps" with a Lucide `trash-2`, and "Time zone" (TBC, only if the Night Owl needs an override). Nothing about privacy. Deleting asks for no extra wording from us (the OS confirmation, if any, is not ours). Delete lives here only, and is not mentioned on screens 3 or 4.
 
@@ -340,6 +350,8 @@ Decision for the team: is video in or out of today's MVP? The earlier draft reco
 - **Link checks:** the link opens in WhatsApp's in-app browser, Safari and Chrome on a phone that has never seen Pundora. The id can't be guessed or listed. Deleting a recap kills the link immediately. An expired link shows a friendly page. The page isn't indexed by search engines.
 - **Export checks:** card dimensions are 1080 x 1920, safe zones respected, alt text present, six cards per recap.
 - **Brand checks:** no hard-coded colours, fonts or radii in the app or the viewer page, only the token names. Text on each brand colour meets the contrast pairs in `brand.json` (and none of its "never" pairs). One primary button per screen, buttons at least 48px, Shrikhand never under 24px or past four lines, puns at 12 words or fewer, no two cards in a row in the same main colour, one cut-out per card, no black, shadows or gradients. Copy has no exclamation marks, emoji or dashes mid-sentence. Cards built from the brand match the sample cards. Reduced motion shows everything at once.
+- **Multiple wraps checks (new):** three wraps from three chats, plus the same chat twice, give four rows, newest first. Each row reopens its own link. Deleting one kills only its link. "Delete my recaps" kills all of them. Killing and relaunching the app keeps the list. An empty list shows no section.
+- **Live test rig (new):** the real app runs on an Android emulator on the laptop, talking to a local or preview Worker, so one person can use it end to end as a user: share a fake WhatsApp export into the app, set dials, pull the cracker, tap lucky, see the share sheet, open the link in the emulator's browser, answer "Best groan?", and see the wrap in "Your wraps". Fixture exports are fake and live in the repo. Real chats never do. The rig needs a mock engine (section 4) so it works with no model key, and a switch to use the real engine when the key is set. Three levels: tap through the canvas, run prompt v0.1 by hand on a chat, then the real app on the emulator.
 - **Feedback loop checks (new):** "Best groan?" shows once per recap after the share sheet, on both paths, and never blocks Home. A skip, a back and a timeout all write the same "skipped" record. Every record carries the prompt version and no raw chat text. The passive signals (regenerate, remove, reorder, persona hidden or swapped, lucky or edit, dials changed, share opened, failures) are written whether or not the user taps. Records survive a recap's deletion only as counts with no card text.
 - **Evaluations, two sets, plus feedback:**
   1. **Story making (Nic):** does the breakdown turn different kinds of WhatsApp chat (housing, school, work, family and so on) into good stories? Needs fake fixture chats per chat type.
@@ -368,6 +380,7 @@ What still holds, all of it invisible to the user:
 - **Viewer privacy:** no viewer accounts. Any viewer analytics are counts only.
 - Music rights and a disclosure that any voice is AI generated (stretch).
 
+- **Wrap list:** the list of wraps, with each link and its delete token, lives on the phone only. Losing the phone or reinstalling loses the list and the ability to delete, though links still expire after N days (TBC). That is accepted for v1.
 - **Feedback records:** the Worker keeps one record per recap in a Pundora-owned bucket, apart from the recap. It holds the published card text, the scores, the dials, the prompt version, the chat type and the signals, and never the raw chat. Deleting a recap strips the card text from its record and keeps only counts. No viewer or user identifiers beyond a random install id (TBC) so repeat taps from one phone aren't double counted.
 
 Accepted risks, for the record: the recap quotes people in the chat and can label one with an archetype, and the lucky path publishes without anyone checking. The team has chosen to carry that. If it causes harm after launch, the first levers are the persona card default and the no-go gate.
@@ -380,6 +393,13 @@ Accepted risks, for the record: the recap quotes people in the chat and can labe
 - Share rate (links created per recap made), the split between "I'm feeling lucky" and "Review and edit", and how many viewers tap through to the app.
 
 ## 13. Open questions
+
+**Many wraps (team)**
+
+- **Reinstall or new phone:** the list and delete tokens are lost. Accept for v1, or add an optional backup later?
+- **Same chat, twice:** keep both rows (current rule), or collapse a repeat under one row?
+- **Several chats in one wrap, and "since your last wrap":** left for later (US-31).
+- **How many rows:** show all, or the latest ten with "More"?
 
 **Feedback loop (team)**
 
