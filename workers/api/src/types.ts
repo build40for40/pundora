@@ -44,13 +44,17 @@ export type CardColour = "baize" | "custard" | "violet" | "port" | "paper";
 
 export interface Card {
   id: string;
-  kind: "cover" | "pun" | "persona" | "share";
+  kind: "cover" | "pun" | "persona" | "share" | "story" | "toast" | "poem";
   colour: CardColour;
   image?: string;
   kicker?: string;
   title?: string;
   number?: string;
   label?: string;
+  body?: string;
+  people?: string[];
+  verses?: string[];
+  toasts?: { title: string; body: string }[];
   setup?: string;
   punchline?: string;
   reveal?: { a: string; b: string };

@@ -76,6 +76,13 @@ class RecapCard {
   String? get number => json['number'] as String?;
   String? get label => json['label'] as String?;
   String? get punchline => json['punchline'] as String?;
+  String get body => json['body'] as String? ?? '';
+  List<String> get people =>
+      ((json['people'] as List?) ?? const []).cast<String>();
+  List<String> get verses =>
+      ((json['verses'] as List?) ?? const []).cast<String>();
+  List<Map<String, dynamic>> get toasts =>
+      ((json['toasts'] as List?) ?? const []).cast<Map<String, dynamic>>();
   String get alt => json['alt'] as String? ?? '';
   Map<String, dynamic>? get quote => json['quote'] as Map<String, dynamic>?;
   Map<String, dynamic>? get persona => json['persona'] as Map<String, dynamic>?;

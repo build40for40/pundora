@@ -1,3 +1,4 @@
+import { MUSIC_AUDIO, MUSIC_SCRIPT, musicButton } from "../wrap-music.ts";
 import {
   escapeHtml,
   renderBusiestHourSvg,
@@ -1560,12 +1561,14 @@ export function renderWrappedHtml(
     `<button id="btn-next" type="button" class="pill-btn pill-btn-icon" aria-label="Next card"${cards.length <= 1 ? " disabled" : ""}>&#8594;</button>`,
     `</div>`,
     `<div class="share-controls">`,
+    musicButton("pill-btn"),
     `<button id="btn-share" type="button" class="pill-btn pill-btn-primary">Share story</button>`,
     `</div>`,
     `</footer>`,
     `<div id="logo-templates" hidden>${logoTemplatesHtml}</div>`,
     `</main>`,
-    `<script>${script}</script>`,
+    MUSIC_AUDIO,
+    `<script>${script}${MUSIC_SCRIPT}</script>`,
     `</body>`,
     `</html>`,
   ].join("");

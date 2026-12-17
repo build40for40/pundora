@@ -78,7 +78,7 @@ export async function handleWraps(
   }
 
   // The viewer's own pictures, logos and fonts, so the page needs nothing from outside.
-  const asset = /^\/viewer\/((?:img|fonts)\/[\w.-]+)$/.exec(rel);
+  const asset = /^\/viewer\/((?:img|fonts|audio)\/[\w.-]+)$/.exec(rel);
   if (asset) {
     if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { Allow: "GET" });
     if (!env.ASSETS) return json({ error: "not_found" }, 404);
