@@ -30,6 +30,6 @@ const CANNED: PunResponse[] = [
 ];
 
 export function mockPun(request: PunRequest, seed = 0): PunResponse {
-  const index = (request.text.length + request.chilli + seed) % CANNED.length;
+  const index = (request.chilli + seed) % CANNED.length;
   return CANNED[index]!;
 }
