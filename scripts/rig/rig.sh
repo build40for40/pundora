@@ -153,6 +153,10 @@ stop_all() {
       pid="$(cat "$STATE/$f.pid")"; kill "$pid" 2>/dev/null && echo "stopped $f ($pid)"; rm -f "$STATE/$f.pid"
     fi
   done
+  # wrangler leaves its workerd child listening: stop that one too, but only if it is this repo's.
+  for pid in $(lsof -nP -tiTCP:"$PORT" -sTCP:LISTEN 2>/dev/null); do
+    if ps -o command= -p "$pid" | grep -q "$ROOT"; then kill "$pid" 2>/dev/null && echo "stopped the Worker's workerd ($pid)"; fi
+  done
 }
 
 case "${1:-up}" in
