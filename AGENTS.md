@@ -2,30 +2,55 @@
 
 Day 34 of 40 for 40, built live on Twitch on Thursday 17 December 2026, a guest day with Nic, author of The Equity Estate. The problem is "Life needs more terrible puns". Work is tracked on the Superthread `day34` board, and the brief is the "Day 34 - plan & brief" page.
 
-- **Form factor:** TBC. Ideas on the table: a Chrome extension, an email or meeting-notes plug-in, a WhatsApp or Slack "wrapped" recap, a web page.
-- **Live at:** https://build40for40.com/pundora/.
+- **Form factor:** most likely a phone app (Flutter, iOS and Android), fed through the share sheet. The repo is scaffolded for that: a Flutter app plus the Cloudflare Worker it talks to. Setup, commands and getting builds onto phones are in `README.md`.
+- **Live at:** https://build40for40.com/pundora/ (landing page) and https://build40for40.com/pundora/api/v1 (API).
+- **App ID:** `com.build40for40.pundora` on both platforms, a placeholder until store submission.
 - **Licence:** MIT (`LICENSE`).
 
 Shared 40 for 40 context, services and rules live in `../AGENTS.md`.
 
 ## Layout
 
-A pnpm workspace, so the day can add artifacts without restructuring.
+A pnpm workspace with three artifacts:
 
-- `apps/landing`: the landing page. Plain HTML in `public/pundora/`, served as static assets by a Cloudflare Worker named `pundora`. The folder is named after the URL path so the files match it.
-- `apps/`, `workers/` and `packages/`: where the day's other apps, Workers and shared code go.
+- `apps/landing`: the landing page. Plain HTML in `public/pundora/`, served as static assets by a Cloudflare Worker named `pundora` at build40for40.com/pundora/. The folder is named after the URL path so the files match it.
+- `apps/mobile`: the Flutter app for iOS and Android. Run Flutter commands from there. It's still the starter's one screen, which asks the API for a greeting, plus a test panel that moves the app's clock.
+- `workers/api`: the API Worker `pundora-api`, served at build40for40.com/pundora/api and `/pundora/api/*`. Run its scripts from there with pnpm.
+- `scripts/android-keystore.sh`: makes the Android release keystore and sets its repo secrets.
+- `packages/`: where shared code goes, when there is some.
 
-`pnpm-workspace.yaml` lists the packages, the only lockfile is the root `pnpm-lock.yaml`, and the pnpm version is pinned in the root `package.json`. Run `pnpm install` from the root and `pnpm --filter <package> add <dep>` to add a dependency. Never npm or yarn, and never a `package-lock.json`. A new dependency with an install script needs an entry under `allowBuilds` in `pnpm-workspace.yaml`.
+`pnpm-workspace.yaml` lists the packages (`apps/*`, `packages/*`, `workers/*`), the only lockfile is the root `pnpm-lock.yaml`, and the pnpm version is pinned in the root `package.json`. Run `pnpm install` from the root and `pnpm --filter <package> add <dep>` to add a dependency. Never npm or yarn, and never a `package-lock.json`. A new dependency with an install script needs an entry under `allowBuilds` in `pnpm-workspace.yaml`. Flutter is pinned in `apps/mobile/pubspec.yaml`.
 
 ## Commands
 
+From the root:
+
 - `pnpm dev`: the landing page at http://localhost:8787/pundora/.
-- `pnpm run deploy`: deploy the landing page as the `40for40` wrangler profile. CI does this on every push to `main`.
-- Run wrangler as `pnpm --filter landing wrangler <args>`, never `npx wrangler`.
+- `pnpm dev:api`: the API Worker at http://localhost:8787/pundora/api/v1 (needs `workers/api/.dev.vars`). It shares port 8787 with the landing page, so run one at a time.
+- `pnpm test:api` and `pnpm typecheck:api`: the Worker's tests and typecheck.
+- `pnpm run deploy`: deploy the landing page by hand as the `40for40` wrangler profile. CI normally does it.
+
+In `apps/mobile`: `flutter run`, `flutter test`, `flutter analyze` and `dart format .` (CI fails on unformatted code).
+
+In `workers/api`: `pnpm types` regenerates `worker-configuration.d.ts` after a change to `wrangler.jsonc`.
+
+Run wrangler as `pnpm --filter <package> wrangler <args>` (or `pnpm wrangler <args>` inside a package), never `npx wrangler`.
 
 ## CI and CD
 
-`.github/workflows/ci.yml` runs on every PR and every push to `main`. PRs get a preview link in a comment once the Worker exists, which is after the first deploy. Pushes to `main` deploy the landing page. Deploys use the `CLOUDFLARE_API_TOKEN` organisation secret.
+`.github/workflows/ci.yml` runs on every PR and every push to `main`, and its `changes` job works out what changed.
+
+- **Always:** a wrangler dry run of the landing page, then a preview of it. PRs get the preview link in a comment. Only the landing page gets a preview, so API calls fail on preview links.
+- **When `apps/mobile/` changes:** format check, analyze and tests, then an Android debug build and an iOS build without codesigning.
+- **When `workers/api/` or the root pnpm files change:** the Worker's typecheck and tests.
+- **On a push to `main`:** one `deploy` job, which never runs if any job failed. It deploys `workers/api` first, only when it changed, then the landing page last, so the page never calls a route that isn't live yet.
+- **`check`:** the last job, always runs and fails if any other job failed or was cancelled. It's the one check `main` requires, so jobs skipped by the path filter never block a PR.
+
+Deploys use the `CLOUDFLARE_API_TOKEN` organisation secret. `ANTHROPIC_API_KEY`, also an organisation secret, travels through CI to the API Worker as a Worker secret; if it isn't set, the Worker keeps whatever value it already has.
+
+`app-build.yml` runs on merges to `main` that touch `apps/mobile/` and publishes the Android release (see "How this repo works").
+
+Changes reach `main` through PRs with auto-merge (`gh pr merge --auto --squash`): direct pushes are rejected until `check` has passed.
 
 ## The problem
 
@@ -37,6 +62,25 @@ There's no submission on the site for this one: it came out of the guest session
 
 Pundora, an AI pun engine. Short text goes in, puns come out, tuned to the context and to a chilli level for how spicy they get. The name is the Pandora's box joke: puns are shameful, and the tech lets them out at scale.
 
+You export a transcript from wherever it lives (a WhatsApp chat through its Export chat and share button, a Slack thread, Granola meeting notes, an email chain) and share it into Pundora. It comes back as a Spotify Wrapped style story, like an Instagram story: punny takeaways, data, infographics and the funniest moments. Each story can be shared back to the group it came from, over WhatsApp, email or text, as a link.
+
+1. **MVP:** one short paragraph in, one pun out. Evals run a set of inputs through it and score the output, so the prompt can be tuned against them.
+2. **Breakdown:** split and chunk a long input into stories or takeaways.
+3. **Pun engine over the stories:** each story becomes a pun.
+4. **Visuals:** each story also becomes a few images, short clips or infographic cards.
+5. **Share back:** a link to the stories, sent back to the group it came from.
+
+## How this repo works
+
+- **Keys stay on the server.** Model and API keys are Worker secrets (`.dev.vars` locally, Cloudflare secrets in production). Nothing secret ships in the app.
+- **One API base.** Every route lives under `/pundora/api/v1`. The app reads its base from `lib/config.dart`, which defaults to production and takes `--dart-define=API_BASE=...` for local dev.
+- **Tests never reach the network.** The app's tests swap in `http`'s `MockClient`; the Worker's run in the Workers runtime through `@cloudflare/vitest-plugin`. App tests sit in `apps/mobile/test/`, mirroring `lib/`; Worker tests sit next to their source as `*.test.ts`.
+- **CI deploys both Workers.** Merging to `main` runs the `deploy` job in `.github/workflows/ci.yml`, on the shared `build40for40/actions`: the API first, then the landing page.
+- **The app's time comes from `lib/clock.dart`.** Never call `DateTime.now()` directly: the test panel (the bug icon, `lib/debug_panel.dart`) moves the clock ahead so timed things can be tried without waiting, and alarms booked with the phone go in at `clock.onPhone(...)`. `--dart-define=TEST_PANEL=false` leaves the panel out.
+- **Merges release the Android app.** `app-build.yml` publishes signed APKs as a GitHub Release once `scripts/android-keystore.sh` has set the `ANDROID_KEYSTORE_*` secrets; until then it keeps debug signed builds as workflow artifacts.
+- **App ID:** `com.build40for40.pundora` on both platforms is a placeholder. Confirm it before any store submission.
+- **Real hardware is checked on a phone.** Anything using the share sheet, mic, camera or background work can only be proven on a device, so say in the PR what was tried on which phone. Phone screenshots that show someone's account never get committed.
+
 ## Decided
 
 Don't record architecture, design or tech choices here until the team has made them.
@@ -45,7 +89,7 @@ Don't record architecture, design or tech choices here until the team has made t
 
 **Why it matters:** humour pulls you out of tunnel vision and gives you perspective, and that shift helps things stick. Puns are the "lowest" form of humour, which makes them achievable, and they're meant to be terrible.
 
-**MVP, the "minimal viable pun":** up to a paragraph of text in, puns out. If the prompt works, it may need no evals or fine-tuning.
+**MVP, the "minimal viable pun":** up to a paragraph of text in, puns out. If the prompt works, it may need no fine-tuning, but evals check it across inputs.
 
 **The pipeline, beyond the MVP:**
 
@@ -64,8 +108,7 @@ Don't record architecture, design or tech choices here until the team has made t
 
 **Open questions:**
 
-- Form factor, still to be drawn.
-- WhatsApp recap or meeting notes as the first use case.
+- Form factor: a phone app is the likely pick, not yet final.
 - How much context a pun needs, and where it comes from.
 
 **Next steps:** test the prompt by hand on a WhatsApp chat at three chilli levels, research puns further, and pick the use case.
