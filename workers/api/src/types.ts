@@ -28,7 +28,7 @@ export interface ApiEnv {
 export const MAX_TEXT_LENGTH = 1000;
 export const MAX_CONTEXT_LENGTH = 300;
 export const DEFAULT_CHILLI: ChilliLevel = 1;
-export const DEFAULT_OPENAI_MODEL = "gpt-6.3-astra";
+export const DEFAULT_OPENAI_MODEL = "gpt-6.2-sol";
 export const DEFAULT_ANTHROPIC_MODEL = DEFAULT_OPENAI_MODEL;
 
 export interface Dials {

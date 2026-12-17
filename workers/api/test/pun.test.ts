@@ -212,7 +212,7 @@ describe("POST /pundora/api/v1/pun", () => {
           context: "Engineering standup",
         },
       }),
-      { OPENAI_API_KEY: "sk-openai-mock", OPENAI_MODEL: "gpt-6.3-astra" },
+      { OPENAI_API_KEY: "sk-openai-mock", OPENAI_MODEL: "gpt-6.2-sol" },
       { fetchImpl: mockFetch }
     );
 
@@ -225,7 +225,7 @@ describe("POST /pundora/api/v1/pun", () => {
       model: string;
       messages: Array<{ role: string; content: string }>;
     };
-    expect(sentPayload.model).toBe("gpt-6.3-astra");
+    expect(sentPayload.model).toBe("gpt-6.2-sol");
     expect(sentPayload.messages[0]?.role).toBe("system");
     expect(sentPayload.messages[0]?.content.startsWith(PUN_CORE_V03)).toBe(true);
     expect(sentPayload.messages[1]?.role).toBe("user");
