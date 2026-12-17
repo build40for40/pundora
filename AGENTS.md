@@ -86,6 +86,7 @@ Puns are the seasoning, one or two a story. `docs/prd.md` and `docs/architecture
 
 ## Decided
 
+- **One pun prompt for both apps:** `workers/api/src/prompt-v03.ts` (v0.3 of Nic's prompt). `PUN_CORE_V03` is the shared part, used by Wrapsody here and by Pundora in `build40for40/day34`. Change how puns are written there and nowhere else, and bump the version. It isn't wired into an endpoint yet.
 - **Module architecture & integration seams:** see [docs/architecture.md](docs/architecture.md) for the three-module split (Card 616 upstream story-finding pipeline, Card 614 pun engine, Card 615 wrapped endpoint & 9:16 story renderer) and the exact JSON contracts between them.
 
 ## From the brief and plan
