@@ -286,6 +286,8 @@
         </div>
       </div>
       <div class="toolbar">
+        <input id="graderName" type="text" placeholder="Your name (e.g. ben)" style="width:140px;margin-top:0;padding:6px 9px" title="Saves to human-grades-<name>.json" />
+        <select id="runSelect" title="Select eval run"></select>
         <select id="filterSelect">
           <option value="all">All cases</option>
           <option value="ungraded">Ungraded only</option>
@@ -295,9 +297,14 @@
           <option value="meeting-notes">Meeting notes</option>
           <option value="email">Email</option>
         </select>
-        <button id="blindToggle" class="active">🙈 Blind Mode: ON</button>
+        <label style="font-size:13px;border-radius:8px;border:1px solid var(--border);background:var(--surface);padding:7px 10px;cursor:pointer">
+          📂 Load JSON
+          <input id="fileInput" type="file" accept=".json,application/json" style="display:none" />
+        </label>
+        <button id="blindToggle" class="active">🙈 Blind: ON</button>
         <button id="summaryToggle">📊 Summary</button>
-        <button id="copyFeedback" class="primary">📋 Copy Feedback for Agent</button>
+        <button id="downloadJson">⬇ JSON</button>
+        <button id="copyFeedback" class="primary">📋 Copy Feedback</button>
       </div>
     </header>
 
@@ -371,7 +378,8 @@
     ];
 
     let report = null;
-    let store = { updatedAt: "", runId: "", promptVersion: "", grades: {} };
+    let store = { grader: "default", updatedAt: "", runId: "", promptVersion: "", grades: {} };
+    let selectedRun = "";
     let filtered = [];
     let currentIndex = 0;
     let blindMode = true;
@@ -597,6 +605,7 @@
       draft.notes = document.getElementById("notesInput").value;
       draft.suggestedPun = document.getElementById("suggestedInput").value;
 
+      store.grader = (document.getElementById("graderName").value || "").trim() || "default";
       store.runId = report.runId;
       store.promptVersion = report.promptVersion;
       store.grades[item.id] = {
@@ -608,12 +617,13 @@
       };
 
       try {
-        await fetch("/api/grades", {
+        const res = await fetch("/api/grades", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify(store),
         });
-        toast(`Saved grade for ${item.id}`);
+        const data = await res.json();
+        toast(`Saved ${item.id} → ${data.savedTo || "disk"}`);
       } catch {
         toast("Saved in browser memory");
       }
@@ -661,7 +671,7 @@
     document.getElementById("blindToggle").addEventListener("click", (e) => {
       blindMode = !blindMode;
       e.target.classList.toggle("active", blindMode);
-      e.target.textContent = blindMode ? "🙈 Blind Mode: ON" : "👁️ Blind Mode: OFF";
+      e.target.textContent = blindMode ? "🙈 Blind: ON" : "👁️ Blind: OFF";
       revealCurrentJudge = !blindMode;
       render();
     });
@@ -672,15 +682,56 @@
       render();
     });
 
+    document.getElementById("downloadJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const name = (store.grader && store.grader !== "default") ? `human-grades-${store.grader}.json` : "human-grades.json";
+      a.href = url;
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast(`Downloaded ${name}`);
+    });
+
     document.getElementById("copyFeedback").addEventListener("click", async () => {
       try {
-        const res = await fetch("/api/export-feedback");
+        const grader = encodeURIComponent((document.getElementById("graderName").value || "").trim());
+        const run = encodeURIComponent(selectedRun);
+        const res = await fetch(`/api/export-feedback?run=${run}&grader=${grader}`);
         const md = await res.text();
         await navigator.clipboard.writeText(md);
         toast("Copied feedback markdown to clipboard!");
       } catch {
         toast("Could not copy feedback");
       }
+    });
+
+    document.getElementById("fileInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!Array.isArray(parsed.results)) throw new Error("Missing results[]");
+        report = parsed;
+        filtered = [...report.results];
+        currentIndex = 0;
+        loadDraftForCurrent();
+        render();
+        toast(`Loaded ${parsed.results.length} cases from ${file.name}`);
+      } catch (err) {
+        toast(`Invalid JSON: ${err.message}`);
+      }
+    });
+
+    document.getElementById("runSelect").addEventListener("change", (e) => {
+      selectedRun = e.target.value;
+      init();
+    });
+
+    document.getElementById("graderName").addEventListener("change", (e) => {
+      localStorage.setItem("pundora_grader_name", e.target.value.trim());
+      init();
     });
 
     document.addEventListener("keydown", (e) => {
@@ -690,16 +741,32 @@
     });
 
     async function init() {
-      const res = await fetch("/api/eval-data");
+      const savedName = localStorage.getItem("pundora_grader_name") || "";
+      const nameInput = document.getElementById("graderName");
+      if (!nameInput.value && savedName) nameInput.value = savedName;
+
+      const grader = encodeURIComponent(nameInput.value.trim());
+      const runParam = selectedRun ? `&run=${encodeURIComponent(selectedRun)}` : "";
+      const res = await fetch(`/api/eval-data?grader=${grader}${runParam}`);
       const data = await res.json();
       report = data.report;
+      selectedRun = data.selectedRun || "";
       if (data.grades) store = data.grades;
+
+      const runSelect = document.getElementById("runSelect");
+      if (Array.isArray(data.availableRuns) && data.availableRuns.length > 0) {
+        runSelect.innerHTML = data.availableRuns
+          .map((r) => `<option value="${escapeHtml(r.id)}" ${r.id === selectedRun ? "selected" : ""}>${escapeHtml(r.label)}</option>`)
+          .join("");
+      }
+
       if (!report) {
         document.getElementById("punText").textContent =
           "No eval results found yet. Run `pnpm eval` (or `pnpm eval -- --mock`) first.";
         return;
       }
       filtered = [...report.results];
+      currentIndex = 0;
       loadDraftForCurrent();
       render();
     }
