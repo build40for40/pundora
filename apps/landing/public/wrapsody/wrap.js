@@ -1,0 +1,225 @@
+// Wrap your own chat, on the web: the same /generate and /publish the app uses.
+// The file is read here in the browser, a WhatsApp .zip included, and only its text is sent.
+
+// The API answers on build40for40.com. Anywhere else (a preview link, localhost) calls it across
+// origins, which its CORS allows. ?api=http://localhost:8787/pundora/api/v1 points at a local Worker.
+const API = new URLSearchParams(location.search).get("api")
+  || (location.hostname === "build40for40.com" ? "/pundora/api/v1" : "https://build40for40.com/pundora/api/v1");
+
+// The app's presets (apps/mobile/lib/models.dart), in the same order.
+const PRESETS = [
+  ["Mild", { appetite: 1, cheek: 0, innuendo: 0, groan: 1, reach: 1 }],
+  ["Medium", { appetite: 2, cheek: 1, innuendo: 0, groan: 2, reach: 2 }],
+  ["Hot", { appetite: 3, cheek: 2, innuendo: 1, groan: 3, reach: 3 }],
+  ["Extra hot", { appetite: 4, cheek: 3, innuendo: 2, groan: 3, reach: 4 }],
+];
+// A zip can be any size: only the chat inside it is read. A bare text file is read whole.
+const MAX_TEXT_BYTES = 20 * 1024 * 1024;
+const MAX_CHAT_BYTES = 20 * 1024 * 1024; // workers/api/src/recap/ingest.ts MAX_EXPORT_BYTES
+const TEXT = /\.(txt|md|markdown)$/i;
+
+class Oops extends Error {}
+
+/**
+ * The entries of a zip, read from its central directory. Each has a name and a read() for its bytes.
+ * Works on slices of the file, so an export with media, hundreds of MB of photos, only costs the chat's own bytes.
+ */
+async function unzip(file) {
+  const slice = async (from, to) => new Uint8Array(await file.slice(from, to).arrayBuffer());
+  const dv = (b) => new DataView(b.buffer, b.byteOffset, b.byteLength);
+  const tailFrom = Math.max(0, file.size - 22 - 65535);
+  const tail = await slice(tailFrom, file.size);
+  const t = dv(tail);
+  let end = -1;
+  for (let i = tail.length - 22; i >= 0; i--) {
+    if (t.getUint32(i, true) === 0x06054b50) { end = i; break; }
+  }
+  if (end < 0) throw new Oops("That zip won't open. Try exporting the chat again.");
+  const count = t.getUint16(end + 10, true);
+  const dirSize = t.getUint32(end + 12, true);
+  const dirFrom = t.getUint32(end + 16, true);
+  const dir = await slice(dirFrom, dirFrom + dirSize);
+  const v = dv(dir);
+  const out = [];
+  let at = 0;
+  for (let n = 0; n < count && at + 46 <= dir.length; n++) {
+    if (v.getUint32(at, true) !== 0x02014b50) break;
+    const method = v.getUint16(at + 10, true);
+    const size = v.getUint32(at + 20, true);
+    const nameLen = v.getUint16(at + 28, true);
+    const extraLen = v.getUint16(at + 30, true);
+    const commentLen = v.getUint16(at + 32, true);
+    const local = v.getUint32(at + 42, true);
+    const name = new TextDecoder().decode(dir.subarray(at + 46, at + 46 + nameLen));
+    at += 46 + nameLen + extraLen + commentLen;
+    out.push({
+      name,
+      async read() {
+        const h = dv(await slice(local, local + 30));
+        const start = local + 30 + h.getUint16(26, true) + h.getUint16(28, true);
+        const data = await slice(start, start + size);
+        if (method === 0) return data;
+        if (method !== 8) throw new Oops("That zip is packed in a way we can't open. Try the .txt inside it.");
+        if (typeof DecompressionStream === "undefined") throw new Oops("This browser can't open zips. Unzip it and pick the .txt inside.");
+        const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+        return new Uint8Array(await new Response(stream).arrayBuffer());
+      },
+    });
+  }
+  return out;
+}
+
+/** "WhatsApp Chat with Flat 4B.txt" to "Flat 4B", as the app does. */
+function friendlyName(file) {
+  const n = file.split("/").pop().replace(/\.(txt|md|markdown|zip)$/i, "").replace(/^WhatsApp Chat (with|-) /i, "").trim();
+  return n || "Your chat";
+}
+
+/** A file to { name, text }: a text file as it is, a zip as its text files, like the app's decodeExport. */
+async function readExport(file) {
+  const head = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+  const utf8 = (b) => new TextDecoder("utf-8").decode(b);
+  const isZip = /\.zip$/i.test(file.name) || (head[0] === 0x50 && head[1] === 0x4b);
+  if (!isZip) {
+    if (file.size > MAX_TEXT_BYTES) throw new Oops("That's a lot of chat. Try exporting a shorter one.");
+    return { name: friendlyName(file.name), text: utf8(new Uint8Array(await file.arrayBuffer())) };
+  }
+  const files = (await unzip(file)).filter((f) => !f.name.endsWith("/") && !f.name.includes("__MACOSX") && TEXT.test(f.name));
+  if (!files.length) throw new Oops("There's no chat in that zip. Look for the .txt WhatsApp made.");
+  // An iPhone export names the chat _chat.txt, so the zip's own name is the group's.
+  if (files.length === 1) {
+    const inner = friendlyName(files[0].name);
+    return { name: inner === "_chat" ? friendlyName(file.name) : inner, text: utf8(await files[0].read()) };
+  }
+  files.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  const parts = [];
+  for (const f of files) parts.push(`# ${friendlyName(f.name)}\n\n${utf8(await f.read())}`);
+  return { name: friendlyName(file.name), text: parts.join("\n\n") };
+}
+
+async function call(path, init) {
+  let res;
+  try {
+    res = await fetch(`${API}${path}`, init);
+  } catch {
+    throw new Oops("We couldn't reach the wrapping room. Check your connection and try again.");
+  }
+  const json = await res.json().catch(() => ({}));
+  if (res.ok) return json;
+  if (json.code === "empty") throw new Oops("That one's empty.");
+  if (json.code === "too_short") throw new Oops("Not enough to work with. Try a busier chat.");
+  if (json.code === "too_long" || json.error === "too_large") throw new Oops("That's a lot of chat. Try exporting a shorter one.");
+  if (json.error === "unreadable_export") throw new Oops("We couldn't read that one. Try exporting the chat again.");
+  throw new Oops("That one came undone. Try wrapping it again.");
+}
+
+const post = (path, body) => call(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * The story engine, as the app runs it (apps/mobile/lib/api.dart): start a recap job with the chat's text,
+ * ask how it's getting on every two seconds, then take its cards. onStage hears the engine's stage names.
+ */
+async function recap(chat, dials, onStage) {
+  const form = new FormData();
+  form.append("group_name", chat.name);
+  form.append("dials", JSON.stringify(dials));
+  form.append("file", new Blob([chat.text], { type: "text/plain" }), "chat.txt");
+  const { id } = await call("/recap", { method: "POST", body: form });
+  if (typeof id !== "string") throw new Oops("That one came undone. Try wrapping it again.");
+  const giveUp = Date.now() + 12 * 60 * 1000;
+  for (;;) {
+    const b = await call(`/recap/${id}`);
+    if (b.status === "done") break;
+    if (b.status === "failed") throw new Oops("That one came undone. Try wrapping it again.");
+    if (b.stage) onStage(b.stage);
+    if (Date.now() > giveUp) throw new Oops("That took too long. Try wrapping it again.");
+    await wait(2000);
+  }
+  return call(`/recap/${id}/cards`);
+}
+
+if (typeof document !== "undefined") {
+  const $ = (id) => document.getElementById(id);
+  const form = $("wrapform"), input = $("file"), drop = $("drop"), go = $("go"), busy = $("busy"), oops = $("oops"), done = $("done");
+  let chosen = null, published = null;
+
+  const show = (msg) => { oops.textContent = msg; oops.hidden = !msg; };
+  const pick = (file) => {
+    show("");
+    if (!file) return;
+    chosen = file;
+    $("dropname").textContent = friendlyName(file.name);
+    $("drophint").textContent = "Got it. Pick another to swap.";
+    go.disabled = false;
+  };
+
+  // iPhone or Android steps, guessed from the phone and switchable.
+  const phone = document.querySelectorAll('input[name="phone"]');
+  const steps = (which) => {
+    $("steps-iphone").hidden = which !== "iphone";
+    $("steps-android").hidden = which !== "android";
+  };
+  if (/android/i.test(navigator.userAgent)) phone[1].checked = true;
+  for (const r of phone) r.addEventListener("change", () => steps(r.value));
+  steps(phone[1].checked ? "android" : "iphone");
+
+  input.addEventListener("change", () => pick(input.files[0]));
+  for (const t of ["dragenter", "dragover"]) drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); });
+  for (const t of ["dragleave", "drop"]) drop.addEventListener(t, () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); pick(e.dataTransfer.files[0]); });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!chosen) return;
+    const [preset, dials] = PRESETS[Number(form.elements.heat.value)] ?? PRESETS[1];
+    show("");
+    form.hidden = true;
+    busy.hidden = false;
+    try {
+      busy.textContent = "Reading your chat";
+      const chat = await readExport(chosen);
+      if (!chat.text.trim()) throw new Oops("That one's empty.");
+      if (new Blob([chat.text]).size > MAX_CHAT_BYTES) throw new Oops("That's a lot of chat. Try exporting a shorter one.");
+      // The app's three steps: reading, finding stories, putting it together.
+      const g = await recap(chat, dials, (stage) => {
+        busy.textContent = { finding_stories: "Finding the good bits", writing_puns: "Finding the good bits", composing: "Wrapping it up", checking: "Wrapping it up" }[stage] ?? "Reading your chat";
+      });
+      const p = await post("/publish", {
+        cards: g.cards, chatName: g.chatName, dials, preset, path: "lucky",
+        signals: { source: "web" }, promptVersion: g.promptVersion, engine: g.engine,
+      });
+      published = p;
+      $("link").textContent = p.url;
+      $("open").href = p.url;
+      $("wa").href = `https://wa.me/?text=${encodeURIComponent(`${g.chatName}, wrapped: ${p.url}`)}`;
+      busy.hidden = true;
+      done.hidden = false;
+      $("open").focus();
+    } catch (err) {
+      busy.hidden = true;
+      form.hidden = false;
+      show(err instanceof Oops ? err.message : "That one came undone. Try wrapping it again.");
+    }
+  });
+
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(published.url); $("copy").textContent = "Copied"; } catch { getSelection().selectAllChildren($("link")); }
+  };
+  $("again").onclick = () => {
+    done.hidden = true;
+    form.hidden = false;
+    form.reset();
+    chosen = published = null;
+    go.disabled = true;
+    $("copy").textContent = "Copy link";
+    $("dropname").textContent = "Pick your chat";
+    $("drophint").textContent = "Or drop it here. A WhatsApp .zip or .txt, or any text file.";
+  };
+  $("down").onclick = async () => {
+    const res = await fetch(`${API}/recaps/${published.id}`, { method: "DELETE", headers: { "x-delete-token": published.deleteToken } }).catch(() => null);
+    if (res?.ok) { $("again").onclick(); show("Taken down. That link now says it's gone."); }
+    else show("We couldn't take it down just now. Try again in a minute.");
+  };
+}
+
