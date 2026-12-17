@@ -22,7 +22,7 @@ A pnpm workspace with three artifacts:
 - `workers/api`: the API Worker `pundora-api`, served at build40for40.com/pundora/api and `/pundora/api/*`. Run its scripts from there with pnpm.
 - `scripts/android-keystore.sh`: makes the Android release keystore and sets its repo secrets.
 - `packages/`: where shared code goes, when there is some.
-- `docs/prd.md`: the product requirements (draft v0.14): pipeline, card fields, dials, archetypes, QA and open questions. Proposals in it are marked TBC until the team decides.
+- `docs/prd.md`: the product requirements (draft v0.15): pipeline, card fields, dials, archetypes, QA and open questions. Proposals in it are marked TBC until the team decides.
 - `docs/architecture.md`: the three-module architecture (Card 616 upstream pipeline, Card 614 pun engine, Card 615 wrapped endpoint & story renderer), Mermaid diagrams, and exact JSON integration seams.
 - `brand/`: the brand guidelines. `brand.json` is the source; `python3 brand/build.py` rebuilds `tokens.css`, `samples/` and `wrapsody-brand-guidelines.pdf` from it, so never edit those by hand. Then run `scripts/sync-viewer-assets.sh`, which copies the logos and pictures to the API Worker for shared stories. `logo/` has one SVG per background and `imagery/` the gift wrapped cut-outs. `pundora/` is the complete separate brand for Pundora: don't use it for Wrapsody.
 

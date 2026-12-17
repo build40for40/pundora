@@ -1,8 +1,6 @@
 # Pundora: product requirements
 
-> **Now called Wrapsody.** The day moved from a pun engine to the story of the group chat, with a pun now and then. Pundora is a stretch app of its own. `brand/brand.json` has the current name, words, logo files (`wrapsody-on-*.svg`) and pictures (`hands.webp` is now `unwrap.webp`), and wins where this file says otherwise. The rest is still to be updated by its owners.
-
-Status: v0.14, a working draft from Day 34. It is v0.10 (the brand integrated into the UX, sections 6 and 8) plus any text or Markdown file as an input, not just WhatsApp (US-34, US-35), plus no sign-in in v1 (US-32), plus several wraps on one phone (US-28 to US-31) and a live test rig (section 10), plus the feedback loop: one tap after sharing that feeds the evals (US-24 to US-27, screen 4b, sections 10 and 11). Anything marked **TBC** is waiting on a person or a decision. The team keeps the discussion copy and the swarm notes in its own tools, so this file is the part that belongs next to the code.
+Status: v0.15, a working draft from Day 34. It is v0.10 (the brand integrated into the UX, sections 6 and 8) plus photos and videos from an export worked into the recap (US-36 to US-39), plus any text or Markdown file as an input, not just WhatsApp (US-34, US-35), plus no sign-in in v1 (US-32), plus several wraps on one phone (US-28 to US-31) and a live test rig (section 10), plus the feedback loop: one tap after sharing that feeds the evals (US-24 to US-27, screen 4b, sections 10 and 11). Anything marked **TBC** is waiting on a person or a decision. The team keeps the discussion copy and the swarm notes in its own tools, so this file is the part that belongs next to the code.
 
 Owners: Lawrence (branding), Nic (story evals and pun logic), Ben (pun quality evals), Samira (PRD and build).
 
@@ -22,6 +20,7 @@ Links: Wireframes (Figma): https://www.figma.com/design/84zmpuR86amgKSVSOL0GUQ .
 - **The UX doesn't explain cards, privacy or safety.** No consent sheet, no warnings, no fine print, no confirmation tickboxes. The interface assumes the most lax privacy and safety stance.
 - **Apple-style UX.** The next step is always obvious from the buttons and the hierarchy. Little body text, no instructions.
 - **The persona card is included by default**, including on the lucky path.
+- **Photos and videos in an export can appear in the recap when they matter to a story** (US-36 to US-39). Only the few the recap uses leave the phone, as an image, never the video itself. No screen explains it. The shared link carries them, so the no-go gate and a vision check cover them (see section 11, TBC with the team).
 - **Any text or Markdown file works, not just WhatsApp.** The Worker parses WhatsApp when it recognises the format and otherwise reads the file as a document with no speakers (US-34, US-35). The app says "file" and "something" instead of "chat", and never asks the user what type it is.
 - **No sign-in, no OAuth in v1.** Nothing in the app needs an account. The share sheet, the export import and the viewer page all work without one, and the phone proves ownership with a delete token. Optional sign-in to back up the wraps list is a later feature (US-33), and Instagram posting (which would need OAuth) is out of v1.
 - **Many wraps on one phone.** Home keeps a "Your wraps" list of everything the phone has made, newest first, stored on the phone only. A repeat export of the same chat is just another wrap. No accounts, no merging, no server side library.
@@ -83,6 +82,7 @@ Each stage has a fixed input and output so people and agents can build them in p
 | Pun engine (prompt v0.1, Ben's quality bar) | Conversation plus the user's dials | Up to 5 `puns`, best first. Each has the hinge word and type, reading A and B with the words that support each, six scores (ambiguity, distinctiveness, snap, fit, freshness, strain), `drop_in`, `fold_in`, `groaner`, a one line explanation and `groan_intended`. Plus `best_pick` and a `declined` note. An empty `puns` array is a valid answer |
 | Card fields (proposed for v0.2, Nic to confirm) | Same, plus the Stats output | Per pun a `card` object, plus top level `cover` and `persona` blocks (below) |
 | Card check (Worker, invisible) | Engine JSON, parsed chat, Stats | Looks up each quote from its `message_id`, checks every number on the persona card against Stats, enforces length limits, drops any pun from a `closed` section and any that breaks a no-go rule, drops anything below the score bar. Silent: it never shows a message in the app |
+| Media pick (new) | Clean messages, the media filenames the export mentions | The few messages whose photo or video would help a story: each is a message id, a media type and a reason. Chosen from the text around the media (and, TBC, a look at the image). The Worker returns these ids, and the phone uploads only those files |
 | Card builder | Checked cards plus brand tokens | An ordered list of cards (section 7) |
 | Publish (new) | Cards | A stored recap, an unguessable link, a delete token for the sharer |
 | Viewer | Link | The recap as a web page |
@@ -173,6 +173,10 @@ Format: `US-n`, As a / I want / So that. Every story has an ID so wireframes and
 
 - US-32: As a user, I can use the whole app, from import to link to Your wraps, without signing in, creating an account or granting any permission beyond the share sheet. The viewer page needs none either.
 - US-34: As a user, I can share in any .txt or .md file, such as a Notion export, meeting notes or a doc, and get a wrap the same way as from a chat. The app does not ask what kind of file it is.
+- US-36: As a user, if my export includes photos and videos, the recap can use some of them where they matter to a story: a photo card for the pigeon everyone argued about, not 400 photos. I don't pick or tag anything. A chat exported without media still works exactly as before.
+- US-37: As a user, only the few photos the recap uses leave my phone. The app sends the text first, the Worker says which messages it wants, and the phone uploads only those images, resized. A video becomes one still frame made on the phone, and the video file never leaves it.
+- US-38: As a user, on the edit path I can remove or swap a photo like any other card (US-8). On the lucky path nothing changes: it is still one tap.
+- US-39: As a viewer, I see the photos in the recap as part of the cards, at the same quality on any phone. When a recap is deleted or expires, its photos go with it.
 - US-35: As a user, a file with no speakers still gets a full wrap: Breakdown splits it by headings or paragraphs, the stats are about the text (topics, words, longest section) and not about people, and the persona card is left out. No screen says why.
 - US-33 **(later, not in v1)**: As a user, I can optionally sign in (Sign in with Apple or Google, through the shared WorkOS AuthKit app) to back up my wraps list and delete tokens, so a new phone keeps them. Signing in is never required. If any third party sign in is offered on iOS, Sign in with Apple must be offered too.
 
@@ -293,6 +297,7 @@ The cards keep the Stories shape, so they read well on a phone and can still be 
 
 - **Order inside a card:** number, label, chart, pun, as the brand's layout rule says. The infographic zone is the chart (countable things like 51 bubbles, or plain bars) and the text zone is the pun and the note.
 - **Safe zones:** the PRD's working number is to keep key content out of roughly the top 250 px and bottom 340 px, where Instagram's own UI sits. The brand's number is only the top 64px and bottom 24px (at 360 x 640), apart from the logo and progress bar. The samples put the logo at the very top, inside Instagram's zone. Fine for the viewer page, a problem only if people post saved images. TBC: confirm with a real test post (section 13).
+- **Media cards (new, TBC with Lawrence):** a photo card is a story or pun card with the picture as the hero in place of a cut-out, the pun or caption in the display font over a `--port` or `--custard` block, and the source line as usual. The brand allows one cut-out per card, so a photo and a cut-out never share a card. Up to two photo cards per recap, and they count towards the six, not on top. A video appears as its still frame with a small play mark and no sound.
 - **Count: 6 cards per recap.** Cover, three story and pun cards, one persona archetype card, one share card. Basis: there's no reliable published average slide count, but a marketer survey reports viewership falling after four to six story pages, and exits cluster on the first and last frames. The brand guidelines say eight to twelve cards a story, so this is an open conflict (section 13).
 - **Lawrence's seven sample cards** (`brand/samples/`: noobs, gifs, Dave, night owls, thumbs, pub soon, summary) are the look to build to. They are data cards: a big number or time in the display font, a short caption, a pun line, and a cut-out picture (the night owls card is a 24 hour ring of bars around a barn owl: "11pm is when your chat wakes up. Owl be honest, you all need an early night."). The last one is the summary card, with a wide tile and four tiles in the palette plus a button, "Pull your own cracker". So the numbers on these cards come from the Stats step, and only the pun line comes from the model. TBC: seven samples against our six cards (we count the persona card, the samples have no persona card). Settle the final list with Lawrence.
 - **Fewer puns than cards:** the prompt returns at most 5 puns and sometimes none, so a quiet chat may not fill three pun cards. Working rule: never invent a pun to fill a card, and say nothing about it in the app. Data cards still work with no pun, so a quiet chat can lean on them.
@@ -354,6 +359,7 @@ Decision for the team: is video in or out of today's MVP? The earlier draft reco
 
 - **Traceability:** every story has at least one test, and every screen cites a story. Nothing is "done" with a gap.
 - **Functional:** each acceptance criterion becomes a test case.
+- **Media checks (new):** the fake export with media (a zip with a few images and a video) produces no photo card when no media helps a story, and at most two when it does. The first request carries only text. The upload carries only the picked images, resized, and never a video file. A deleted recap loses its photos at once. An export without media gives the same recap as before. A photo from a closed section or one that fails the vision gate never appears. Fixture photos are fake or licence free, never real people.
 - **Import checks:** real WhatsApp exports from iOS and Android, with and without media, in .txt and .zip form, plus a non-WhatsApp file, which must now come through as a document wrap, not an error.
 - **Lucky path checks (new):** one tap on "I'm feeling lucky" creates the link and opens the share sheet, with no other screen, sheet, tickbox or toast in between. The recap includes the persona card. The link opens on a second phone. If publishing fails, the sharer gets the same retry as US-5.
 - **Edit path checks (new):** "Review and edit" opens 3c, and every edit (regenerate, remove, reorder, change or hide persona, leave someone out) carries into the published recap.
@@ -389,6 +395,7 @@ What still holds, all of it invisible to the user:
 - **Delete and expiry:** the sharer can delete a recap from settings, and recaps expire after N days (TBC). Either way the link shows a plain "gone" page. The app doesn't announce this anywhere else.
 - **Not indexed:** recaps are never listed or indexed by search engines.
 - **Model provider:** TBC: confirm the provider's current retention and training terms.
+- **Photos in recaps (TBC, important):** a photo is more personal than a quote, and the link is public to anyone who has it. The Worker stores only the picked, resized images, under the recap's unguessable id, and deletes them with the recap. A vision gate drops photos with nudity, minors, documents and screenshots with personal data, and anything from a closed section, with no message in the app. Photos of the group's own faces are allowed under the lax stance. The first lever if this causes harm is a default of no photos.
 - **Viewer privacy:** no viewer accounts. Any viewer analytics are counts only.
 - Music rights and a disclosure that any voice is AI generated (stretch).
 
@@ -408,6 +415,8 @@ Accepted risks, for the record: the recap quotes people in the chat and can labe
 ## 13. Open questions
 
 **Other inputs (team)**
+
+- **Photos and videos:** does a vision model see the picked photos to judge fit and safety (better, costs more and sends the image to the provider), or is the pick text only? Does the viewer show photos by default or behind a tap? Is one video frame enough, or is a short loop wanted later? Do we cap at two photo cards?
 
 - **Notion and zips:** a Notion export is Markdown, or a zip of many .md files. Does the zip become one wrap with a section per page (current idea), or one wrap per file?
 - **Slack:** the export is JSON in a zip, so it is out of v1. Is a Slack parser worth a later day, or does Paste it in cover it?
