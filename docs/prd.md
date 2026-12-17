@@ -1,5 +1,7 @@
 # Pundora: product requirements
 
+> **Now called Wrapsody.** The day moved from a pun engine to the story of the group chat, with a pun now and then. Pundora is a stretch app of its own. `brand/brand.json` has the current name, words, logo files (`wrapsody-on-*.svg`) and pictures (`hands.webp` is now `unwrap.webp`), and wins where this file says otherwise. The rest is still to be updated by its owners.
+
 Status: v0.13, a working draft from Day 34. It is v0.10 (the brand integrated into the UX, sections 6 and 8) plus no sign-in in v1 (US-32), plus several wraps on one phone (US-28 to US-31) and a live test rig (section 10), plus the feedback loop: one tap after sharing that feeds the evals (US-24 to US-27, screen 4b, sections 10 and 11). Anything marked **TBC** is waiting on a person or a decision. The team keeps the discussion copy and the swarm notes in its own tools, so this file is the part that belongs next to the code.
 
 Owners: Lawrence (branding), Nic (story evals and pun logic), Ben (pun quality evals), Samira (PRD and build).

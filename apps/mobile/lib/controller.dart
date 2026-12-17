@@ -84,7 +84,7 @@ class AppController extends ChangeNotifier {
     return w;
   }
 
-  /// "Best groan?" shows once per recap.
+  /// "Best bit?" shows once per recap.
   bool takeBestGroan(String id) => _asked.add(id);
 
   Future<void> deleteWrap(WrapEntry w) async {

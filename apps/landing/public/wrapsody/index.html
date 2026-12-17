@@ -39,7 +39,7 @@
       img { display: block; max-width: 100%; height: auto; }
       p { text-wrap: pretty; }
       h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; }
-      h1 { font-size: clamp(2.9rem, 6.2vw, 6rem); }
+      h1 { font-size: min(10.8vw, 5rem); } /* the second half of the tagline fits on one line */
       h2 { font-size: clamp(2.25rem, 4.6vw, 4rem); }
       h3 { font-size: 1.75rem; }
       a { color: inherit; text-underline-offset: 3px; }
@@ -64,9 +64,9 @@
       .logo { width: min(100%, 300px); margin-left: -4px; }
       .words h1 { margin: 36px 0 18px; }
       .words .row { margin-top: 28px; }
-      .art { position: relative; min-height: 480px; background: var(--baize); overflow: hidden; container-type: size; }
+      .art { position: relative; aspect-ratio: 1; background: var(--baize); overflow: hidden; }
       /* He's behind the paper at the bottom and in front of it at the top, so he bursts out */
-      .burst { position: absolute; left: 50%; top: 50%; width: max(100cqw, 100cqh); aspect-ratio: 1; transform: translate(-50%, -50%); }
+      .burst { position: absolute; left: 50%; top: 50%; width: 100%; aspect-ratio: 1; transform: translate(-50%, -50%); }
       .burst img { position: absolute; left: 0; top: 0; width: 100%; }
       .burst .man { left: 11.5%; top: 8.5%; width: 77%; }
       .burst .front { clip-path: inset(0 0 52.6% 0); }
@@ -74,6 +74,9 @@
         .hero { grid-template-columns: 1fr 1fr; min-height: min(100svh, 900px); }
         .words { display: flex; flex-direction: column; padding-top: 48px; padding-bottom: 56px; }
         .logo { width: min(100%, 520px); }
+        h1 { font-size: min(4.8vw, 6rem); }
+        .art { aspect-ratio: auto; container-type: size; }
+        .burst { width: max(100cqw, 100cqh); }
         .words h1 { margin-top: auto; }
         .words .row { margin-bottom: auto; }
       }

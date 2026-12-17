@@ -2,7 +2,7 @@
   "name": "landing",
   "version": "0.0.0",
   "private": true,
-  "description": "The pundora landing page.",
+  "description": "The Wrapsody landing page.",
   "type": "module",
   "scripts": {
     "dev": "pnpm wrangler dev",

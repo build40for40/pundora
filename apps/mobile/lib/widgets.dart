@@ -221,6 +221,49 @@ class Header extends StatelessWidget {
   );
 }
 
+/// The laughing man bursting through wrapping paper: behind it at the bottom,
+/// in front of it at the top.
+class Burst extends StatelessWidget {
+  const Burst({super.key, required this.height});
+  final double height;
+  @override
+  Widget build(BuildContext context) => Container(
+    height: height,
+    decoration: const BoxDecoration(color: Brand.baize),
+    clipBehavior: Clip.hardEdge,
+    child: LayoutBuilder(
+      builder: (_, box) {
+        final side = box.maxWidth;
+        final man = Image.asset('assets/imagery/man.webp', width: side * 0.77);
+        return OverflowBox(
+          minWidth: side,
+          maxWidth: side,
+          minHeight: side,
+          maxHeight: side,
+          alignment: const Alignment(0, -0.6),
+          child: Stack(
+            children: [
+              Positioned(left: side * 0.115, top: side * 0.085, child: man),
+              Positioned.fill(child: Image.asset('assets/imagery/torn.webp')),
+              Positioned(
+                left: side * 0.115,
+                top: side * 0.085,
+                child: ClipRect(
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    heightFactor: 0.474,
+                    child: man,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
+}
+
 /// Screen 6: a Custard block with the ginger cut-out, a headline, one button.
 class ErrorPanel extends StatelessWidget {
   const ErrorPanel({
@@ -300,7 +343,7 @@ class _Canvas extends StatelessWidget {
             top: 0,
             left: 0,
             child: SvgPicture.asset(
-              'assets/logo/pundora-on-${Brand.logoFor[card.colour]}.svg',
+              'assets/logo/wrapsody-on-${Brand.logoFor[card.colour]}.svg',
               width: 96,
               excludeFromSemantics: true,
             ),
@@ -400,7 +443,7 @@ class _Canvas extends StatelessWidget {
             ],
             const SizedBox(height: Brand.space2),
             Center(
-              child: Text('build40for40.com/pundora', style: Brand.note(ink)),
+              child: Text('build40for40.com/wrapsody', style: Brand.note(ink)),
             ),
           ],
         );

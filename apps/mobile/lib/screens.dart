@@ -48,9 +48,9 @@ class HomeScreen extends StatelessWidget {
                   Row(
                     children: [
                       SvgPicture.asset(
-                        'assets/logo/pundora-on-white.svg',
+                        'assets/logo/wrapsody-on-white.svg',
                         width: 96,
-                        semanticsLabel: 'Pundora',
+                        semanticsLabel: 'Wrapsody',
                       ),
                       const Spacer(),
                       DebugButton(
@@ -82,32 +82,10 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: Brand.space4),
                   if (!picked) ...[
-                    Container(
-                      color: Brand.violet,
-                      height: 260,
-                      alignment: Alignment.bottomCenter,
-                      child: Stack(
-                        alignment: Alignment.bottomCenter,
-                        children: [
-                          Container(
-                            width: 200,
-                            height: 200,
-                            decoration: const BoxDecoration(
-                              color: Brand.custard,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          Image.asset(
-                            'assets/imagery/man.webp',
-                            height: 250,
-                            fit: BoxFit.contain,
-                          ),
-                        ],
-                      ),
-                    ),
+                    const Burst(height: 260),
                     const SizedBox(height: Brand.space4),
                     Text(
-                      'You said it. We made it punderful.',
+                      'You said it.\nWe wrapped it.',
                       style: Brand.headline(Brand.port),
                     ),
                     const SizedBox(height: Brand.space5),
@@ -150,7 +128,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                     const SizedBox(height: Brand.space5),
                     PrimaryButton(
-                      label: 'Pull the cracker',
+                      label: 'Unwrap it',
                       onPressed: () => _pull(context),
                     ),
                     Center(
@@ -412,8 +390,8 @@ class _GeneratingScreenState extends State<GeneratingScreen> {
     if (e != null) {
       return _page(
         ErrorPanel(
-          headline: 'That one was a dud. Try pulling it again.',
-          button: 'Pull again',
+          headline: 'That one came undone. Try wrapping it again.',
+          button: 'Wrap it again',
           onPressed: _run,
           onCancel: () => Navigator.of(context).pop(),
         ),
@@ -426,7 +404,7 @@ class _GeneratingScreenState extends State<GeneratingScreen> {
           children: [
             Expanded(
               child: Container(
-                color: Brand.custard,
+                color: Brand.violet,
                 width: double.infinity,
                 padding: const EdgeInsets.all(Brand.space5),
                 child: Column(
@@ -445,13 +423,13 @@ class _GeneratingScreenState extends State<GeneratingScreen> {
                             ),
                           ),
                           Image.asset(
-                            'assets/imagery/hands.webp',
+                            'assets/imagery/unwrap.webp',
                             fit: BoxFit.contain,
                           ),
                         ],
                       ),
                     ),
-                    Text('Finding the puns', style: Brand.pun(Brand.port)),
+                    Text('Finding the good bits', style: Brand.pun(Brand.port)),
                   ],
                 ),
               ),
@@ -581,8 +559,8 @@ class _PreviewScreenState extends State<PreviewScreen> {
     if (_failed) {
       return _page(
         ErrorPanel(
-          headline: 'That one was a dud. Try pulling it again.',
-          button: 'Pull again',
+          headline: 'That one came undone. Try wrapping it again.',
+          button: 'Wrap it again',
           onPressed: _lucky,
           onCancel: () => setState(() => _failed = false),
         ),
@@ -918,7 +896,7 @@ class _BestGroanScreenState extends State<BestGroanScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Best groan?', style: Brand.headline(Brand.port)),
+            Text('Best bit?', style: Brand.headline(Brand.port)),
             const SizedBox(height: Brand.space5),
             Row(
               children: [
