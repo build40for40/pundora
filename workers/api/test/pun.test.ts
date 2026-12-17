@@ -23,15 +23,16 @@ function makeRequest(
 }
 
 describe("pundora-api prompt", () => {
-  it("uses the single shared PUN_CORE_V03 prompt", () => {
+  it("uses the single shared PUN_CORE_V03 prompt with the 12-word cap", () => {
     const system = buildPunSystemPrompt();
     expect(PROMPT_VERSION).toBe(PROMPT_V03_VERSION);
     expect(system.startsWith(PUN_CORE_V03)).toBe(true);
     expect(system).toContain("One word, two meanings, two clues.");
+    expect(system).toContain("12 words or fewer");
     expect(system).toContain("Return ONLY valid JSON");
   });
 
-  it("includes chilli level, optional context, and input text in user prompt", () => {
+  it("includes chilli level, optional context, 12-word cap, and input text in user prompt", () => {
     const prompt = buildPunUserPrompt({
       text: "Jo spent all morning on her sourdough starter while we argued over shipping the release.",
       chilli: 2,
@@ -40,6 +41,7 @@ describe("pundora-api prompt", () => {
     expect(prompt).toContain("2 - Playful & Cheeky");
     expect(prompt).toContain("Work Slack with close teammates");
     expect(prompt).toContain("sourdough starter");
+    expect(prompt).toContain("12 words or fewer");
   });
 });
 
@@ -66,6 +68,17 @@ describe("parsePunJson", () => {
     expect(parsed.why).toContain("Prove");
   });
 
+  it("strips trailing commentary after a JSON object", () => {
+    const trailing =
+      JSON.stringify({
+        pun: "Give the release another night to prove itself.",
+        meanings: ["Bread dough resting", "Software demonstrating readiness"],
+        why: "'Prove' bridges baking and software.",
+      }) + "\n\nHope this lands!";
+    const parsed = parsePunJson(trailing);
+    expect(parsed.pun).toBe("Give the release another night to prove itself.");
+  });
+
   it("rejects malformed payloads or wrong meanings count", () => {
     expect(() => parsePunJson("not json")).toThrow("invalid JSON");
     expect(() =>
@@ -87,7 +100,7 @@ describe("POST /api/v1/pun", () => {
   it("returns health status on GET /api/v1/health", async () => {
     const res = await handleRequest(
       makeRequest("/api/v1/health", { method: "GET" }),
-      { ANTHROPIC_API_KEY: "test-key" }
+      { OPENAI_API_KEY: "test-key" }
     );
     expect(res.status).toBe(200);
     const body = (await res.json()) as Record<string, unknown>;
@@ -98,7 +111,7 @@ describe("POST /api/v1/pun", () => {
   it("returns 405 for non-POST on /api/v1/pun", async () => {
     const res = await handleRequest(
       makeRequest("/api/v1/pun", { method: "GET" }),
-      { ANTHROPIC_API_KEY: "test-key" }
+      { OPENAI_API_KEY: "test-key" }
     );
     expect(res.status).toBe(405);
   });
@@ -112,7 +125,7 @@ describe("POST /api/v1/pun", () => {
   });
 
   it("rejects invalid JSON, empty text, over-length text, and bad chilli with 400", async () => {
-    const env = { ANTHROPIC_API_KEY: "test-key" };
+    const env = { OPENAI_API_KEY: "test-key" };
 
     const badJson = await handleRequest(
       makeRequest("/api/v1/pun", { rawBody: "{broken" }),
@@ -156,7 +169,7 @@ describe("POST /api/v1/pun", () => {
     expect(body.meanings).toHaveLength(2);
   });
 
-  it("returns 503 when ANTHROPIC_API_KEY is not configured", async () => {
+  it("returns 503 when OPENAI_API_KEY is not configured", async () => {
     const res = await handleRequest(
       makeRequest("/api/v1/pun", {
         body: { text: "Our deploy pipeline broke right before lunch.", chilli: 1 },
@@ -165,24 +178,25 @@ describe("POST /api/v1/pun", () => {
     );
     expect(res.status).toBe(503);
     const body = (await res.json()) as { error: string };
-    expect(body.error).toContain("ANTHROPIC_API_KEY");
+    expect(body.error).toContain("OPENAI_API_KEY");
   });
 
-  it("calls Claude and returns { pun, meanings, why } on valid input", async () => {
+  it("calls OpenAI and returns { pun, meanings, why } on valid input", async () => {
     const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(
       new Response(
         JSON.stringify({
-          content: [
+          choices: [
             {
-              type: "text",
-              text: JSON.stringify({
-                pun: "Sounds like your sprint backlog is really piling up—time to clear the deck.",
-                meanings: [
-                  "Clearing software work items from a sprint board",
-                  "Clearing a ship's deck before rough seas",
-                ],
-                why: "'Clear the deck' bridges naval preparation with trimming an overloaded backlog.",
-              }),
+              message: {
+                content: JSON.stringify({
+                  pun: "Sounds like your sprint backlog is really piling up—time to clear the deck.",
+                  meanings: [
+                    "Clearing software work items from a sprint board",
+                    "Clearing a ship's deck before rough seas",
+                  ],
+                  why: "'Clear the deck' bridges naval preparation with trimming an overloaded backlog.",
+                }),
+              },
             },
           ],
         }),
@@ -198,7 +212,7 @@ describe("POST /api/v1/pun", () => {
           context: "Engineering standup",
         },
       }),
-      { ANTHROPIC_API_KEY: "sk-ant-mock", ANTHROPIC_MODEL: "claude-sonnet-5-5" },
+      { OPENAI_API_KEY: "sk-openai-mock", OPENAI_MODEL: "gpt-6.2-sol" },
       { fetchImpl: mockFetch }
     );
 
@@ -206,13 +220,16 @@ describe("POST /api/v1/pun", () => {
     expect(mockFetch).toHaveBeenCalledTimes(1);
 
     const [calledUrl, calledInit] = mockFetch.mock.calls[0]!;
-    expect(calledUrl).toBe("https://api.anthropic.com/v1/messages");
+    expect(calledUrl).toBe("https://api.openai.com/v1/chat/completions");
     const sentPayload = JSON.parse(String(calledInit?.body)) as {
-      system: string;
-      messages: Array<{ content: string }>;
+      model: string;
+      messages: Array<{ role: string; content: string }>;
     };
-    expect(sentPayload.system.startsWith(PUN_CORE_V03)).toBe(true);
-    expect(sentPayload.messages[0]?.content).toContain("Engineering standup");
+    expect(sentPayload.model).toBe("gpt-6.2-sol");
+    expect(sentPayload.messages[0]?.role).toBe("system");
+    expect(sentPayload.messages[0]?.content.startsWith(PUN_CORE_V03)).toBe(true);
+    expect(sentPayload.messages[1]?.role).toBe("user");
+    expect(sentPayload.messages[1]?.content).toContain("Engineering standup");
 
     const body = (await res.json()) as {
       pun: string;
@@ -224,7 +241,7 @@ describe("POST /api/v1/pun", () => {
     expect(body.why).toBeTruthy();
   });
 
-  it("returns 502 when Anthropic returns an upstream error", async () => {
+  it("returns 502 when OpenAI returns an upstream error", async () => {
     const mockFetch = vi.fn<typeof fetch>().mockResolvedValue(
       new Response(
         JSON.stringify({ error: { message: "Overloaded" } }),
@@ -236,7 +253,7 @@ describe("POST /api/v1/pun", () => {
       makeRequest("/api/v1/pun", {
         body: { text: "The kettle broke in the office kitchen.", chilli: 0 },
       }),
-      { ANTHROPIC_API_KEY: "sk-ant-mock" },
+      { OPENAI_API_KEY: "sk-openai-mock" },
       { fetchImpl: mockFetch }
     );
 

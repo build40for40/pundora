@@ -1,7 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { buildCards, stories, type PunEngine } from "../src/cards.js";
 import { handleRequest } from "../src/index.js";
 import { ImportError, parseAny, parseDocument, parseWhatsApp } from "../src/parse.js";
+import { computeStats } from "../src/stats.js";
 import { isNoGo } from "../src/gate.js";
+import { DEFAULT_DIALS } from "../src/types.js";
 
 /** An in-memory stand-in for R2. */
 function fakeBucket(): R2Bucket {
@@ -211,5 +214,92 @@ describe("wrap loop", () => {
 
   it("says storage is missing instead of failing when there is no bucket", async () => {
     expect((await post("/api/v1/publish", { cards: [] }, { ENGINE: "mock" })).status).toBe(503);
+  });
+});
+
+describe("stories and pun card resilience", () => {
+  it("centers story excerpts around the chosen quote even when a window starts with a huge message", () => {
+    const lines: string[] = [];
+    // Window 0 starts with a >950-char pasted essay, then has normal chat + a good quote later.
+    lines.push(`12/11/2026, 09:00 - Sam: ${"long pasted itinerary ".repeat(60)}`);
+    for (let i = 1; i <= 40; i++) {
+      lines.push(`12/11/2026, 09:${String(i % 60).padStart(2, "0")} - Alex: short msg ${i}`);
+    }
+    // Include a long URL (should be skipped in favour of a real conversational quote).
+    lines.push(
+      "12/11/2026, 10:00 - Sam: https://example.com/some/very/long/tracking/link/that/is/over/one/hundred/characters/long/xyz1234567890"
+    );
+    const realQuote = "Nobody told me the Sunday roast potatoes were a competitive sport in this house";
+    lines.push(`12/11/2026, 10:01 - Priya: ${realQuote}`);
+    for (let i = 1; i <= 40; i++) {
+      lines.push(`13/11/2026, 11:${String(i % 60).padStart(2, "0")} - Alex: afternoon update ${i}`);
+    }
+    const chat = parseWhatsApp(lines.join("\n"));
+    const picks = stories(chat);
+    expect(picks.length).toBeGreaterThanOrEqual(2);
+    for (const pick of picks) {
+      expect(pick.text.length).toBeGreaterThan(0);
+      expect(pick.text.length).toBeLessThanOrEqual(950);
+      expect(pick.text).toContain(pick.quote.text);
+    }
+    expect(picks.some((p) => p.quote.text === realQuote)).toBe(true);
+  });
+
+  it("retries once with a 12-word nudge when a pun exceeds MAX_PUN_WORDS", async () => {
+    const chat = parseWhatsApp(CHAT);
+    const stats = computeStats(chat);
+    const calls: Array<{ seed: number; context?: string }> = [];
+    const engine: PunEngine = {
+      async pun(_text, _dials, seed, context) {
+        calls.push({ seed, context });
+        if (!context) {
+          // 15 words — over the 12-word brand limit
+          return {
+            pun: "Feeding an army with three kilos of spuds means Sunday lunch is basically a MASH.",
+            meanings: ["Mashed potatoes", "MASH military hospital"],
+            why: "Mash bridges potatoes and the sitcom.",
+          };
+        }
+        // 8 words — within the 12-word brand limit
+        return {
+          pun: "Three kilos of spuds? Sunday lunch is MASH.",
+          meanings: ["Mashed potatoes", "MASH military hospital"],
+          why: "Mash bridges potatoes and the sitcom.",
+        };
+      },
+    };
+
+    const cards = await buildCards(chat, stats, "Flat 4B", DEFAULT_DIALS, engine);
+    const punCards = cards.filter((c) => c.kind === "pun");
+    expect(punCards.length).toBeGreaterThan(0);
+    expect(calls.some((c) => c.context?.includes("12 words or fewer"))).toBe(true);
+  });
+
+  it("drops persistently over-length puns and logs diagnostics without chat content", async () => {
+    const chat = parseWhatsApp(CHAT);
+    const stats = computeStats(chat);
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const engine: PunEngine = {
+        async pun() {
+          return {
+            pun: "This pun is deliberately way too long to fit inside twelve words on any card at all.",
+            meanings: ["Meaning A", "Meaning B"],
+            why: "Too long.",
+          };
+        },
+      };
+      const cards = await buildCards(chat, stats, "Flat 4B", DEFAULT_DIALS, engine);
+      expect(cards.filter((c) => c.kind === "pun")).toHaveLength(0);
+      expect(warnSpy).toHaveBeenCalled();
+      const logged = warnSpy.mock.calls.map((c) => String(c[0])).join("\n");
+      expect(logged).toContain("pun_story_dropped");
+      expect(logged).toContain("too_long");
+      // Never log chat content or pun text.
+      expect(logged).not.toContain("pigeon");
+      expect(logged).not.toContain("deliberately");
+    } finally {
+      warnSpy.mockRestore();
+    }
   });
 });

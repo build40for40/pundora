@@ -1,8 +1,7 @@
 import { buildPunSystemPrompt, buildPunUserPrompt } from "./prompt.js";
 import type { PunRequest, PunResponse } from "./types.js";
 
-const ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
-const ANTHROPIC_VERSION = "2023-06-01";
+const OPENAI_API_URL = "https://api.openai.com/v1/chat/completions";
 
 export class ModelUpstreamError extends Error {
   readonly status: number;
@@ -14,8 +13,11 @@ export class ModelUpstreamError extends Error {
   }
 }
 
-interface AnthropicResponseBody {
-  content?: Array<{ type: string; text?: string }>;
+interface OpenAIChatCompletionBody {
+  choices?: Array<{
+    message?: { content?: string | null };
+    finish_reason?: string | null;
+  }>;
   error?: { message?: string };
 }
 
@@ -27,7 +29,7 @@ export function parsePunJson(rawText: string): PunResponse {
     .trim();
 
   let jsonCandidate = withoutFences;
-  if (!jsonCandidate.startsWith("{")) {
+  if (!jsonCandidate.startsWith("{") || !jsonCandidate.endsWith("}")) {
     const start = jsonCandidate.indexOf("{");
     const end = jsonCandidate.lastIndexOf("}");
     if (start !== -1 && end !== -1 && end > start) {
@@ -77,7 +79,7 @@ export function parsePunJson(rawText: string): PunResponse {
   };
 }
 
-export async function generatePunWithClaude(options: {
+export async function generatePunWithOpenAI(options: {
   apiKey: string;
   model: string;
   request: PunRequest;
@@ -85,18 +87,21 @@ export async function generatePunWithClaude(options: {
 }): Promise<PunResponse> {
   const fetchFn = options.fetchImpl ?? fetch;
 
-  const response = await fetchFn(ANTHROPIC_API_URL, {
+  const response = await fetchFn(OPENAI_API_URL, {
     method: "POST",
     headers: {
       "content-type": "application/json",
-      "x-api-key": options.apiKey,
-      "anthropic-version": ANTHROPIC_VERSION,
+      authorization: `Bearer ${options.apiKey}`,
     },
     body: JSON.stringify({
       model: options.model,
-      max_tokens: 2048,
-      system: buildPunSystemPrompt(),
+      max_completion_tokens: 2048,
+      response_format: { type: "json_object" },
       messages: [
+        {
+          role: "system",
+          content: buildPunSystemPrompt(),
+        },
         {
           role: "user",
           content: buildPunUserPrompt(options.request),
@@ -106,11 +111,11 @@ export async function generatePunWithClaude(options: {
   });
 
   if (!response.ok) {
-    let detail = `Anthropic API returned ${response.status}`;
+    let detail = `OpenAI API returned ${response.status}`;
     try {
-      const errBody = (await response.json()) as AnthropicResponseBody;
+      const errBody = (await response.json()) as OpenAIChatCompletionBody;
       if (errBody.error?.message) {
-        detail = `Anthropic API error (${response.status}): ${errBody.error.message}`;
+        detail = `OpenAI API error (${response.status}): ${errBody.error.message}`;
       }
     } catch {
       // Ignore error body parse failures
@@ -118,14 +123,15 @@ export async function generatePunWithClaude(options: {
     throw new ModelUpstreamError(detail, 502);
   }
 
-  const data = (await response.json()) as AnthropicResponseBody;
-  const textBlock = data.content?.find(
-    (block) => block.type === "text" && typeof block.text === "string"
-  );
+  const data = (await response.json()) as OpenAIChatCompletionBody;
+  const content = data.choices?.[0]?.message?.content;
 
-  if (!textBlock?.text) {
-    throw new ModelUpstreamError("Anthropic response contained no text block");
+  if (!content) {
+    throw new ModelUpstreamError("OpenAI response contained no message content");
   }
 
-  return parsePunJson(textBlock.text);
+  return parsePunJson(content);
 }
+
+/** Backwards-compatible alias for callers still importing `generatePunWithClaude`. */
+export const generatePunWithClaude = generatePunWithOpenAI;

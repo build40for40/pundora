@@ -45,7 +45,7 @@ export function buildPunUserPrompt(request: PunRequest): string {
 
   parts.push(`<input_text>${request.text.trim()}</input_text>`);
   parts.push(
-    "Generate one pun for <input_text> following the pun core and chilli level. Return strict JSON only."
+    "Generate one pun (12 words or fewer) for <input_text> following the pun core and chilli level. Return strict JSON only."
   );
 
   return parts.join("\n\n");

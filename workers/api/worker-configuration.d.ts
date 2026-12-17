@@ -4,11 +4,11 @@
 interface __BaseEnv_Env {
 	RECAPS: R2Bucket;
 	ASSETS: Fetcher;
-	ANTHROPIC_MODEL: string;
+	OPENAI_MODEL: string;
 	RECAP_MODEL: string;
 	RECAP_DEBUG: string;
 	RECAP_JOB: DurableObjectNamespace<import("./src/index").RecapJob>;
-	ANTHROPIC_API_KEY?: string;
+	OPENAI_API_KEY?: string;
 }
 declare namespace Cloudflare {
 	interface GlobalProps {
@@ -18,7 +18,7 @@ declare namespace Cloudflare {
 	interface RigEnv {
 		RECAPS: R2Bucket;
 		ASSETS: Fetcher;
-		ANTHROPIC_MODEL: string;
+		OPENAI_MODEL: string;
 		RECAP_MODEL: string;
 		RECAP_DEBUG: string;
 		RECAP_JOB: DurableObjectNamespace<import("./src/index").RecapJob>;
@@ -30,7 +30,7 @@ type StringifyValues<EnvType extends Record<string, unknown>> = {
 	[Binding in keyof EnvType]: EnvType[Binding] extends string ? EnvType[Binding] : string;
 };
 declare namespace NodeJS {
-	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "ANTHROPIC_MODEL" | "RECAP_MODEL" | "RECAP_DEBUG" | "ANTHROPIC_API_KEY">> {}
+	interface ProcessEnv extends StringifyValues<Pick<Cloudflare.Env, "OPENAI_MODEL" | "RECAP_MODEL" | "RECAP_DEBUG" | "OPENAI_API_KEY">> {}
 }
 declare module "*.md" {
 	const value: string;

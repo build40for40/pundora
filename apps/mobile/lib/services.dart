@@ -39,7 +39,12 @@ ChatSource? decodeExport(String name, Uint8List bytes) {
       text: utf8.decode(bytes, allowMalformed: true),
     );
   }
-  final zip = ZipDecoder().decodeBytes(bytes);
+  final Archive zip;
+  try {
+    zip = ZipDecoder().decodeBytes(bytes);
+  } catch (_) {
+    return null;
+  }
   final files = zip.files
       .where(
         (f) =>

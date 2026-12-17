@@ -150,14 +150,15 @@ export async function generateRecapWithClaude(options: {
   fetchImpl?: typeof fetch;
 }): Promise<RecapResult> {
   const fetchFn = options.fetchImpl ?? fetch;
-  const response = await fetchFn("https://api.anthropic.com/v1/messages", {
+  const response = await fetchFn("https://api.openai.com/v1/chat/completions", {
     method: "POST",
-    headers: { "content-type": "application/json", "x-api-key": options.apiKey, "anthropic-version": "2023-06-01" },
+    headers: { "content-type": "application/json", authorization: `Bearer ${options.apiKey}` },
     body: JSON.stringify({
       model: options.model,
-      max_tokens: 6000,
-      system: buildRecapSystemPrompt(),
+      max_completion_tokens: 6000,
+      response_format: { type: "json_object" },
       messages: [
+        { role: "system", content: buildRecapSystemPrompt() },
         {
           role: "user",
           content: buildRecapUserPrompt({
@@ -170,9 +171,9 @@ export async function generateRecapWithClaude(options: {
       ],
     }),
   });
-  if (!response.ok) throw new ModelUpstreamError(`Anthropic API returned ${response.status}`, 502);
-  const data = (await response.json()) as { content?: { type: string; text?: string }[] };
-  const text = data.content?.find((b) => b.type === "text" && typeof b.text === "string")?.text;
-  if (!text) throw new ModelUpstreamError("Anthropic response contained no text block");
+  if (!response.ok) throw new ModelUpstreamError(`OpenAI API returned ${response.status}`, 502);
+  const data = (await response.json()) as { choices?: { message?: { content?: string | null } }[] };
+  const text = data.choices?.[0]?.message?.content;
+  if (!text) throw new ModelUpstreamError("OpenAI response contained no message content");
   return parseRecapJson(text, options.messages, options.stats);
 }

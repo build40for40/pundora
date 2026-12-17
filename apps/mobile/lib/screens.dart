@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -94,9 +96,28 @@ class HomeScreen extends StatelessWidget {
                       key: const Key('empty-line'),
                       style: Brand.bodyText(Brand.port),
                     ),
-                    const SizedBox(height: Brand.space5),
-                    PrimaryButton(label: 'Pick a file', onPressed: c.pickChat),
-                    const SizedBox(height: Brand.space3),
+                    const SizedBox(height: Brand.space4),
+                    Container(
+                      key: const Key('share-instructions'),
+                      width: double.infinity,
+                      color: Brand.tissue,
+                      padding: const EdgeInsets.all(Brand.space4),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Share a chat in',
+                            style: Brand.label(Brand.port),
+                          ),
+                          const SizedBox(height: Brand.space2),
+                          Text(
+                            'In WhatsApp, open a group chat, tap Export chat, then pick Wrapsody.',
+                            style: Brand.bodyText(Brand.port),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: Brand.space4),
                     SecondaryButton(
                       label: 'Paste it in',
                       onPressed: () async {
@@ -110,10 +131,24 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ] else ...[
                     Row52(
-                      child: Text(
-                        c.pending!.name,
-                        key: const Key('chat-name'),
-                        style: Brand.bodyText(Brand.port),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              c.pending!.name,
+                              key: const Key('chat-name'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Brand.bodyText(Brand.port),
+                            ),
+                          ),
+                          IconButton(
+                            key: const Key('clear-chat'),
+                            tooltip: 'Clear chat',
+                            icon: const Icon(Icons.close, color: Brand.port),
+                            onPressed: () => c.setPending(null),
+                          ),
+                        ],
                       ),
                     ),
                     const SizedBox(height: Brand.space4),
@@ -226,6 +261,13 @@ class PasteScreen extends StatefulWidget {
 
 class _PasteScreenState extends State<PasteScreen> {
   final _t = TextEditingController();
+
+  @override
+  void dispose() {
+    _t.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => _page(
     Padding(
@@ -249,11 +291,15 @@ class _PasteScreenState extends State<PasteScreen> {
             ),
           ),
           const SizedBox(height: Brand.space4),
-          PrimaryButton(
-            label: 'Done',
-            onPressed: () =>
-                Navigator.of(context)
-                    .pop(ChatSource(name: 'Pasted text', text: _t.text)),
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _t,
+            builder: (_, value, _) => PrimaryButton(
+              label: 'Done',
+              onPressed: value.text.trim().isEmpty
+                  ? null
+                  : () => Navigator.of(context)
+                        .pop(ChatSource(name: 'Pasted text', text: _t.text)),
+            ),
           ),
           const SizedBox(height: Brand.space4),
         ],
@@ -489,7 +535,7 @@ class _ImportError extends StatelessWidget {
           ),
         ),
         const SizedBox(height: Brand.space4),
-        PrimaryButton(label: 'Pick a file', onPressed: onBack),
+        PrimaryButton(label: 'Back', onPressed: onBack),
       ],
     ),
   );
@@ -577,15 +623,15 @@ class _PreviewScreenState extends State<PreviewScreen>
       setState(() => _busy = false);
       await widget.c.platform.shareLink(w.url);
       if (!mounted) return;
-      if (!widget.g.cards.any((card) => card.kind == 'pun')) {
-        Navigator.of(context).popUntil((route) => route.isFirst);
-        return;
+      if (widget.g.cards.any((c) => c.kind == 'pun')) {
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => BestGroanScreen(c: widget.c, g: widget.g, wrap: w),
+          ),
+        );
+      } else {
+        Navigator.of(context).popUntil((r) => r.isFirst);
       }
-      await Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => BestGroanScreen(c: widget.c, g: widget.g, wrap: w),
-        ),
-      );
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -665,6 +711,7 @@ class _PreviewScreenState extends State<PreviewScreen>
                 ],
               ),
             ),
+            const SizedBox(height: Brand.space2),
             Segments(count: cards.length, seen: _i + 1),
             const SizedBox(height: Brand.space3),
             Expanded(
@@ -741,10 +788,52 @@ class ReviewScreen extends StatefulWidget {
 
 class _ReviewScreenState extends State<ReviewScreen> {
   int _removed = 0;
-  bool _reordered = false, _busy = false;
+  bool _reordered = false, _busy = false, _failed = false;
+
+  Future<void> _share() async {
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
+    try {
+      final w = await widget.c.publish(
+        widget.g,
+        path: 'edit',
+        signals: {
+          'removed': _removed,
+          'reordered': _reordered,
+          'dialsChanged': widget.dialsChanged,
+        },
+      );
+      if (!mounted) return;
+      setState(() => _busy = false);
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ShareLinkScreen(c: widget.c, wrap: w, g: widget.g),
+        ),
+      );
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _failed = true;
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    if (_failed) {
+      return _page(
+        ErrorPanel(
+          headline: 'That one came undone. Try wrapping it again.',
+          button: 'Wrap it again',
+          onPressed: _share,
+          onCancel: () => setState(() => _failed = false),
+        ),
+      );
+    }
     final cards = widget.g.cards;
     final opening = cards.firstOrNull?.id;
     // Keep the opening and closing cards in place.
@@ -821,35 +910,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 },
               ),
             ),
-            PrimaryButton(
-              label: 'Share',
-              loading: _busy,
-              onPressed: () async {
-                setState(() => _busy = true);
-                try {
-                  final w = await widget.c.publish(
-                    widget.g,
-                    path: 'edit',
-                    signals: {
-                      'removed': _removed,
-                      'reordered': _reordered,
-                      'dialsChanged': widget.dialsChanged,
-                    },
-                  );
-                  if (!mounted) return;
-                  setState(() => _busy = false);
-                  if (!context.mounted) return;
-                  await Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) =>
-                          ShareLinkScreen(c: widget.c, wrap: w, g: widget.g),
-                    ),
-                  );
-                } catch (_) {
-                  if (mounted) setState(() => _busy = false);
-                }
-              },
-            ),
+            PrimaryButton(label: 'Share', loading: _busy, onPressed: _share),
             const SizedBox(height: Brand.space4),
           ],
         ),
@@ -860,7 +921,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
 // ---------------------------------------------------------------- 4 Share link
 
-class ShareLinkScreen extends StatelessWidget {
+class ShareLinkScreen extends StatefulWidget {
   const ShareLinkScreen({
     super.key,
     required this.c,
@@ -871,17 +932,47 @@ class ShareLinkScreen extends StatelessWidget {
   final WrapEntry wrap;
   final Generated? g;
 
+  @override
+  State<ShareLinkScreen> createState() => _ShareLinkScreenState();
+}
+
+class _ShareLinkScreenState extends State<ShareLinkScreen> {
+  bool _copied = false;
+  Timer? _copyTimer;
+
+  @override
+  void dispose() {
+    _copyTimer?.cancel();
+    super.dispose();
+  }
+
   Future<void> _share(BuildContext context) async {
-    await c.platform.shareLink(wrap.url);
-    if (g?.cards.any((card) => card.kind == 'pun') == true &&
-        c.takeBestGroan(wrap.id) &&
+    await widget.c.platform.shareLink(widget.wrap.url);
+    final g = widget.g;
+    if (g != null &&
+        g.cards.any((c) => c.kind == 'pun') &&
+        widget.c.takeBestGroan(widget.wrap.id) &&
         context.mounted) {
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
-          builder: (_) => BestGroanScreen(c: c, g: g!, wrap: wrap, asked: true),
+          builder: (_) => BestGroanScreen(
+            c: widget.c,
+            g: g,
+            wrap: widget.wrap,
+            asked: true,
+          ),
         ),
       );
     }
+  }
+
+  void _copy() {
+    Clipboard.setData(ClipboardData(text: widget.wrap.url));
+    _copyTimer?.cancel();
+    setState(() => _copied = true);
+    _copyTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _copied = false);
+    });
   }
 
   @override
@@ -891,11 +982,11 @@ class ShareLinkScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Header(title: wrap.chatName),
+          Header(title: widget.wrap.chatName),
           const SizedBox(height: Brand.space4),
           Row52(
             child: Text(
-              wrap.url,
+              widget.wrap.url,
               key: const Key('link'),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -909,8 +1000,8 @@ class ShareLinkScreen extends StatelessWidget {
           ),
           const SizedBox(height: Brand.space3),
           SecondaryButton(
-            label: 'Copy link',
-            onPressed: () => Clipboard.setData(ClipboardData(text: wrap.url)),
+            label: _copied ? 'Copied' : 'Copy link',
+            onPressed: _copy,
           ),
           Center(
             child: TextLink('More apps', onPressed: () => _share(context)),
@@ -967,6 +1058,23 @@ class _BestGroanScreenState extends State<BestGroanScreen> {
   @override
   Widget build(BuildContext context) {
     final puns = widget.g.cards.where((c) => c.kind == 'pun').take(3).toList();
+    if (puns.isEmpty) {
+      return _page(
+        Padding(
+          padding: const EdgeInsets.all(Brand.space5),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('All wrapped up.', style: Brand.headline(Brand.port)),
+              const SizedBox(height: Brand.space3),
+              Text('No puns in this one.', style: Brand.bodyText(Brand.port)),
+              const Spacer(),
+              PrimaryButton(label: 'Done', onPressed: () => _answer(null)),
+            ],
+          ),
+        ),
+      );
+    }
     return _page(
       Padding(
         padding: const EdgeInsets.all(Brand.space5),
@@ -1004,6 +1112,63 @@ class _BestGroanScreenState extends State<BestGroanScreen> {
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.c});
   final AppController c;
+
+  void _showSnack(BuildContext context, String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          backgroundColor: Brand.port,
+          elevation: 0,
+          shape: const RoundedRectangleBorder(),
+          content: Text(message, style: Brand.bodyText(Brand.paper)),
+        ),
+      );
+  }
+
+  Future<void> _deleteAll(BuildContext context) async {
+    if (c.wraps.isEmpty) {
+      _showSnack(context, 'No recaps to delete.');
+      return;
+    }
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: Brand.paper,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        shape: const RoundedRectangleBorder(),
+        title: Text('Delete all recaps?', style: Brand.label(Brand.port)),
+        content: Text(
+          'This removes your saved wraps from this phone and their shared links.',
+          style: Brand.bodyText(Brand.port),
+        ),
+        actions: [
+          TextLink('Cancel', onPressed: () => Navigator.of(ctx).pop(false)),
+          TextButton(
+            key: const Key('confirm-delete-recaps'),
+            style: TextButton.styleFrom(
+              backgroundColor: Brand.port,
+              foregroundColor: Brand.paper,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(Brand.radiusPill),
+              ),
+              padding: const EdgeInsets.symmetric(
+                horizontal: Brand.space4,
+                vertical: Brand.space3,
+              ),
+            ),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text('Delete', style: Brand.button(Brand.paper)),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await c.deleteAll();
+    if (context.mounted) _showSnack(context, 'Recaps deleted.');
+  }
+
   @override
   Widget build(BuildContext context) => _page(
     Padding(
@@ -1012,9 +1177,7 @@ class SettingsScreen extends StatelessWidget {
         children: [
           const Header(title: 'Settings'),
           Row52(
-            onTap: () async {
-              await c.deleteAll();
-            },
+            onTap: () => _deleteAll(context),
             child: Row(
               children: [
                 Expanded(
