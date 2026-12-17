@@ -12,7 +12,12 @@ export interface PersonStats {
 }
 
 export interface Stats {
+  kind: "chat" | "document";
+  /** Messages for a chat, words for a document. */
   total: number;
+  /** Documents only. */
+  topics: number;
+  longestSection: number;
   people: number;
   media: number;
   busiestHour: number;
@@ -22,6 +27,19 @@ export interface Stats {
 const LAUGH = /\b(ha(ha)+|lol|lmao|rofl)\b|😂|🤣|\bhaha\b/i;
 
 export function computeStats(chat: ParsedChat): Stats {
+  if (chat.kind === "document") {
+    const secs = chat.sections ?? [];
+    return {
+      kind: "document",
+      total: secs.reduce((n, x) => n + x.words, 0),
+      topics: secs.length,
+      longestSection: Math.max(0, ...secs.map((x) => x.words)),
+      people: 0,
+      media: 0,
+      busiestHour: 0,
+      perPerson: [],
+    };
+  }
   const per = new Map<string, PersonStats>();
   for (const name of chat.participants) {
     per.set(name, { name, posts: 0, night: 0, media: 0, links: 0, laughsReceived: 0, repliesReceived: 0 });
@@ -47,6 +65,9 @@ export function computeStats(chat: ParsedChat): Stats {
   });
   const busiestHour = hours.indexOf(Math.max(...hours));
   return {
+    kind: "chat",
+    topics: 0,
+    longestSection: 0,
     total: chat.messages.length,
     people: chat.participants.length,
     media,

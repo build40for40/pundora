@@ -129,9 +129,10 @@ start_worker() {
 }
 
 push_fixtures() {
-  say "Putting the fake exports in the emulator's Downloads"
+  say "Putting the fake exports and documents in the emulator's Downloads"
   local f
-  for f in "$ROOT"/fixtures/whatsapp/*.txt "$ROOT"/fixtures/whatsapp/*.zip; do
+  for f in "$ROOT"/fixtures/*/*.txt "$ROOT"/fixtures/*/*.zip "$ROOT"/fixtures/*/*.md; do
+    case "$(basename "$f")" in README.md) continue ;; esac
     adb push "$f" "/sdcard/Download/$(basename "$f")" >/dev/null && echo "  $(basename "$f")"
     adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
       -d "file:///sdcard/Download/$(basename "$f" | sed 's/ /%20/g')" >/dev/null 2>&1 || true
@@ -151,6 +152,10 @@ stop_all() {
     if [ -f "$STATE/$f.pid" ]; then
       pid="$(cat "$STATE/$f.pid")"; kill "$pid" 2>/dev/null && echo "stopped $f ($pid)"; rm -f "$STATE/$f.pid"
     fi
+  done
+  # wrangler leaves its workerd child listening: stop that one too, but only if it is this repo's.
+  for pid in $(lsof -nP -tiTCP:"$PORT" -sTCP:LISTEN 2>/dev/null); do
+    if ps -o command= -p "$pid" | grep -q "$ROOT"; then kill "$pid" 2>/dev/null && echo "stopped the Worker's workerd ($pid)"; fi
   done
 }
 

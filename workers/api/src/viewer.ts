@@ -42,7 +42,7 @@ function cardHtml(c: Card, i: number, total: number): string {
   if (c.kind === "cover") {
     body = `<p class="num">${esc(c.number)}</p><p class="label">${esc(c.label)}</p><h2 class="head">${esc(c.title)}</h2>`;
   } else if (c.kind === "pun") {
-    body = `<p class="label">${esc(c.kicker)}</p><p class="note">${esc(c.quote?.speaker)}: ${esc(c.quote?.text)}</p><p class="pun">${esc(c.punchline)}</p>`;
+    body = `<p class="label">${esc(c.kicker)}</p><p class="note">${c.quote?.speaker ? `${esc(c.quote.speaker)}: ` : ""}${esc(c.quote?.text)}</p><p class="pun">${esc(c.punchline)}</p>`;
   } else if (c.kind === "persona" && c.persona) {
     const p = c.persona;
     body = `<p class="head" style="color:var(--custard)">${esc(p.archetype)}</p><p class="label">${esc(p.person)}</p><p class="pun">${esc(p.story)}</p><p class="label" style="color:var(--violet)">${esc(p.toast)}</p>`;
