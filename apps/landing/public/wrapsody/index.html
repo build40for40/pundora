@@ -120,6 +120,38 @@
         .today .row { margin-bottom: 0; }
       }
 
+      /* Wrap yours on the web */
+      .wrap { background: var(--baize); color: var(--paper); }
+      .wrap .btn { background: var(--paper); color: var(--port); border-color: var(--paper); }
+      .wrap .btn.quiet { background: none; color: var(--paper); }
+      .wrap .btn[disabled] { background: none; border-color: var(--paper); color: var(--paper); opacity: 0.6; }
+      .wrap .btn:focus-visible { outline-color: var(--paper); }
+      .wrap > div { max-width: 40rem; }
+      .wrap p { margin-top: 16px; }
+      .wrap .small { font-size: 1rem; }
+      .drop {
+        display: flex; flex-direction: column; justify-content: center; gap: 6px; min-height: 160px; margin-top: 32px; padding: 24px;
+        border: 3px dashed var(--paper); cursor: pointer; font-weight: 600;
+      }
+      .drop.over, .drop:focus-within { background: rgba(255, 255, 255, 0.12); }
+      .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .drop b { font: 400 1.75rem/1.06 var(--display); }
+      .heat { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; padding: 0; border: 0; }
+      .heat legend { font-weight: 600; margin-bottom: 10px; }
+      .heat label { position: relative; }
+      .heat input { position: absolute; opacity: 0; }
+      .heat span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--paper); border-radius: 999px; cursor: pointer; font-weight: 600; }
+      .heat input:checked + span { background: var(--paper); color: var(--port); }
+      .heat input:focus-visible + span { outline: 3px solid var(--paper); outline-offset: 3px; }
+      .wrap .row { margin-top: 28px; }
+      .note { margin-top: 24px; padding: 16px; background: var(--custard); color: var(--port); font-weight: 600; }
+      .busy { font: 400 1.75rem/1.06 var(--display); margin-top: 32px; }
+      .link { margin-top: 24px; padding: 14px 16px; background: var(--paper); color: var(--port); font-weight: 600; overflow-wrap: anywhere; }
+      @media (prefers-reduced-motion: no-preference) {
+        .busy::after { content: ""; animation: dots 1.2s steps(4) infinite; }
+        @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+      }
+
       /* Green stripe wrapping paper */
       .ribbon { height: 24px; background: linear-gradient(135deg, var(--baize) 25%, var(--paper) 25% 50%, var(--baize) 50% 75%, var(--paper) 75%) 0 0 / 34px 34px; }
       footer { padding: 40px var(--side); background: var(--port); color: var(--paper); font-size: 1rem; }
@@ -141,8 +173,8 @@
           <h1>You said it.<br>We wrapped it.</h1>
           <p>Your group chat's greatest hits, ready to send back.</p>
           <div class="row">
-            <a class="btn" href="#story">Unwrap it</a>
-            <a class="btn quiet" href="https://www.twitch.tv/40for40">Watch us build it</a>
+            <a class="btn" href="#wrap">Wrap your own chat</a>
+            <a class="btn quiet" href="#story">See one first</a>
           </div>
         </div>
         <div class="art">
@@ -176,11 +208,51 @@
         </div>
       </section>
 
+      <section class="wrap" id="wrap">
+        <div>
+          <h2>Wrap your own chat</h2>
+          <p>No app needed. In WhatsApp, open the group, tap its name, then Export chat, Without media. Save the file and drop it here.</p>
+          <form id="wrapform">
+            <label class="drop" id="drop">
+              <input type="file" id="file" accept=".zip,.txt,.md,text/plain,application/zip">
+              <b id="dropname">Pick your chat</b>
+              <span id="drophint">Or drop it here. A WhatsApp .zip or .txt, or any text file.</span>
+            </label>
+            <fieldset class="heat">
+              <legend>How cheeky?</legend>
+              <label><input type="radio" name="heat" value="0"><span>Mild</span></label>
+              <label><input type="radio" name="heat" value="1" checked><span>Medium</span></label>
+              <label><input type="radio" name="heat" value="2"><span>Hot</span></label>
+              <label><input type="radio" name="heat" value="3"><span>Extra hot</span></label>
+            </fieldset>
+            <div class="row">
+              <button class="btn" id="go" type="submit" disabled>Unwrap it</button>
+            </div>
+          </form>
+          <p class="busy" id="busy" hidden aria-live="polite"></p>
+          <p class="note" id="oops" hidden role="alert"></p>
+          <div id="done" hidden>
+            <p class="busy">That's a wrap.</p>
+            <p class="link" id="link"></p>
+            <div class="row">
+              <a class="btn" id="open" href="#">Unwrap it</a>
+              <a class="btn quiet" id="wa" href="#">Share to WhatsApp</a>
+              <button class="btn quiet" id="copy" type="button">Copy link</button>
+            </div>
+            <div class="row">
+              <button class="btn quiet" id="again" type="button">Wrap another</button>
+              <button class="btn quiet" id="down" type="button">Take it down</button>
+            </div>
+          </div>
+          <p class="small">Your chat is read once to make the story, then forgotten. We keep the story cards, not the chat, so anyone with the link can see them until you take it down.</p>
+        </div>
+      </section>
+
       <section class="how">
         <img src="/wrapsody/img/bubble.webp" width="1000" height="925" loading="lazy" alt="A speech bubble wrapped up as a present">
-        <h2>How it'll work</h2>
+        <h2>How it works</h2>
         <ol>
-          <li><h3>Share your chat in</h3><p>Export a group chat from WhatsApp and send it to the Wrapsody app, on iPhone or Android.</p></li>
+          <li><h3>Share your chat in</h3><p>Export a group chat from WhatsApp and send it to the Wrapsody app, or <a href="#wrap">drop it on this page</a>.</p></li>
           <li><h3>Choose how cheeky it gets</h3><p>Keep it sweet for the family chat, or let it loose on your five-a-side team.</p></li>
           <li><h3>Send it back</h3><p>You get a link for the group. They open it in their browser, no app needed, and find out who talks the most.</p></li>
         </ol>
@@ -241,5 +313,6 @@
       const time = (timeZone) => five.toLocaleString("en-GB", { timeZone, weekday: "long", hour: "numeric", minute: "2-digit", hour12: true });
       if (time() !== time("Europe/London")) document.querySelector("#local").textContent = ` (${time()} where you are)`;
     </script>
+    <script src="/wrapsody/wrap.js" defer></script>
   </body>
 </html>
