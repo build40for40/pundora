@@ -3,94 +3,226 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pundora, Day 34 of 40 for 40</title>
-    <meta name="description" content="Being built live today, from London, as part of 40 for 40.">
+    <title>Pundora: your group chat's year, in terrible puns</title>
+    <meta name="description" content="You said it. We made it punderful. Share a WhatsApp chat in and get a story back, full of daft numbers and terrible puns.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://build40for40.com/pundora/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://build40for40.com/pundora/">
+    <meta property="og:title" content="You said it. We made it punderful.">
+    <meta property="og:description" content="Pundora turns your group chat's year into terrible puns.">
+    <meta property="og:image" content="https://build40for40.com/pundora/img/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Pundora logo beside a man laughing helplessly at a terrible joke">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/pundora/img/icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Shrikhand&display=swap">
     <style>
+      /* Colours and type come from brand/tokens.css. Read brand/brand.json before changing the look. */
       :root {
-        color-scheme: light dark;
-        --paper: #fbf7ef;
-        --ink: #1c1a17;
-        --soft: #6b645a;
-        --line: #e4dccd;
-        --pop: #c8421c;
-        --on-pop: #fff;
+        color-scheme: light;
+        --paper: #ffffff;
+        --tissue: #e9ecef;
+        --port: #5c0f2c;
+        --baize: #00804d;
+        --custard: #ffe14d;
+        --violet: #c3aeff;
+        --display: "Shrikhand", "Georgia", serif;
+        --side: clamp(24px, 6vw, 88px);
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --paper: #171512;
-          --ink: #f4eee2;
-          --soft: #a59c8e;
-          --line: #332f28;
-          --pop: #ff7a52;
-          --on-pop: #1c1a17;
-        }
+      * { box-sizing: border-box; margin: 0; }
+      html { scroll-behavior: smooth; }
+      body { background: var(--paper); color: var(--port); font: 500 1.125rem/1.45 "Figtree", system-ui, sans-serif; }
+      img { display: block; max-width: 100%; height: auto; }
+      p { text-wrap: pretty; }
+      h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; }
+      h1 { font-size: clamp(2.9rem, 6.2vw, 6rem); }
+      h2 { font-size: clamp(2.25rem, 4.6vw, 4rem); }
+      h3 { font-size: 1.75rem; }
+      a { color: inherit; text-underline-offset: 3px; }
+      section { padding: clamp(56px, 8vw, 112px) var(--side); }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 52px; padding: 0 28px; border: 2px solid var(--port); border-radius: 999px;
+        background: var(--port); color: var(--paper); cursor: pointer;
+        font: 600 1.0625rem/1 "Figtree", system-ui, sans-serif; text-decoration: none;
       }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100svh;
-        display: grid;
-        place-items: center;
-        padding: 24px 16px;
-        background: var(--paper);
-        color: var(--ink);
-        font: 17px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      .btn.quiet { background: none; color: var(--port); }
+      .btn:active { transform: scale(0.97); }
+      .btn[disabled] { background: none; border-color: #7f4a5c; color: #7f4a5c; cursor: default; }
+      :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+      .btn:focus-visible { outline-color: var(--port); }
+      .row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+      /* Hero */
+      .hero { padding: 0; display: grid; overflow: hidden; }
+      .words { padding: 28px var(--side) 40px; }
+      .logo { width: min(100%, 300px); margin-left: -4px; }
+      .words h1 { margin: 36px 0 18px; }
+      .words .row { margin-top: 28px; }
+      .art { position: relative; display: grid; grid-template-rows: 1fr auto; min-height: 480px; background: var(--baize); overflow: hidden; }
+      .laugh { position: relative; display: flex; align-items: flex-end; justify-content: center; padding-top: 36px; }
+      .laugh::before { content: ""; position: absolute; left: 50%; top: 24px; width: min(78%, 480px); aspect-ratio: 1; border-radius: 50%; background: var(--custard); transform: translateX(-50%); }
+      .laugh img { position: relative; width: min(88%, 560px); height: auto; }
+      .bang { display: grid; place-items: center; padding: 28px 0; background: var(--violet); }
+      .bang img { width: 100%; height: auto; }
+      @media (min-width: 900px) {
+        .hero { grid-template-columns: 1fr 1fr; min-height: min(100svh, 900px); }
+        .words { display: flex; flex-direction: column; padding-top: 48px; padding-bottom: 56px; }
+        .logo { width: min(100%, 520px); }
+        .words h1 { margin-top: auto; }
+        .words .row { margin-bottom: auto; }
       }
-      main { width: 100%; max-width: 34rem; }
-      .day {
-        display: inline-block;
-        margin: 0 0 20px;
-        padding: 4px 10px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        color: var(--soft);
-        font-size: 0.8rem;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
+
+      /* Sample story */
+      .story { padding-left: 0; padding-right: 0; background: var(--tissue); }
+      .story header, .story .row { padding: 0 var(--side); }
+      .story header p { max-width: 36rem; margin-top: 14px; }
+      .cards {
+        display: flex; gap: 16px; margin: 32px 0 24px; padding: 4px var(--side); list-style: none;
+        overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--side); scrollbar-width: none;
       }
-      .day b { color: var(--pop); font-weight: 600; }
-      h1 {
-        margin: 0 0 12px;
-        font-size: clamp(2.4rem, 11vw, 4rem);
-        line-height: 1.02;
-        letter-spacing: -0.03em;
-        text-wrap: balance;
+      .cards::-webkit-scrollbar { display: none; }
+      .cards:focus-visible { outline-offset: -3px; }
+      .cards li { flex: none; width: min(78vw, 320px); scroll-snap-align: start; }
+      .cards img { width: 100%; height: auto; }
+
+      /* How it works */
+      .how { background: var(--custard); }
+      .how ol { display: grid; gap: 36px; margin-top: 40px; padding: 0; list-style: none; counter-reset: step; }
+      .how li { counter-increment: step; }
+      .how li::before { content: counter(step); display: block; font: 400 6.5rem/0.9 var(--display); letter-spacing: -0.03em; }
+      .how h3 { margin: 14px 0 8px; }
+      @media (min-width: 900px) { .how ol { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+
+      /* Today */
+      .today { display: grid; padding-bottom: 0; background: var(--violet); overflow: hidden; }
+      .today p { max-width: 34rem; margin-top: 16px; }
+      .today .row { margin: 28px 0 40px; }
+      .today img { justify-self: center; width: min(70%, 340px); height: auto; }
+      @media (min-width: 900px) {
+        .today { grid-template-columns: 1.3fr 1fr; align-items: end; }
+        .today > div { align-self: center; padding-bottom: clamp(56px, 8vw, 112px); }
+        .today .row { margin-bottom: 0; }
       }
-      p { margin: 0 0 16px; text-wrap: pretty; }
-      .problem { color: var(--soft); }
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 28px;
+
+      footer { padding: 40px var(--side); background: var(--port); color: var(--paper); font-size: 1rem; }
+      footer img { width: 200px; margin: 0 0 20px -3px; }
+
+      /* Cards snap in, the cut-out drops, the pun comes last */
+      @media (prefers-reduced-motion: no-preference) {
+        .laugh::before { animation: pop 0.25s ease-out both; }
+        .laugh img { animation: drop 0.3s 0.2s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+        @keyframes pop { from { transform: translateX(-50%) scale(0.6); } }
+        @keyframes drop { from { transform: translateY(60px); } }
       }
-      nav a {
-        padding: 10px 16px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        color: inherit;
-        font-weight: 600;
-        text-decoration: none;
-      }
-      nav a:first-child { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
-      nav a:hover { border-color: var(--ink); }
-      a:focus-visible { outline: 3px solid var(--pop); outline-offset: 3px; }
-      footer { margin-top: 40px; color: var(--soft); font-size: 0.85rem; }
-      footer a { color: inherit; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
   </head>
   <body>
     <main>
-      <p class="day"><b>●</b> Day 34 of 40 for 40</p>
-      <h1>Pundora</h1>
-      <p>We're building this one live, right now. Nothing to click yet, but give it until 5pm UK time.</p>
-      <p class="problem">The problem: "Life needs more terrible puns", from Nic, author of The Equity Estate.</p>
-      <nav>
-        <a href="https://www.twitch.tv/40for40">Watch the build</a>
-        <a href="https://github.com/build40for40/pundora">Read the code</a>
-        <a href="https://build40for40.com">All 40 days</a>
-      </nav>
-      <footer>Open source under the <a href="https://github.com/build40for40/pundora/blob/main/LICENSE">MIT licence</a>. Help yourself.</footer>
+      <section class="hero">
+        <div class="words">
+          <img class="logo" src="/pundora/img/pundora-on-white.svg" width="858" height="164" alt="Pundora">
+          <h1>You said it.<br>We made it<br>punderful.</h1>
+          <p>Your group chat's year, in terrible puns.</p>
+          <div class="row">
+            <a class="btn" href="#story">Pull the cracker</a>
+            <a class="btn quiet" href="https://www.twitch.tv/40for40">Watch us build it</a>
+          </div>
+        </div>
+        <div class="art">
+          <div class="laugh"><img src="/pundora/img/man.webp" width="1000" height="1000" alt="A man in glasses laughing helplessly at a terrible joke"></div>
+          <div class="bang"><img src="/pundora/img/hands.webp" width="1000" height="609" alt="Two hands pulling a cracker apart"></div>
+        </div>
+      </section>
+
+      <section class="story" id="story">
+        <header>
+          <h2>One chat. Seven groans.</h2>
+          <p>This is the sort of thing you'll get back. We made this chat up, so nobody called Dave was harmed.</p>
+        </header>
+        <ol class="cards" tabindex="0" aria-label="A sample story, seven cards">
+          <li><img src="/pundora/story/1-noobs.webp" width="720" height="1280" loading="lazy" alt="51 noobs joined your chat. All 51 got a hello. That's proper hi fidelity."></li>
+          <li><img src="/pundora/story/2-gifs.webp" width="720" height="1280" loading="lazy" alt="500 GIFs shared, more than one a day, with 79 in December. You lot are seriously gif-ted."></li>
+          <li><img src="/pundora/story/3-dave.webp" width="720" height="1280" loading="lazy" alt="Dave never brought the bread. He's been loafing ever since. Dave, 14 March: sorry all, never got round to the bread."></li>
+          <li><img src="/pundora/story/4-night-owls.webp" width="720" height="1280" loading="lazy" alt="11pm is when your chat wakes up. Owl be honest, you all need an early night."></li>
+          <li><img src="/pundora/story/5-thumbs.webp" width="720" height="1280" loading="lazy" alt="25% of all messages came from Priya. Thumb people just can't stop typing."></li>
+          <li><img src="/pundora/story/6-pub-soon.webp" width="720" height="1280" loading="lazy" alt="37 times someone said pub soon. You went twice. A classic case of pour planning."></li>
+          <li><img src="/pundora/story/7-summary.webp" width="720" height="1280" loading="lazy" alt="2026 is pun and done. 19,248 messages, 500 GIFs, 51 noobs all greeted, 11pm peak nonsense, 2 pub trips out of 37."></li>
+        </ol>
+        <div class="row" id="controls" hidden>
+          <button class="btn" id="next" type="button">Next groan</button>
+          <button class="btn quiet" id="back" type="button">Go back</button>
+        </div>
+      </section>
+
+      <section class="how">
+        <h2>How it'll work</h2>
+        <ol>
+          <li><h3>Share your chat in</h3><p>Export a group chat from WhatsApp and send it to the Pundora app, on iPhone or Android.</p></li>
+          <li><h3>Choose how bad it gets</h3><p>Five dials, from a polite chuckle to a proper groan. Set them for your nan or your five-a-side team.</p></li>
+          <li><h3>Send it back</h3><p>You get a link for the group. They open it in their browser, no app needed, and blame you.</p></li>
+        </ol>
+      </section>
+
+      <section class="today">
+        <div>
+          <h2>We're building it in a day</h2>
+          <p>Pundora is Day 34 of 40 for 40: 40 apps in 40 days, built live on Twitch from London. Our guest is Nic, author of The Equity Estate, and the problem is "Life needs more terrible puns".</p>
+          <p>The app goes up on Thursday 17 December at <time datetime="2026-12-17T17:00:00Z">5pm UK time</time><span id="local"></span>.</p>
+          <div class="row">
+            <a class="btn" href="https://www.twitch.tv/40for40">Watch us build it</a>
+            <a class="btn quiet" href="https://build40for40.com">See all 40 days</a>
+          </div>
+        </div>
+        <img src="/pundora/img/woman.webp" width="667" height="1000" loading="lazy" alt="A woman groaning into her palm at a pun">
+      </section>
     </main>
+    <footer>
+      <img src="/pundora/img/pundora-on-maroon.svg" width="858" height="164" alt="Pundora">
+      <p>Open source under the <a href="https://github.com/build40for40/pundora/blob/main/LICENSE">MIT licence</a>. <a href="https://github.com/build40for40/pundora">Read the code</a> and help yourself.</p>
+    </footer>
+    <script>
+      const cards = document.querySelector(".cards"), next = document.querySelector("#next"), back = document.querySelector("#back");
+      const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      const step = () => cards.children[1].offsetLeft - cards.children[0].offsetLeft;
+      const last = () => Math.ceil((cards.scrollWidth - cards.clientWidth - 8) / step());
+      let at = 0;
+      const label = () => {
+        next.textContent = at >= last() ? "Start again" : "Next groan";
+        back.disabled = at <= 0;
+      };
+      // Count taps ourselves, so a quick second tap isn't lost while the cards are still moving
+      const go = (i) => {
+        at = Math.max(0, Math.min(i, last()));
+        cards.scrollTo({ left: at * step(), behavior });
+        label();
+      };
+      // Catch up after a swipe, once the cards have settled
+      let settle;
+      const sync = () => {
+        clearTimeout(settle);
+        settle = setTimeout(() => {
+          at = cards.scrollLeft >= cards.scrollWidth - cards.clientWidth - 8 ? last() : Math.round(cards.scrollLeft / step());
+          label();
+        }, 200);
+      };
+      next.onclick = () => go(at >= last() ? 0 : at + 1);
+      back.onclick = () => go(at - 1);
+      cards.addEventListener("scroll", sync, { passive: true });
+      addEventListener("resize", sync);
+      document.querySelector("#controls").hidden = false;
+      label();
+
+      // Show the viewer's own time beside the UK one when it's different
+      const five = new Date("2026-12-17T17:00:00Z");
+      const time = (timeZone) => five.toLocaleString("en-GB", { timeZone, weekday: "long", hour: "numeric", minute: "2-digit", hour12: true });
+      if (time() !== time("Europe/London")) document.querySelector("#local").textContent = ` (${time()} where you are)`;
+    </script>
   </body>
 </html>
