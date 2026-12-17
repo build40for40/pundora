@@ -20,6 +20,7 @@ A pnpm workspace with three artifacts:
 - `workers/api`: the API Worker `pundora-api`, served at build40for40.com/pundora/api and `/pundora/api/*`. Run its scripts from there with pnpm.
 - `scripts/android-keystore.sh`: makes the Android release keystore and sets its repo secrets.
 - `packages/`: where shared code goes, when there is some.
+- `docs/prd.md`: the product requirements (draft v0.7): pipeline, card fields, dials, archetypes, QA and open questions. Proposals in it are marked TBC until the team decides.
 - `brand/`: the brand guidelines. `brand.json` is the source; `python3 brand/build.py` rebuilds `tokens.css`, `samples/` and `pundora-brand-guidelines.pdf` from it, so never edit those by hand. `logo/` has one SVG per background and `imagery/` the photo cut-outs.
 
 `pnpm-workspace.yaml` lists the packages (`apps/*`, `packages/*`, `workers/*`), the only lockfile is the root `pnpm-lock.yaml`, and the pnpm version is pinned in the root `package.json`. Run `pnpm install` from the root and `pnpm --filter <package> add <dep>` to add a dependency. Never npm or yarn, and never a `package-lock.json`. A new dependency with an install script needs an entry under `allowBuilds` in `pnpm-workspace.yaml`. Flutter is pinned in `apps/mobile/pubspec.yaml`.
