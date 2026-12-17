@@ -122,7 +122,7 @@ Language models are prone to seeing puns that are not there and to recycling the
 - No slurs, even as wordplay.
 - If in doubt, return nothing for that section. Silence is always an acceptable answer.`;
 
-const V02_ADDITIONS = `## What is new in v0.2: cards, a cover and one persona
+export const V02_ADDITIONS = `## What is new in v0.2: cards, a cover and one persona
 
 The result is shown as a set of Stories style cards, so your puns also need card text. The app shows the cards exactly as you write them, so keep to the limits.
 
