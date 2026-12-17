@@ -1,6 +1,7 @@
 import { generatePunWithClaude, ModelUpstreamError } from "./claude.js";
 import { mockPun } from "./mock.js";
 import { handleWraps } from "./wraps.js";
+import { handleWrappedRequest, type WrappedEnv } from "./wrapped/routes.js";
 import { PROMPT_VERSION } from "./prompt.js";
 import {
   DEFAULT_ANTHROPIC_MODEL,
@@ -234,6 +235,12 @@ export async function handleRequest(
       return jsonResponse({ error: message }, status);
     }
   }
+
+  const wrappedResponse = await handleWrappedRequest(
+    request,
+    env as ApiEnv & WrappedEnv
+  );
+  if (wrappedResponse) return wrappedResponse;
 
   return jsonResponse({ error: "not_found" }, 404);
 }
