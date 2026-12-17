@@ -23,7 +23,7 @@ const CANNED: PunResponse[] = [
     why: "'Ball' is a good time and a bit of sports kit.",
   },
   {
-    pun: "Wait for the sourdough to rise, it has a lot of dough to prove.",
+    pun: "Let the sourdough rise, it still has a lot to prove.",
     meanings: ["Prove: dough rising", "Prove: show you are right"],
     why: "'Prove' is both baking and arguing.",
   },

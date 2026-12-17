@@ -22,14 +22,15 @@ function makeRequest(
 }
 
 describe("pundora-api prompt", () => {
-  it("encodes Kao, Levy & Goodman (2016) ambiguity and distinctiveness", () => {
+  it("encodes Kao, Levy & Goodman (2016) ambiguity, distinctiveness, and the 12-word cap", () => {
     const system = buildPunSystemPrompt();
     expect(system).toContain("Kao, Levy & Goodman (2016)");
     expect(system).toContain("Ambiguity");
     expect(system).toContain("Distinctiveness");
+    expect(system).toContain("12 words or fewer");
   });
 
-  it("includes chilli level, optional context, and input text in user prompt", () => {
+  it("includes chilli level, optional context, 12-word cap, and input text in user prompt", () => {
     const prompt = buildPunUserPrompt({
       text: "Jo spent all morning on her sourdough starter while we argued over shipping the release.",
       chilli: 2,
@@ -38,6 +39,7 @@ describe("pundora-api prompt", () => {
     expect(prompt).toContain("2 - Playful & Cheeky");
     expect(prompt).toContain("Work Slack with close teammates");
     expect(prompt).toContain("sourdough starter");
+    expect(prompt).toContain("12 words or fewer");
   });
 });
 
@@ -62,6 +64,17 @@ describe("parsePunJson", () => {
     );
     expect(parsed.meanings).toHaveLength(2);
     expect(parsed.why).toContain("Prove");
+  });
+
+  it("strips trailing commentary after a JSON object", () => {
+    const trailing =
+      JSON.stringify({
+        pun: "Give the release another night to prove itself.",
+        meanings: ["Bread dough resting", "Software demonstrating readiness"],
+        why: "'Prove' bridges baking and software.",
+      }) + "\n\nHope this lands!";
+    const parsed = parsePunJson(trailing);
+    expect(parsed.pun).toBe("Give the release another night to prove itself.");
   });
 
   it("rejects malformed payloads or wrong meanings count", () => {
