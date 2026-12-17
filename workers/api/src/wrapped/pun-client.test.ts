@@ -94,6 +94,22 @@ describe("HttpPunClient", () => {
       client.generatePun({ text: "hello", chilli: 1 }, controller.signal),
     ).rejects.toThrow("cancelled by caller");
   });
+
+  it("does not bind `this` to the HttpPunClient instance when invoking fetchImpl (avoids workerd Illegal invocation)", async () => {
+    let observedThis: unknown = "unset";
+    async function strictFetch(this: unknown): Promise<Response> {
+      observedThis = this;
+      return Response.json({ pun: "ok", meanings: ["a", "b"], why: "c" });
+    }
+
+    const client = new HttpPunClient({
+      url: "https://example.test/pundora/api/v1/pun",
+      fetchImpl: strictFetch as unknown as typeof fetch,
+    });
+
+    await client.generatePun({ text: "hello", chilli: 1 });
+    expect(observedThis).toBeUndefined();
+  });
 });
 
 describe("StubPunClient", () => {

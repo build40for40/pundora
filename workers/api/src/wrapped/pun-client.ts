@@ -48,7 +48,7 @@ export class HttpPunClient implements PunClient {
   constructor(options: HttpPunClientOptions) {
     this.url = options.url;
     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-    this.fetchImpl = options.fetchImpl ?? fetch;
+    this.fetchImpl = options.fetchImpl ?? ((input, init) => fetch(input, init));
     this.headers = options.headers ?? {};
   }
 
@@ -64,7 +64,8 @@ export class HttpPunClient implements PunClient {
       payload.context = req.context;
     }
 
-    const response = await this.fetchImpl(this.url, {
+    const fetchFn = this.fetchImpl;
+    const response = await fetchFn(this.url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
