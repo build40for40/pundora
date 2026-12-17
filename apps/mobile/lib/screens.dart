@@ -350,12 +350,20 @@ class _GeneratingScreenState extends State<GeneratingScreen> {
 
   Future<void> _run() async {
     setState(() => _error = null);
-    final tick = Future.delayed(const Duration(milliseconds: 600), () {
-      if (mounted) setState(() => _stage = 2);
-    });
     try {
-      final g = await widget.c.api.generate(widget.chat, widget.dials);
-      await tick;
+      final g = await widget.c.api.generate(
+        widget.chat,
+        widget.dials,
+        onStage: (s) {
+          // Three segments: reading, writing, putting it together.
+          final n = switch (s) {
+            'writing_puns' => 2,
+            'composing' || 'checking' => 3,
+            _ => 1,
+          };
+          if (mounted && n > _stage) setState(() => _stage = n);
+        },
+      );
       if (!mounted || _cancelled) return;
       widget.c.setDials(widget.dials);
       Navigator.of(context).pushReplacement(

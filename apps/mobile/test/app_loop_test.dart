@@ -67,24 +67,49 @@ class Rig {
   final calls = <String>[];
   final bodies = <String, Map<String, dynamic>>{};
   int generateStatus = 200;
+  int polls = 0;
   String generateCode = '';
 
   Api get api => Api(
     base: Uri.parse('http://10.0.2.2:8787/pundora/api/v1'),
+    pollEvery: const Duration(milliseconds: 10),
     client: MockClient((r) async {
       final path = r.url.path.replaceFirst('/pundora/api/v1', '');
       calls.add('${r.method} $path');
-      if (r.body.isNotEmpty) {
+      if (r.body.isNotEmpty &&
+          (r.headers['content-type'] ?? '').contains('json')) {
         bodies['${r.method} $path'] =
             jsonDecode(r.body) as Map<String, dynamic>;
       }
-      if (path == '/generate') {
+      if (path == '/recap') {
+        // The multipart upload: pull the dials field out of the body.
+        final m = RegExp(r'name="dials"\r\n\r\n(\{.*?\})\r\n')
+            .firstMatch(r.body);
+        if (m != null) {
+          bodies['POST /recap'] = {
+            'dials': jsonDecode(m.group(1)!) as Map<String, dynamic>,
+          };
+        }
         if (generateStatus != 200) {
           return http.Response(
             jsonEncode({'error': 'x', 'code': generateCode}),
             generateStatus,
           );
         }
+        return http.Response(jsonEncode({'id': 'job1'}), 202);
+      }
+      if (path == '/recap/job1') {
+        polls++;
+        return http.Response(
+          jsonEncode(
+            polls < 2
+                ? {'status': 'working', 'stage': 'writing_puns'}
+                : {'status': 'done'},
+          ),
+          200,
+        );
+      }
+      if (path == '/recap/job1/cards') {
         return http.Response(
           jsonEncode({
             'chatName': 'Flat 4B (fake)',
@@ -171,7 +196,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Unwrap it'));
       await tester.pumpAndSettle(const Duration(seconds: 1));
-      expect(rig.bodies['POST /generate']!['dials']['cheek'], 2);
+      expect(rig.bodies['POST /recap']!['dials']['cheek'], 2);
       expect(find.text('4 stories ready'), findsOneWidget);
       expect(find.text('Hot'), findsOneWidget);
       expect(find.text("I'm feeling lucky"), findsOneWidget);

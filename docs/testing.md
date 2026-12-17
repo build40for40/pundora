@@ -82,3 +82,12 @@ Fixtures to share in: `fixtures/whatsapp/`. Bad import check: share any other te
 Built: share-sheet intake (`.txt` and `.zip`, Android), **Pick a chat**, **Paste it in**, Home with and without wraps, presets, **Fine tune**, Generating, the Stories preview with **I'm feeling lucky**, **Review and edit** (remove and reorder), Share link, **Best bit?**, Your wraps on the phone with delete, Settings, and the viewer page.
 
 Not built yet: **Names** (1b), the per card **Keep unwrapping** regenerate and the persona edit icons in Review and edit, **Save images**, a ten archetype persona (three tells exist: Night Owl, Joker, Curator), expiry, Lucide icons (Material outlined icons stand in), the dials' own icons, and the real engine being tuned past the single pun prompt. The app was written to the PRD's screen specs from the text, without the Claude design artifact, which could not be opened from here.
+
+## The app now uses the story engine
+
+The app no longer calls `POST /generate`. It starts a recap job (`POST /pundora/api/v1/recap`, multipart, the chat text as `chat.txt` plus the dials), polls `GET /recap/:id` until it is done, then takes the cards from `GET /recap/:id/cards`, which turns Nic's recap into the same card shape `/generate` used (`src/recap/to-cards.ts`). Publish, the viewer, Best groan and Your wraps are unchanged. `/generate` is still there but nothing calls it.
+
+- With no key the rig runs the **fake** story engine (`RECAP_MODEL=fake`), so the output is canned but the plumbing is real.
+- The real engine takes a few minutes, so the app shows its three stage segments while it waits, and gives up after 12 minutes.
+- Cards that carry a pun become pun cards; number cards show as big number cards; toasts that name a person become persona cards; the poem is not shown yet.
+- `scripts/try-chat.sh local-chats/yourchat.txt` runs the same flow from the terminal.

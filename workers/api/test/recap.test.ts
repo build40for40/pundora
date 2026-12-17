@@ -32,6 +32,31 @@ describe("recap", async () => {
     expect((done.recap?.diagnostics as { licence: { cheek: number } }).licence.cheek).toBe(1);
   });
 
+  it("hands the finished recap to the app as cards, and they publish", async () => {
+    const { id } = (await (await upload(fixture.content, "football.txt", { group_name: "Thursday Five" })).json()) as { id: string };
+    const early = await call(`/pundora/api/v1/recap/${id}/cards`);
+    expect([409, 200]).toContain(early.status);
+    await poll(id);
+    const res = await call(`/pundora/api/v1/recap/${id}/cards`);
+    expect(res.status).toBe(200);
+    const g = (await res.json()) as { chatName: string; engine: string; promptVersion: string; cards: { kind: string; id: string }[] };
+    expect(g.chatName).toBe("Thursday Five");
+    expect(g.promptVersion).toBe("story-engine-v1");
+    expect(g.cards[0]!.kind).toBe("cover");
+    expect(g.cards.at(-1)!.kind).toBe("share");
+    expect(g.cards.length).toBeGreaterThan(4);
+    expect(g.cards.length).toBeLessThanOrEqual(20);
+    const pub = await call("/pundora/api/v1/publish", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ cards: g.cards, chatName: g.chatName }),
+    });
+    // Storage is not bound in this test environment, so a 503 is the other honest answer.
+    expect([200, 503]).toContain(pub.status);
+    if (pub.status === 400) throw new Error("the app's cards did not pass the publish check");
+    expect((await call("/pundora/api/v1/recap/AAAAAAAAAAAAAAAAAAAAAA/cards")).status).toBe(404);
+  });
+
   it("rejects a file that isn't a chat, bad dials and a missing file", async () => {
     expect((await upload("shopping list: eggs")).status).toBe(400);
     expect((await upload(fixture.content, "chat.txt", { dials: '{"spice":3}' })).status).toBe(400);

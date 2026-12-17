@@ -14,11 +14,19 @@ class ApiException implements Exception {
 }
 
 class Api {
-  Api({required this.base, http.Client? client})
-    : _client = client ?? http.Client();
+  Api({
+    required this.base,
+    http.Client? client,
+    this.pollEvery = const Duration(seconds: 2),
+    this.giveUpAfter = const Duration(minutes: 12),
+  }) : _client = client ?? http.Client();
 
   final Uri base;
   final http.Client _client;
+
+  /// How often a running recap is asked how it is getting on, and when to stop asking.
+  final Duration pollEvery;
+  final Duration giveUpAfter;
 
   Uri _u(String path) => Uri.parse('$base$path');
 
@@ -45,17 +53,48 @@ class Api {
     return body;
   }
 
-  Future<Generated> generate(ChatSource chat, Dials dials) async {
-    final r = await _client.post(
-      _u('/generate'),
-      headers: {'content-type': 'application/json'},
-      body: jsonEncode({
-        'text': chat.text,
-        'chatName': chat.name,
-        'dials': dials.toJson(),
-      }),
-    );
-    return Generated.fromJson(_ok(r));
+  /// Runs the story engine: starts a recap job, waits for it, then takes its cards.
+  /// [onStage] hears the engine's stage names ("finding_stories" and so on) as they change.
+  Future<Generated> generate(
+    ChatSource chat,
+    Dials dials, {
+    void Function(String stage)? onStage,
+  }) async {
+    final start = http.MultipartRequest('POST', _u('/recap'))
+      ..fields['group_name'] = chat.name
+      ..fields['dials'] = jsonEncode(dials.toJson())
+      ..files.add(
+        http.MultipartFile.fromBytes(
+          'file',
+          utf8.encode(chat.text),
+          filename: 'chat.txt',
+        ),
+      );
+    final id = _ok(
+      await http.Response.fromStream(await _client.send(start)),
+    )['id'];
+    if (id is! String) throw ApiException(502, null, 'No job id came back');
+
+    final deadline = DateTime.now().add(giveUpAfter);
+    String? lastStage;
+    while (true) {
+      final b = _ok(await _client.get(_u('/recap/$id')));
+      final status = b['status'];
+      if (status == 'done') break;
+      if (status == 'failed') {
+        throw ApiException(500, 'failed', (b['error'] ?? 'failed') as String);
+      }
+      final stage = b['stage'] as String?;
+      if (stage != null && stage != lastStage) {
+        lastStage = stage;
+        onStage?.call(stage);
+      }
+      if (DateTime.now().isAfter(deadline)) {
+        throw ApiException(504, 'timeout', 'That took too long');
+      }
+      await Future<void>.delayed(pollEvery);
+    }
+    return Generated.fromJson(_ok(await _client.get(_u('/recap/$id/cards'))));
   }
 
   Future<Published> publish(

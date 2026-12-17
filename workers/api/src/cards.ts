@@ -157,7 +157,7 @@ export async function buildCards(
 
 /** Re-check cards that came back from the app before they are published. */
 export function checkCards(input: unknown): Card[] | null {
-  if (!Array.isArray(input) || input.length < 2 || input.length > 12) return null;
+  if (!Array.isArray(input) || input.length < 2 || input.length > 20) return null;
   const kinds = new Set(["cover", "pun", "persona", "share"]);
   const cols = new Set(["baize", "custard", "violet", "port", "paper"]);
   const out: Card[] = [];
@@ -167,7 +167,7 @@ export function checkCards(input: unknown): Card[] | null {
     if (typeof card.id !== "string" || !kinds.has(card.kind) || !cols.has(card.colour)) return null;
     if (JSON.stringify(card).length > 4000) return null;
     if (card.kind === "pun" && (!card.punchline || words(card.punchline) > MAX_PUN_WORDS)) return null;
-    if (isNoGo(JSON.stringify([card.punchline, card.setup, card.quote?.text]))) return null;
+    if (isNoGo(JSON.stringify(card))) return null;
     out.push(card);
   }
   return out;

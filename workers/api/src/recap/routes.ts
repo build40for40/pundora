@@ -1,4 +1,5 @@
 import { MAX_EXPORT_BYTES, UnreadableExport, ingest } from "./ingest.ts";
+import { recapToGenerated } from "./to-cards.ts";
 import type { Licence } from "./types.ts";
 
 const DIALS = ["appetite", "cheek", "innuendo", "groan", "reach"] as const;
@@ -17,6 +18,7 @@ export async function handleRecap(request: Request, path: string, base: string, 
   const job = path.startsWith(`${base}/recap/`) ? path.slice(base.length + "/recap/".length) : null;
   if (job !== null) {
     if (request.method !== "GET") return methodNotAllowed("GET");
+    if (job.endsWith("/cards")) return recapCards(job.slice(0, -"/cards".length), env);
     return recapStatus(job, env);
   }
   return null;
@@ -65,6 +67,19 @@ async function recapStatus(id: string, env: Env): Promise<Response> {
     { status: state.status, stage: state.stage, recap: state.recap, error: state.error },
     { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
   );
+}
+
+/** The finished recap as the app's cards, in the same shape POST /generate answers with. 409 while it is still working. */
+async function recapCards(id: string, env: Env): Promise<Response> {
+  if (!/^[A-Za-z0-9_-]{22}$/.test(id)) return Response.json({ error: "not_found" }, { status: 404 });
+  const state = await env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id)).status();
+  if (!state) return Response.json({ error: "not_found" }, { status: 404 });
+  if (state.status === "failed") return Response.json({ error: state.error ?? "failed" }, { status: 500 });
+  if (!state.recap) return Response.json({ error: "not_ready", stage: state.stage }, { status: 409 });
+  const engine = env.RECAP_MODEL === "fake" ? "mock" : "claude";
+  return Response.json(recapToGenerated(state.recap, engine), {
+    headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
+  });
 }
 
 /** 128 random bits, base64url: unguessable and unlistable. */
