@@ -1,6 +1,6 @@
 # Pundora: product requirements
 
-Status: v0.10, a working draft from Day 34. It is the v0.9 content plus the brand integrated into the UX (sections 6 and 8). Anything marked **TBC** is waiting on a person or a decision. The team keeps the discussion copy and the swarm notes in its own tools, so this file is the part that belongs next to the code.
+Status: v0.14, a working draft from Day 34. It is v0.10 (the brand integrated into the UX, sections 6 and 8) plus any text or Markdown file as an input, not just WhatsApp (US-34, US-35), plus no sign-in in v1 (US-32), plus several wraps on one phone (US-28 to US-31) and a live test rig (section 10), plus the feedback loop: one tap after sharing that feeds the evals (US-24 to US-27, screen 4b, sections 10 and 11). Anything marked **TBC** is waiting on a person or a decision. The team keeps the discussion copy and the swarm notes in its own tools, so this file is the part that belongs next to the code.
 
 Owners: Lawrence (branding), Nic (story evals and pun logic), Ben (pun quality evals), Samira (PRD and build).
 
@@ -20,6 +20,10 @@ Links: Wireframes (Figma): https://www.figma.com/design/84zmpuR86amgKSVSOL0GUQ .
 - **The UX doesn't explain cards, privacy or safety.** No consent sheet, no warnings, no fine print, no confirmation tickboxes. The interface assumes the most lax privacy and safety stance.
 - **Apple-style UX.** The next step is always obvious from the buttons and the hierarchy. Little body text, no instructions.
 - **The persona card is included by default**, including on the lucky path.
+- **Any text or Markdown file works, not just WhatsApp.** The Worker parses WhatsApp when it recognises the format and otherwise reads the file as a document with no speakers (US-34, US-35). The app says "file" and "something" instead of "chat", and never asks the user what type it is.
+- **No sign-in, no OAuth in v1.** Nothing in the app needs an account. The share sheet, the export import and the viewer page all work without one, and the phone proves ownership with a delete token. Optional sign-in to back up the wraps list is a later feature (US-33), and Instagram posting (which would need OAuth) is out of v1.
+- **Many wraps on one phone.** Home keeps a "Your wraps" list of everything the phone has made, newest first, stored on the phone only. A repeat export of the same chat is just another wrap. No accounts, no merging, no server side library.
+- **The app learns from every recap, with at most one tap.** After sharing, one screen asks "Best groan?" and the answer feeds the evals. Everything else is read from what people do anyway (regenerate, remove, reorder, lucky or edit). No ratings, no free text, no survey. Viewer reactions are a later option.
 - **One thing stays, invisibly:** the Worker still applies Nic's no-go rules and drops anything from a closed section. It adds no screens and no copy.
 
 ## 1. One-liner
@@ -36,7 +40,7 @@ Pundora is a mobile app that turns an exported WhatsApp chat into a Stories styl
 
 **Non-goals (not today)**
 
-- Chrome extension, Slack, email or meeting-notes inputs.
+- Chrome extension, and a Slack export (it is JSON in a zip, not Markdown). A pasted Slack thread already works through Paste it in. Email and meeting notes work only as text or Markdown files (US-34).
 - Live WhatsApp access (no API, so export only, with paste as a fallback).
 - Accounts, a pun archive, or social features.
 - Full video with music (stretch, see section 9).
@@ -69,7 +73,7 @@ Each stage has a fixed input and output so people and agents can build them in p
 
 | Stage | Input | Output |
 | --- | --- | --- |
-| Ingest | WhatsApp export (.txt or .zip from the share sheet), or pasted text | Clean messages with speaker labels and ids, participants, date range, length |
+| Ingest | WhatsApp export (.txt or .zip from the share sheet), any other .txt or .md file (a Notion export, meeting notes, a doc), a zip of .md files, or pasted text | Clean messages with speaker labels and ids, participants, date range, length |
 | Stats (Worker, new) | Clean messages | Counts for the data cards and the archetype tells: total messages, GIFs, new joiners greeted, busiest hour, and per person posts, threads started, replies and reactions received, laughter markers in replies, links and media shared, posting hours, longest silence. Plain code, no model |
 | Breakdown (Nic, TBC) | Clean messages | List of stories: title, summary, people, source quote, lens (the kind of chat: housing, school, work and so on). Not in prompt v0.1, which segments by mood (open, careful, closed) rather than by story |
 | Room read (in prompt v0.1) | `<conversation>`, optional `<metadata>`, `<dials>` | `room_card`: speakers and roles, purpose, temperature, existing humour, the five dials in force and the reasoning. Then `sections`, each `open`, `careful` or `closed` with a reason. The user's dials override the room read's own, but never the no-go rules |
@@ -80,6 +84,7 @@ Each stage has a fixed input and output so people and agents can build them in p
 | Card builder | Checked cards plus brand tokens | An ordered list of cards (section 7) |
 | Publish (new) | Cards | A stored recap, an unguessable link, a delete token for the sharer |
 | Viewer | Link | The recap as a web page |
+| Feedback (new) | Edit signals, the "Best groan?" tap, the recap as published, the prompt version | One feedback record per recap, kept by the Worker apart from the recap itself, for Nic and Ben's evals (section 10) |
 
 ### Proposed card fields (v0.2)
 
@@ -126,7 +131,7 @@ Format: `US-n`, As a / I want / So that. Every story has an ID so wireframes and
 **Input**
 
 - US-1: As a user, I can export a WhatsApp chat and share it into Pundora (or paste text as a fallback), so that I can start without any setup.
-- US-2: As a user, I see a clear message if the file isn't a WhatsApp export, or the chat is too short, too long, empty or in an unsupported language.
+- US-2: As a user, I see a clear message if the file is too short, too long, empty or in an unsupported language. A file that isn't a WhatsApp export is not an error: it is read as a document (US-34).
 - US-3 **(changed)**: As a user, I can set five dials from 0 to 4 before I generate (appetite, cheek, innuendo, groan, reach), each with a plain English label and an example, so that the puns suit the people in the chat. A few presets set all five at once, and I can then change any dial. Any dial I set is used as I set it, except where the no-go rules forbid it. The app doesn't say when one was held back.
 
 **Generating**
@@ -155,9 +160,30 @@ Format: `US-n`, As a / I want / So that. Every story has an ID so wireframes and
 - US-18: As a sharer, I can delete my recap from settings, and the link stops working straight away.
 - US-19: As a sharer, my link lasts N days (TBC). The app doesn't need to tell me.
 
+**Your wraps (new)**
+
+- US-28: As a user, I see a "Your wraps" list on Home, newest first, each row showing the chat name and the date. Tapping a row reopens that wrap's share screen (link, copy, share again).
+- US-29: As a user, I can delete one wrap by swiping its row, and its link stops working straight away. "Delete my recaps" in settings deletes all of them.
+- US-30: As a user, if I import the same chat again, I get another wrap and another row. Nothing is merged or compared.
+- US-31 **(later, not in v1)**: As a user, I can see how this wrap differs from the last one for the same chat.
+
+**No sign-in (new)**
+
+- US-32: As a user, I can use the whole app, from import to link to Your wraps, without signing in, creating an account or granting any permission beyond the share sheet. The viewer page needs none either.
+- US-34: As a user, I can share in any .txt or .md file, such as a Notion export, meeting notes or a doc, and get a wrap the same way as from a chat. The app does not ask what kind of file it is.
+- US-35: As a user, a file with no speakers still gets a full wrap: Breakdown splits it by headings or paragraphs, the stats are about the text (topics, words, longest section) and not about people, and the persona card is left out. No screen says why.
+- US-33 **(later, not in v1)**: As a user, I can optionally sign in (Sign in with Apple or Google, through the shared WorkOS AuthKit app) to back up my wraps list and delete tokens, so a new phone keeps them. Signing in is never required. If any third party sign in is offered on iOS, Sign in with Apple must be offered too.
+
+**Feedback (new)**
+
+- US-24 **(new)**: As a user, after I share, I see one question, "Best groan?", with three of my cards to choose from. One tap records my pick and takes me home.
+- US-25 **(new)**: As a user, I can skip it: "None" is a text link, and ignoring the screen or going back counts as a skip. It shows once per recap, never blocks anything and never reminds me.
+- US-26 **(new)**: As the team, we get a feedback record for every recap without asking anyone for anything: which cards were regenerated, removed or reordered, whether the persona card was hidden or swapped, lucky or edit path, dials changed after the preview, whether the share sheet opened, and any failure.
+- US-27 **(new)**: As Nic and Ben, every record carries the prompt version, the chat type, the dials and the engine's six scores per pun, so a new prompt can be replayed against past recaps and compared.
+
 **Trust (changed)**
 
-- US-11 **(changed)**: The chat itself is never stored, only the finished recap, and nothing is used to train anything. This is how the system behaves, and the app doesn't explain it on screen.
+- US-11 **(changed)**: The chat itself is never stored, only the finished recap, and no model is trained or fine-tuned on anything. The recap and the feedback signals are used only to evaluate and tune our own prompts (US-24 to US-27). This is how the system behaves, and the app doesn't explain it on screen.
 - US-12 **(removed as a UX step)**: there is no review of names, quotes or the persona card before a link is created, and no warning that others can read it. Anyone who wants to look first uses "Review and edit" (US-23).
 
 The IDs US-13 to US-16 belong to stories in an earlier, longer draft that was written before the link, dials and archetype decisions. They are not final, so they are left out here.
@@ -189,7 +215,7 @@ Mobile app, 390px wide, in the brand (section 8). Every screen cites the story I
 
 **1a Home and import** (US-1, US-2, US-3). Paper screen with the logo (`pundora-on-white.svg`, at least 96px wide) top left. One block of `--violet` holds the `man.webp` cut-out on a `--custard` circle. Under it the brand tagline in `--text-headline`: "You said it. We made it punderful." (a brand line, not an explanation).
 
-- *Empty state:* primary button "Pick a chat", secondary button "Paste it in". WhatsApp's Export chat share sheet also lands here with the chat already picked.
+- *Empty state:* the line "Share something in. Chats, notes, docs.", then primary button "Pick a file" and secondary button "Paste it in". WhatsApp's Export chat share sheet, or any app's share sheet with a text or Markdown file, also lands here with the file already picked.
 - *Chat picked:* the headline shrinks away and the screen shows the chat name (an input style row: `--tissue`, square, 52px tall, `--port` text), then the **chilli level** component as the preset picker: four choices, Mild, Medium, Hot, Extra hot (values 0 to 3 map to the presets in the table below), each at least 48px, each with its word as well as chillies, the chosen one `--port` with `--paper` text. Then the primary button "Pull the cracker". Two text links under it: "Names" (opens 1b) and "Fine tune" (opens 1c). Touching a dial in 1c shows the preset as "Custom".
 
 **1b Names** (US-21). Header: back arrow (Lucide `arrow-left`), title "Who's in" in `--text-label`. One row per person: input style (`--tissue`, 52px tall), the first name in `--port`, and a trailing Lucide `check` for "in". Selected rows are `--port` with `--paper` text, the same style as the chilli level choices. A person can be "In" (default), or marked "No label", which leaves them out of the archetypes but keeps them in the recap. Primary button "Done". Row states and the "No label" gesture (a second tap, or a trailing Lucide `tag-off`) are TBC with Lawrence, because the brand has no toggle or list row.
@@ -214,13 +240,17 @@ On a small phone (667px high) the carousel shrinks first and the buttons stay. T
 
 **4 Share link** (US-9). Shown after "Share" in 3c only. On the lucky path it is skipped: the share sheet opens straight away. A read-only input (`--tissue`) shows the link. Primary button "Share to WhatsApp". Secondary button "Copy link". Text links "More apps" and "Save images". No tickbox, no review wording, no delete here.
 
+**4b Best groan** (US-24, US-25). Appears when the user comes back from the share sheet, on the lucky path and the edit path alike, and whether or not the message was sent (the OS doesn't say). Paper screen, nothing else on it. Title "Best groan?" in the display font (`--text-headline`). Three of the recap's pun cards in a row as 9:16 thumbnails, the three best by the engine's own order. No primary button: a tap on a card is the answer, and it goes straight to Home (1a, with the new recap in "Your wraps" once that exists). A text link "None" sits below, centred. Back, swipe away and doing nothing are all a skip. It shows once per recap. No explanation, no thanks message, no toast.
+
+**1a, with wraps** (US-28, US-29, US-30). Once the phone has made a wrap, Home gets a "Your wraps" section under the buttons, in `--text-label`. One input style row per wrap (`--tissue`, 52px): the chat name on the left, the date in `--text-note` on the right. A tap opens screen 4 for that wrap. Swipe left reveals a `--port` trash-2 action that deletes it. With no wraps the section doesn't appear at all, so the first-open screen is unchanged. The list is read from the phone, and no screen explains that.
+
 **5 Settings** (US-18). Paper screen, header with back arrow and "Settings". A short list of input style rows (`--tissue`, 52px): "Delete my recaps" with a Lucide `trash-2`, and "Time zone" (TBC, only if the Night Owl needs an override). Nothing about privacy. Deleting asks for no extra wording from us (the OS confirmation, if any, is not ours). Delete lives here only, and is not mentioned on screens 3 or 4.
 
 **6 Errors and empty states** (US-2, US-5). One block of `--custard` with the `ginger.webp` cut-out (the brand's picture for errors and empty screens), the headline in `--text-pun`, and one button.
 
 - *Generation or publish failed:* "That one was a dud. Try pulling it again." Primary "Pull again", text link "Cancel". The same retry covers a lucky path publish failure.
-- *Nothing in the app yet:* "Nothing to groan at yet. Share a chat in." Primary "Pick a chat".
-- *Bad import* (not a WhatsApp export, too short, too long, empty, unsupported language): an inline **input error**, a `--custard` panel below the field with what went wrong and how to fix it, in `--text-body`. Draft lines (TBC with the brand voice): "That's not a WhatsApp export. Try Export chat in WhatsApp." and "Not enough chat to work with."
+- *Nothing in the app yet:* "Nothing to groan at yet. Share something in." Primary "Pick a file".
+- *Bad import* (too short, too long, empty, unsupported language): an inline **input error**, a `--custard` panel below the field with what went wrong and how to fix it, in `--text-body`. Draft lines (TBC with the brand voice): "Not enough to work with." and "That one's empty." A file that isn't a WhatsApp export is no longer a bad import: it is read as a document.
 - *A quiet chat with no good puns:* leans on the data cards, with no message and no invented pun (section 13).
 
 **7 Viewer page (web)** (US-10, US-17). The reference is Lawrence's landing page (`apps/landing/public/pundora/index.html`), which already applies the brand on the web. `--paper` page, 390px with no horizontal scroll, 24px side margins. The cards are a horizontal scroll-snap carousel of the 9:16 card images (about 78% of the viewport wide, 320px at most, the next card peeking in), each with alt text, the way the landing page's sample story does it. Under the carousel two buttons, as on the landing page: primary "Next groan" (it becomes "Start again" on the last card) and secondary "Go back" (disabled on the first card). The logo is on each card (matched to its colour). The last card is the **summary card**, and its "Pull your own cracker" must be a real link to the app, with the plain link `build40for40.com/pundora` centred under it (the one centred item the brand allows). Footer on `--port` with `pundora-on-maroon.svg`. Motion follows the landing page: the block pops in, the cut-out drops, reduced motion shows everything at once. No account, no cookie wording. Expired or deleted links show a plain "gone" screen in the error style of screen 6. The page isn't indexed.
@@ -322,16 +352,21 @@ Decision for the team: is video in or out of today's MVP? The earlier draft reco
 
 - **Traceability:** every story has at least one test, and every screen cites a story. Nothing is "done" with a gap.
 - **Functional:** each acceptance criterion becomes a test case.
-- **Import checks:** real WhatsApp exports from iOS and Android, with and without media, in .txt and .zip form, plus a non-WhatsApp file.
+- **Import checks:** real WhatsApp exports from iOS and Android, with and without media, in .txt and .zip form, plus a non-WhatsApp file, which must now come through as a document wrap, not an error.
 - **Lucky path checks (new):** one tap on "I'm feeling lucky" creates the link and opens the share sheet, with no other screen, sheet, tickbox or toast in between. The recap includes the persona card. The link opens on a second phone. If publishing fails, the sharer gets the same retry as US-5.
 - **Edit path checks (new):** "Review and edit" opens 3c, and every edit (regenerate, remove, reorder, change or hide persona, leave someone out) carries into the published recap.
 - **No explanatory copy (new):** screen 3 and the share flow contain none of the warnings, fine print, sublabels or instructions listed in section 6. Reviewers check each screen against the "doesn't explain itself" principle.
 - **Link checks:** the link opens in WhatsApp's in-app browser, Safari and Chrome on a phone that has never seen Pundora. The id can't be guessed or listed. Deleting a recap kills the link immediately. An expired link shows a friendly page. The page isn't indexed by search engines.
 - **Export checks:** card dimensions are 1080 x 1920, safe zones respected, alt text present, six cards per recap.
 - **Brand checks:** no hard-coded colours, fonts or radii in the app or the viewer page, only the token names. Text on each brand colour meets the contrast pairs in `brand.json` (and none of its "never" pairs). One primary button per screen, buttons at least 48px, Shrikhand never under 24px or past four lines, puns at 12 words or fewer, no two cards in a row in the same main colour, one cut-out per card, no black, shadows or gradients. Copy has no exclamation marks, emoji or dashes mid-sentence. Cards built from the brand match the sample cards. Reduced motion shows everything at once.
-- **Evaluations, two sets:**
+- **No sign-in checks (new):** a fresh install on a phone with no accounts goes from import to link to Your wraps with no sign-in prompt, no account screen and no permission request other than the share sheet. The viewer page opens with no login. Nothing in the app imports an OAuth library.
+- **Multiple wraps checks (new):** three wraps from three chats, plus the same chat twice, give four rows, newest first. Each row reopens its own link. Deleting one kills only its link. "Delete my recaps" kills all of them. Killing and relaunching the app keeps the list. An empty list shows no section.
+- **Live test rig (new):** the real app runs on an Android emulator on the laptop, talking to a local or preview Worker, so one person can use it end to end as a user: share a fake WhatsApp export into the app, set dials, pull the cracker, tap lucky, see the share sheet, open the link in the emulator's browser, answer "Best groan?", and see the wrap in "Your wraps". Fixture exports are fake and live in the repo. Real chats never do. The rig needs a mock engine (section 4) so it works with no model key, and a switch to use the real engine when the key is set. Three levels: tap through the canvas, run prompt v0.1 by hand on a chat, then the real app on the emulator.
+- **Feedback loop checks (new):** "Best groan?" shows once per recap after the share sheet, on both paths, and never blocks Home. A skip, a back and a timeout all write the same "skipped" record. Every record carries the prompt version and no raw chat text. The passive signals (regenerate, remove, reorder, persona hidden or swapped, lucky or edit, dials changed, share opened, failures) are written whether or not the user taps. Records survive a recap's deletion only as counts with no card text.
+- **Evaluations, two sets, plus feedback:**
   1. **Story making (Nic):** does the breakdown turn different kinds of WhatsApp chat (housing, school, work, family and so on) into good stories? Needs fake fixture chats per chat type.
   2. **Pun quality (Ben):** what actually makes a good pun? Start from the prompt's six measures (ambiguity, distinctiveness, snap, fit, freshness, strain), add pass marks, and use a judge that never writes the pun. Nothing from either is in the repo yet.
+  3. **Feedback as evidence (new):** the "Best groan?" winner against the other two is a ranking, and "None" is a failure label. Ben checks whether the engine's six scores predict what people pick, and calibrates his pass marks against it. Nic reads the removal rate and the "None" rate per chat type to see which kinds of chat make weak stories. Each recap with a tap is a labelled example, and a new prompt version is replayed against them before it ships. Real feedback data never goes in the repo (it is public): fixtures there are fake, and the real records stay in the Worker's storage.
 - **Dial checks:** each dial from 0 to 4 changes the output in the way its label says. The user's dials override the room read. The no-go rules still hold at every setting, including 4 on every dial, and with a minor in the chat. Presets set exactly the values in the table.
 - **No-go gate checks (new, important):** the lucky path has no human check, so the Worker gate is tested hardest. Fixture chats with grief, illness, money trouble, a minor with innuendo, and slurs never produce a card from those sections, at any dial setting, on every recap. Nothing about the gate shows in the app.
 - **Archetype checks:** fixture chats built to trigger each of the ten tells return the right archetype. Every figure on a persona card matches the Stats output. A chat with no clear tell gets no persona card rather than a made up one. The obvious pick (the owner as Host, the busiest person as Spark) comes with a twist or is not chosen. Someone left out of the archetypes in the edit path never appears. Night Owl uses the sharer's time zone.
@@ -355,15 +390,43 @@ What still holds, all of it invisible to the user:
 - **Viewer privacy:** no viewer accounts. Any viewer analytics are counts only.
 - Music rights and a disclosure that any voice is AI generated (stretch).
 
+- **No accounts, no OAuth:** v1 has no visitor accounts and no sign-in, matching the non-goals. Ownership of a wrap is the delete token on the phone, and feedback de-duplication uses a random install id (TBC), neither of which identifies a person.
+- **Wrap list:** the list of wraps, with each link and its delete token, lives on the phone only. Losing the phone or reinstalling loses the list and the ability to delete, though links still expire after N days (TBC). That is accepted for v1.
+- **Feedback records:** the Worker keeps one record per recap in a Pundora-owned bucket, apart from the recap. It holds the published card text, the scores, the dials, the prompt version, the chat type and the signals, and never the raw chat. Deleting a recap strips the card text from its record and keeps only counts. No viewer or user identifiers beyond a random install id (TBC) so repeat taps from one phone aren't double counted.
+
 Accepted risks, for the record: the recap quotes people in the chat and can label one with an archetype, and the lucky path publishes without anyone checking. The team has chosen to carry that. If it causes harm after launch, the first levers are the persona card default and the no-go gate.
 
 ## 12. Success measures
 
 - A full run from export to a link that opens on a second phone works.
 - Time from import to link, TBC target. With "I'm feeling lucky" it should be one tap after the cards appear.
+- Feedback tap rate (recaps with a "Best groan?" pick, against skips), and the "None" rate, which should fall as prompt versions improve.
 - Share rate (links created per recap made), the split between "I'm feeling lucky" and "Review and edit", and how many viewers tap through to the app.
 
 ## 13. Open questions
+
+**Other inputs (team)**
+
+- **Notion and zips:** a Notion export is Markdown, or a zip of many .md files. Does the zip become one wrap with a section per page (current idea), or one wrap per file?
+- **Slack:** the export is JSON in a zip, so it is out of v1. Is a Slack parser worth a later day, or does Paste it in cover it?
+- **Pick a file:** "Pick a file" or "Choose a file" (current pick is "Pick a file", to match the voice).
+
+**Many wraps (team)**
+
+- **Sign-in later:** if the wraps list gets a backup (US-33), is WorkOS AuthKit (already shared across 40 for 40 apps) the route, and does it need a staging client first? Instagram posting would need OAuth too, so it stays out of v1.
+
+- **Reinstall or new phone:** the list and delete tokens are lost. Accept for v1, or add an optional backup later?
+- **Same chat, twice:** keep both rows (current rule), or collapse a repeat under one row?
+- **Several chats in one wrap, and "since your last wrap":** left for later (US-31).
+- **How many rows:** show all, or the latest ten with "More"?
+
+**Feedback loop (team)**
+
+- **Who reads it:** a weekly export for Nic and Ben, or a small view in the `admin` repo? Admin is private and reads at runtime, so it fits, but it is not built.
+- **Install id:** is a random per-install id fine for de-duplication, or do we drop it and accept some double counting?
+- **Which three cards:** the engine's top three by its own order, or one from each part of the story? Top three is the start.
+- **Viewer reactions** (a tap on "Next groan" or a thumbs up per card on the viewer page) are the most honest signal, and are left for a later version.
+- **Retention:** how long feedback records are kept (TBC with the expiry N days).
 
 **Waiting on Nic**
 

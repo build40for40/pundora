@@ -1,0 +1,935 @@
+{
+  "runId": "run-2026-12-17T12-43-53-581Z",
+  "timestamp": "2026-12-17T12:43:53.581Z",
+  "mode": "direct",
+  "target": "local-handler",
+  "promptVersion": "v0.3-klg2016",
+  "model": "claude-sonnet-5-5",
+  "count": 24,
+  "summary": {
+    "hardCheckPassRate": 100,
+    "hardChecksPassed": 24,
+    "judgeAverages": {
+      "ambiguity": 3.58,
+      "distinctiveness": 3.63,
+      "fit": 4.33,
+      "chilli": 4.08,
+      "groan": 3.33,
+      "overall": 3.79
+    }
+  },
+  "results": [
+    {
+      "id": "gc-01",
+      "category": "group-chat",
+      "chilli": 1,
+      "context": "Friends group chat planning a Sunday roast",
+      "text": "Barnaby: I bought three kilos of potatoes because I panicked in Lidl. Tamsin: Are we feeding an army or just four people? Barnaby: Listen, nobody has ever complained about too much mash.",
+      "output": {
+        "pun": "Feeding an army with three kilos of spuds? Sunday lunch is basically MASH.",
+        "meanings": [
+          "Meaning A: mash, the mashed potato Barnaby is overbuying, the roast-dinner side dish.",
+          "Meaning B: MASH, the Mobile Army Surgical Hospital from the war sitcom, which fits Tamsin's 'feeding an army' remark."
+        ],
+        "why": "Mash and MASH sound identical, and 'army' in the setup makes the military-hospital reading plausible alongside the potato one."
+      },
+      "durationMs": 6262,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 3,
+          "distinctiveness": 4,
+          "fit": 4,
+          "chilli": 4,
+          "groan": 3
+        },
+        "average": 3.6,
+        "notes": "Strongest is fit: it builds directly on 'army' and 'mash' from the chat, and the two meanings (potatoes vs. military hospital) are very different. Weakest is ambiguity: the MASH reading is only a name-drop, so 'Sunday lunch is basically MASH' doesn't make real sense in both readings, and the pun relies on a niche reference."
+      }
+    },
+    {
+      "id": "gc-02",
+      "category": "group-chat",
+      "chilli": 2,
+      "context": "Friends group chat after a rainy camping trip",
+      "text": "Callum: My tent leaked at 3am and my sleeping bag now weighs as much as a wet Labrador. Priya: You literally said 'I don't need the waterproof flysheet, it's June.' Callum: Hubris is a cold, soggy mistress.",
+      "output": {
+        "pun": "Lesson learned, Callum: never pitch a tent in June without zipping your fly.",
+        "meanings": [
+          "Meaning A: the tent's waterproof flysheet (the 'fly'), which Callum skipped, so the tent leaked.",
+          "Meaning B: the zip on a pair of trousers, so 'pitching a tent' with your fly open is a cheeky, embarrassing wardrobe malfunction."
+        ],
+        "why": "'Fly' bridges camping gear and trouser anatomy, and 'pitch a tent' carries a wink of innuendo that works in both worlds."
+      },
+      "durationMs": 9265,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 4,
+          "fit": 5,
+          "chilli": 4,
+          "groan": 4
+        },
+        "average": 4.2,
+        "notes": "Strongest is fit: it builds directly on Priya's 'waterproof flysheet' jab and the tent setting, and 'fly' bridges camping gear and trouser zip with 'pitch a tent' adding a cheeky innuendo that suits level 2; the weakest point is that 'zipping your fly' only loosely maps onto a flysheet (you zip a tent door, not the fly), so the dual reading is slightly clunky and the innuendo is a familiar trope."
+      }
+    },
+    {
+      "id": "gc-03",
+      "category": "group-chat",
+      "chilli": 3,
+      "context": "Close mates group chat roasting someone's terrible hinge date",
+      "text": "Dev: He took me to a miniature golf course, lost by nine strokes, and then argued with the teenager working the kiosk about the par on hole 7. Margo: Please tell me there isn't a second date. Dev: I told him I had to walk my goldfish.",
+      "output": {
+        "pun": "Nine strokes down and crying over par? No wonder you flicked that bogey.",
+        "meanings": [
+          "Meaning A: a bogey is a golf score one over par, which fits his bad round and his fuss over par.",
+          "Meaning B: a bogey is a booger, something you flick away, which is how Dev got rid of him."
+        ],
+        "why": "Bogey is both a golf score from his dismal round and a booger, so flicking it describes the brush-off with the goldfish excuse."
+      },
+      "durationMs": 13608,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 3,
+          "distinctiveness": 4,
+          "fit": 4,
+          "chilli": 4,
+          "groan": 3
+        },
+        "average": 3.6,
+        "notes": "Strongest is fit: it pulls in the nine strokes, the par argument and the brush-off, and the golf-score versus booger split of 'bogey' is clearly distinct; weakest is ambiguity and groan, since 'flicked that bogey' only half-works for a date (he is the bogey, not the thing flicked) and the setup leans on a slightly muddled metaphor rather than one seamless hinge."
+      }
+    },
+    {
+      "id": "gc-04",
+      "category": "group-chat",
+      "chilli": 1,
+      "context": "Family WhatsApp chat about sourdough baking",
+      "text": "Aunt Linda: My sourdough starter has survived four months and I've named him Clint Yeastwood. Sam: Mum says if it takes over the fridge she's evicting him. Aunt Linda: He's rising to the occasion, unlike your brother.",
+      "output": {
+        "pun": "Evict him and Clint will just saddle up and leaven town.",
+        "meanings": [
+          "Meaning A: a Western gunslinger (Clint Eastwood) riding out of a town after being run off.",
+          "Meaning B: leaven, the yeast that makes dough rise, which is what the sourdough starter does."
+        ],
+        "why": "\"Leaven town\" sounds like \"leave town\", so the line works as both a cowboy's exit and a starter's rising, and the Yeastwood name and the eviction threat support each reading."
+      },
+      "durationMs": 8306,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 3,
+          "fit": 5,
+          "chilli": 4,
+          "groan": 4
+        },
+        "average": 4,
+        "notes": "Strongest is fit: it builds directly on 'Clint Yeastwood' and Mum's eviction threat, with 'leaven/leave town' as a clean homophone hinge. Weakest is distinctiveness, since the Western and baking worlds are distinct but the cowboy side rests mostly on the name and 'saddle up', and 'leaven' is only loosely a rising-dough image in this sentence."
+      }
+    },
+    {
+      "id": "gc-05",
+      "category": "group-chat",
+      "chilli": 2,
+      "context": "Flatmates group chat about assembling IKEA furniture",
+      "text": "Jules: We have three wooden dowels and a mysterious metal bracket left over from the wardrobe. Ollie: Does it wobble? Jules: Only when you breathe near it.",
+      "output": {
+        "pun": "Three spare dowels and a wardrobe that shudders at breathing? Jules, you really didn't dowel.",
+        "meanings": [
+          "Meaning A: 'dowel' as the wooden pegs left over from the flat-pack assembly.",
+          "Meaning B: 'dowel' as a spoken 'do well', meaning Jules did a poor job of the build."
+        ],
+        "why": "The hinge 'dowel' sounds like 'do well', so the leftover pegs and the verdict on the botched build land in the same word."
+      },
+      "durationMs": 9028,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 3,
+          "distinctiveness": 4,
+          "fit": 5,
+          "chilli": 3,
+          "groan": 3
+        },
+        "average": 3.6,
+        "notes": "Fit is the strongest: it draws on the leftover dowels and the wobbly wardrobe from the chat. The weakest is ambiguity: 'didn't dowel' is a forced homophone of 'didn't do well' that only works aloud, and the sentence has to be bent to make the phonetic substitution fit, so the pun is clunky even though the groan is decent."
+      }
+    },
+    {
+      "id": "gc-06",
+      "category": "group-chat",
+      "chilli": 3,
+      "context": "Pub quiz team WhatsApp chat",
+      "text": "Nadia: We finished seventh out of eight because Toby insisted Napoleon was a French pastry chef. Toby: In my defence, there IS a Napoleon pastry and I was starving. Nadia: Next week you're banned from the history round.",
+      "output": {
+        "pun": "Toby's a true Napoleon: puffed up, full of cream, and ultimately crushed by a Wellington.",
+        "meanings": [
+          "Meaning A: The Duke of Wellington, the general who defeated Napoleon at Waterloo, which is the history Toby failed to know.",
+          "Meaning B: Beef Wellington, a meat dish wrapped in puff pastry, which sits in the same pastry-and-dinner world as Toby's Napoleon answer."
+        ],
+        "why": "Wellington is both the general who beat Napoleon and a pastry-wrapped dish, so Toby's puffed-up, cream-filled pastry theory gets flattened in both history and the kitchen."
+      },
+      "durationMs": 15275,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 3,
+          "fit": 5,
+          "chilli": 3,
+          "groan": 4
+        },
+        "average": 3.8,
+        "notes": "Strongest is fit: it builds directly on Toby's Napoleon pastry blunder and the pub quiz history-round context, with 'Wellington' bridging the general and the beef dish plus 'puffed up' and 'crushed' adding pastry/battle wordplay. Weakest is distinctiveness, since both meanings sit in a shared Napoleon-pastry-history orbit rather than radically separate worlds, and the 'full of cream' line stretches the hinge slightly; the chilli level is a mild, friendly roast, not much spicier than level 2."
+      }
+    },
+    {
+      "id": "ws-01",
+      "category": "work-slack",
+      "chilli": 0,
+      "context": "Engineering #deployments channel at WobbleStack",
+      "text": "Heads up team: the Friday afternoon deploy triggered a cache stampede on the pricing service. We've rolled back to v4.12 and latency is back under 40ms. Post-mortem doc will be up Monday morning.",
+      "output": {
+        "pun": "Friday's deploy spooked the herd, which is what happens when pricing is your cache cow.",
+        "meanings": [
+          "Meaning A: 'cash cow', a product that reliably earns the company money, here the pricing service.",
+          "Meaning B: a 'cache' cow, a cow in the herd that stampeded, standing in for the cache layer that suffered the stampede."
+        ],
+        "why": "'Cache cow' sounds like 'cash cow' (business revenue) while also naming the cache-stampede incident (computing), and the cattle imagery of the herd supports both readings."
+      },
+      "durationMs": 7140,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 3,
+          "fit": 5,
+          "chilli": 5,
+          "groan": 4
+        },
+        "average": 4.2,
+        "notes": "Strongest is fit: 'cache cow' grows directly out of the cache stampede and the pricing service, with the herd imagery doing real work, and it is clean enough for chilli 0. Weakest is distinctiveness, since the cash and cache senses are both tech/business-adjacent (pricing revenue vs. caching) and the cow-stampede imagery is a shared metaphor rather than a fully separate semantic world, so the two readings blend rather than snap apart."
+      }
+    },
+    {
+      "id": "ws-02",
+      "category": "work-slack",
+      "chilli": 1,
+      "context": "Company #random Slack channel",
+      "text": "Someone left a single unlabeled Tupperware of neon-green soup in the third-floor fridge since October. Facilities is declaring it a sovereign nation by 5pm unless its owner claims it.",
+      "output": {
+        "pun": "Sovereign nation? Sure, it's got borders, a lid, and a thriving culture.",
+        "meanings": [
+          "Meaning A: culture as the shared customs and identity of a nation or society.",
+          "Meaning B: culture as a growing colony of bacteria or mold in neglected, month-old soup."
+        ],
+        "why": "\"Culture\" fits both a newly declared nation (borders, lid, sovereignty) and the microbial colony thriving in the October soup."
+      },
+      "durationMs": 6280,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 5,
+          "distinctiveness": 4,
+          "fit": 5,
+          "chilli": 4,
+          "groan": 4
+        },
+        "average": 4.4,
+        "notes": "Strongest is fit/ambiguity: \"thriving culture\" cleanly serves both nation-state society and bacterial culture, drawing on the soup, the lid, and the sovereign-nation premise; weakest is distinctiveness and chilli, since the two senses are linked by a shared 'society' metaphor and the joke is more witty quip than a true dad-joke groaner, though the delivery is benign and work-safe."
+      }
+    },
+    {
+      "id": "ws-03",
+      "category": "work-slack",
+      "chilli": 2,
+      "context": "Design & engineering banter in #product-team",
+      "text": "Priya: Can we move the checkout button two pixels left? Dev: Sure, that'll be three story points and a ceremonial sacrifice to the CSS grid gods. Priya: Deal, I'll bring the oat milk.",
+      "output": {
+        "pun": "Oat milk offerings to the grid gods? Priya's clearly here to sow her wild oats.",
+        "meanings": [
+          "Meaning A: Oats as the grain behind Priya's oat milk, which she'd literally be sowing and offering at a ritual altar.",
+          "Meaning B: 'Sowing wild oats', the idiom for a cheeky, no-strings romp, hinting at what this pagan ritual might involve."
+        ],
+        "why": "The oat milk sacrifice sets up the grain reading, while the ritual-to-the-gods vibe lets 'wild oats' land as a cheeky fling."
+      },
+      "durationMs": 11200,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 3,
+          "distinctiveness": 4,
+          "fit": 3,
+          "chilli": 4,
+          "groan": 3
+        },
+        "average": 3.4,
+        "notes": "Strongest: distinctiveness, since the oat/grain world and the 'sowing wild oats' fling idiom are clearly separate and the cheeky level suits chilli 2; weakest: ambiguity and fit, since Priya brings oat milk (not sowing anything) and the idiom is more tacked on via 'oats' wordplay than a single hinge supporting both readings in the text."
+      }
+    },
+    {
+      "id": "ws-04",
+      "category": "work-slack",
+      "chilli": 0,
+      "context": "Product #launches channel with executives present",
+      "text": "Our Q3 onboarding redesign lifted activation by 11% across mobile signups, with drop-off on the payment step cut in half. Huge thanks to everyone who stayed on top of the instrumentation.",
+      "output": {
+        "pun": "Activation up 11%? Beautifully orchestrated, right down to the instrumentation.",
+        "meanings": [
+          "Meaning A: Instrumentation as analytics event tracking that measures user behavior in the product.",
+          "Meaning B: Instrumentation as the choice and arrangement of instruments in an orchestral score."
+        ],
+        "why": "Instrumentation fits both the analytics tracking behind the metrics and the musical scoring that 'orchestrated' sets up."
+      },
+      "durationMs": 7949,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 3,
+          "distinctiveness": 4,
+          "fit": 4,
+          "chilli": 5,
+          "groan": 2
+        },
+        "average": 3.6,
+        "notes": "Strongest is chilli: it is clean, work-safe and exec-appropriate, and 'instrumentation' is a real word from the input with a genuine music meaning, so fit and distinctiveness are solid. Weakest is groan: 'orchestrated' does the setup work, so the pun reads as a mild extended metaphor rather than a surprising double meaning, and it is more polite corporate wit than a real groan."
+      }
+    },
+    {
+      "id": "ws-05",
+      "category": "work-slack",
+      "chilli": 1,
+      "context": "Remote engineering team #standup",
+      "text": "Yesterday I spent six hours chasing a race condition in the webhook worker. Turns out I had two tabs open running two local servers on different ports. Today I am humbling myself and writing tests.",
+      "output": {
+        "pun": "Two servers, six hours of chaos: I really did take any port in a storm.",
+        "meanings": [
+          "Meaning A: a network port, the numbered endpoint a local server listens on, as in the two servers on different ports.",
+          "Meaning B: a harbor, as in the proverb 'any port in a storm' about taking whatever shelter you can find in trouble."
+        ],
+        "why": "The twisted idiom 'any port in a storm' sets up a sailing proverb, then resolves as a debugging confession about grabbing whatever port was free for the second local server."
+      },
+      "durationMs": 10828,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 4,
+          "fit": 4,
+          "chilli": 4,
+          "groan": 3
+        },
+        "average": 3.8,
+        "notes": "Strongest: 'any port in a storm' is a clean idiom whose hinge 'port' supports both the network endpoint and the harbor, and it ties to the two-servers-on-different-ports story; weakest: the idiom is a fairly well-worn tech pun, and the 'chaos' framing is slightly loose since the bug came from running servers on different ports, not from grabbing whichever port was free, so the groan is only moderate."
+      }
+    },
+    {
+      "id": "ws-06",
+      "category": "work-slack",
+      "chilli": 3,
+      "context": "Close-knit startup #founders-banter channel",
+      "text": "Our VC just emailed asking if we've 'considered pivoting our dishwasher-repair SaaS into an autonomous agentic blockchain.' I'm drafting a reply that uses the word 'synergy' fourteen times just to see if he notices.",
+      "output": {
+        "pun": "Pivot? Our VC clearly just wants a good look at our dishwasher's top rack.",
+        "meanings": [
+          "Meaning A: the top rack of a dishwasher, the product the startup repairs.",
+          "Meaning B: cheeky slang for a woman's chest, so the VC is leering instead of investing."
+        ],
+        "why": "Rack ties the dishwasher-repair business to a seaside-postcard innuendo, so the VC's pivot pressure reads as plain ogling."
+      },
+      "durationMs": 18183,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 2,
+          "distinctiveness": 4,
+          "fit": 2,
+          "chilli": 2,
+          "groan": 2
+        },
+        "average": 2.4,
+        "notes": "Strongest is distinctiveness, since a dishwasher's top rack and a sexual innuendo about a woman's chest come from entirely unrelated worlds; weakest are fit and ambiguity, because 'pivot' has no real link to 'rack' or 'a good look at', so the pun is bolted on to the input rather than arising from it, and the leering VC framing is a stretch with no evidence in the text, which also makes the chilli level a poor match for the benign, work-banter ceiling of level 3."
+      }
+    },
+    {
+      "id": "mn-01",
+      "category": "meeting-notes",
+      "chilli": 0,
+      "context": "Quarterly finance review meeting notes",
+      "text": "Cloud infrastructure spend rose 18% this quarter, driven mostly by an unthrottled staging cluster left running over the bank holiday. Action: Ops to add auto-shutdown schedules by Wednesday.",
+      "output": {
+        "pun": "Staging ran all bank holiday, and the quarterly budget ended in a cloudburst.",
+        "meanings": [
+          "Meaning A: Cloudburst as a sudden torrential downpour of rain from a cloud, the weather world.",
+          "Meaning B: A cloud burst as a sudden spike in cloud infrastructure spend that blows past the budget, the finance/IT world."
+        ],
+        "why": "Cloudburst reads as a storm of rain, but in this meeting it is the cloud bill suddenly bursting, with the unthrottled cluster as the flood."
+      },
+      "durationMs": 16762,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 4,
+          "fit": 4,
+          "chilli": 5,
+          "groan": 3
+        },
+        "average": 4,
+        "notes": "Strongest is chilli (clean, work-safe, and well suited to a finance review) and fit (it draws directly on the cloud spend overrun and the bank holiday cluster); weakest is groan, since 'cloudburst' for a cloud bill spike is a fairly predictable cloud/rain pun, and the weather reading is mostly a metaphor rather than a separately supported second scene."
+      }
+    },
+    {
+      "id": "mn-02",
+      "category": "meeting-notes",
+      "chilli": 1,
+      "context": "Weekly product sync notes for TurnipCloud",
+      "text": "Debated the new dark-mode palette for 40 minutes before realizing half the room had Night Shift turned on their laptops. Decided to park colour tweaks until everyone looks at a calibrated monitor.",
+      "output": {
+        "pun": "Half the room finally switching off Night Shift? Now that's a real turnip for the books.",
+        "meanings": [
+          "Meaning A: 'a turn-up for the books', the British idiom for a surprising development.",
+          "Meaning B: 'turnip', the root vegetable and the name of the company, TurnipCloud."
+        ],
+        "why": "The idiom 'turn-up for the books' sounds just like 'turnip for the books', so the surprise ending lands on the company's own namesake vegetable."
+      },
+      "durationMs": 12644,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 4,
+          "fit": 3,
+          "chilli": 4,
+          "groan": 3
+        },
+        "average": 3.6,
+        "notes": "Strongest: the 'turn-up for the books' / 'turnip' homophone is a genuine phonetic pun that ties to the company name TurnipCloud and suits a dad-joke level; weakest: the setup is only loosely connected to the notes (the Night Shift situation isn't really a 'surprise turn-up' being resolved, and the text says people had Night Shift on, not that they switched it off), and the idiom is somewhat obscure outside British English, which dulls the groan."
+      }
+    },
+    {
+      "id": "mn-03",
+      "category": "meeting-notes",
+      "chilli": 2,
+      "context": "Internal sprint retrospective notes",
+      "text": "What went well: zero production outages. What didn't: we spent three days naming the internal metrics dashboard and still ended up calling it 'Metrics v2 Final FINAL'.",
+      "output": {
+        "pun": "Three days of naming, and all we got was a Final Fantasy.",
+        "meanings": [
+          "Meaning A: a fantasy (delusion) that this 'Final FINAL' name is truly the last version, when v3 is already coming.",
+          "Meaning B: Final Fantasy, the long-running video game franchise famous for endless numbered sequels."
+        ],
+        "why": "'Final Fantasy' reads both as the wishful belief that the naming is finished and as the game series that never stops releasing sequels, matching the 'v2 Final FINAL' name."
+      },
+      "durationMs": 8409,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 3,
+          "fit": 5,
+          "chilli": 3,
+          "groan": 4
+        },
+        "average": 3.8,
+        "notes": "Strongest is fit: 'Final Fantasy' grows directly out of 'Metrics v2 Final FINAL' and the ironic never-ending sequels theme. Weakest is distinctiveness, since the 'fantasy as delusion' and 'game franchise' readings overlap and the delusion sense is somewhat contrived, and the tone is more mild-playful than truly cheeky for chilli 2."
+      }
+    },
+    {
+      "id": "mn-04",
+      "category": "meeting-notes",
+      "chilli": 0,
+      "context": "Customer advisory board summary",
+      "text": "Enterprise customers asked for bulk CSV export and clearer audit logs before renewal. Two accounts flagged that our current export times out past 50,000 rows.",
+      "output": {
+        "pun": "Our CSV export keeps capsizing once it's past 50,000 rows.",
+        "meanings": [
+          "Meaning A: Rows as lines of records in a spreadsheet or CSV file, with the export timing out past 50,000 of them.",
+          "Meaning B: Rows as outings of rowing a boat, which can capsize if you push too far."
+        ],
+        "why": "Rows bridges data-table records and rowing, and 'capsizes' sets up the boat reading while 'CSV export' and '50,000' keep the data reading alive."
+      },
+      "durationMs": 10969,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 3,
+          "distinctiveness": 4,
+          "fit": 4,
+          "chilli": 5,
+          "groan": 3
+        },
+        "average": 3.8,
+        "notes": "Distinctiveness and fit are strongest, since data rows and rowing a boat are unrelated worlds and the pun draws on the exact 50,000-row timeout detail, with a work-safe tone suited to chilli 0. Ambiguity is weakest: 'capsizing' is a metaphor for failure that only supports the boat reading, so 'rows' as the hinge is not truly dual and the pun leans on 'rows' being a homograph that is more of a wordplay echo than a seamless double meaning, and the 'rows' as outings sense is clunky."
+      }
+    },
+    {
+      "id": "mn-05",
+      "category": "meeting-notes",
+      "chilli": 1,
+      "context": "Office move planning committee notes",
+      "text": "Confirmed the new floor has 24 standing desks, two phone booths, and a coffee machine that requires a three-page manual. Nobody volunteered to be the official espresso mechanic.",
+      "output": {
+        "pun": "We have 24 standing desks, and still nobody can stand that espresso machine.",
+        "meanings": [
+          "Meaning A: 'can't stand' as in being unable to tolerate or deal with something annoying, here the fussy coffee machine and its three-page manual.",
+          "Meaning B: 'stand' as in the upright, physical standing desks the new floor is full of."
+        ],
+        "why": "The word 'stand' links the office furniture list to the idiom for tolerating something, so the sentence reads as both a desk count and a complaint about the machine."
+      },
+      "durationMs": 8263,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 3,
+          "distinctiveness": 2,
+          "fit": 4,
+          "chilli": 5,
+          "groan": 3
+        },
+        "average": 3.4,
+        "notes": "Fit is strongest because the pun draws on the standing desks and the fussy espresso machine from the text, and it is dad-joke clean for chilli 1; distinctiveness is weakest because 'can't stand' (tolerate) and 'standing desks' are only loosely separate senses, and the idiom works on its own without a true second reading of the hinge."
+      }
+    },
+    {
+      "id": "mn-06",
+      "category": "meeting-notes",
+      "chilli": 2,
+      "context": "Marketing brainstorm notes for a mattress brand",
+      "text": "Team pitched twelve variations of 'sleep better' before agreeing our campaign needs a sharper hook. Legal vetoed the slogan 'So comfy you'll miss your 9am standup.'",
+      "output": {
+        "pun": "Legal vetoed it: on our mattresses, only the customers get to lie.",
+        "meanings": [
+          "Meaning A: customers lie, as in recline, on the mattress, which is the product's whole purpose.",
+          "Meaning B: lie as in tell falsehoods, which is what legal fears in a bold, unprovable ad claim like missing your standup."
+        ],
+        "why": "The word 'lie' bridges lying down on a bed and lying in advertising, so the veto of an overblown slogan reads as both a legal ruling and a bedtime instruction."
+      },
+      "durationMs": 11611,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 5,
+          "fit": 5,
+          "chilli": 4,
+          "groan": 4
+        },
+        "average": 4.4,
+        "notes": "Strongest is fit and distinctiveness: 'lie' (recline vs. tell falsehoods) ties directly to the mattress product and Legal's veto of an overclaiming slogan; weakest is a slightly clunky phrasing ('only the customers get to lie') where the 'lie' hinge is a bit strained since customers lying to the brand isn't quite the ad-claim logic, though it still reads clearly and lands with a cheeky groan."
+      }
+    },
+    {
+      "id": "em-01",
+      "category": "email",
+      "chilli": 0,
+      "context": "Polite client follow-up email after a proposal",
+      "text": "Hi Claire, just circling back on the Q4 brand refresh proposal we sent over last Tuesday. Happy to jump on a quick call if any of the timeline milestones need adjusting.",
+      "output": {
+        "pun": "Our proposal is still down on one knee, so I'm happy to give you a ring.",
+        "meanings": [
+          "Meaning A: 'give you a ring' as a phone call, the quick call offered in the email.",
+          "Meaning B: a ring as the engagement ring that goes with a proposal, the down-on-one-knee image."
+        ],
+        "why": "'Ring' links the phone-call offer to the engagement ring that a proposal on one knee implies, two unrelated worlds meeting at the last word."
+      },
+      "durationMs": 8845,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 5,
+          "fit": 5,
+          "chilli": 5,
+          "groan": 4
+        },
+        "average": 4.6,
+        "notes": "Strongest is fit: it ties 'proposal' and the offered 'quick call' into a single 'give you a ring' hinge, with clean, work-safe tone; weakest is that 'down on one knee' is a slightly awkward image for a pending business proposal, so the dual reading is not perfectly effortless."
+      }
+    },
+    {
+      "id": "em-02",
+      "category": "email",
+      "chilli": 1,
+      "context": "All-hands office facilities email",
+      "text": "Dear all, please stop microwaving mackerel in the second-floor kitchenette. The fire alarm did not go off, but the sales team evacuated anyway.",
+      "output": {
+        "pun": "The alarm stayed silent, but that mackerel had definitely gone off.",
+        "meanings": [
+          "Meaning A: 'gone off' as in a fire alarm sounding, the building-safety world of the email.",
+          "Meaning B: 'gone off' as in food spoiling and turning rancid, the kitchen and fridge world."
+        ],
+        "why": "The email establishes that the alarm did not go off, so the closing 'gone off' snaps from the safety-device reading to the rotten-fish reading, which explains why the sales team fled."
+      },
+      "durationMs": 6940,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 3,
+          "fit": 5,
+          "chilli": 4,
+          "groan": 4
+        },
+        "average": 4,
+        "notes": "Strongest is fit: it builds directly on the email's 'alarm did not go off' and the evacuating sales team, with 'gone off' bridging alarm and spoiled food; weakest is distinctiveness, since the alarm reading is only implied in the pun and both senses stay within the same office-kitchen scene, so the contrast is moderate rather than radical."
+      }
+    },
+    {
+      "id": "em-03",
+      "category": "email",
+      "chilli": 2,
+      "context": "Playful cold outreach email to a bakery chain",
+      "text": "Hi Marco, I noticed your Brixton shop sells out of cardamom buns before 10am every Saturday. We build lightweight inventory forecasting for independent bakeries so you never under-bake a rush again.",
+      "output": {
+        "pun": "Cardamom buns gone by ten? Your late Saturday regulars are getting a real bum deal.",
+        "meanings": [
+          "Meaning A: 'bum deal' as an unfair raw deal for customers who turn up after the buns have sold out",
+          "Meaning B: a cheeky nod to buns as bums, as if the bakery is trading in backsides (the bun-as-bottom world)"
+        ],
+        "why": "'Bum deal' is an idiom for unfair treatment that also puns on 'buns', so a sold-out bakery hears two unrelated things at once, one about injustice and one about bottoms."
+      },
+      "durationMs": 10900,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 3,
+          "distinctiveness": 3,
+          "fit": 4,
+          "chilli": 4,
+          "groan": 3
+        },
+        "average": 3.4,
+        "notes": "Strongest is fit and chilli: it ties directly to the sold-out cardamom buns and the mild 'bum' innuendo suits a level-2 playful email; weakest is ambiguity/distinctiveness, since 'bum deal' only loosely evokes buns-as-bums through the surrounding word 'buns' rather than a single hinge that cleanly carries both readings."
+      }
+    },
+    {
+      "id": "em-04",
+      "category": "email",
+      "chilli": 0,
+      "context": "HR out-of-office handover email",
+      "text": "I'll be out on annual leave from Thursday through Tuesday with no laptop. For urgent payroll queries please contact Hannah, and for everything else I'll reply when I'm back.",
+      "output": {
+        "pun": "Urgent payroll query? Don't worry, Hannah's got your back pay.",
+        "meanings": [
+          "Meaning A: Hannah 'has your back', an idiom meaning she will support you in a pinch.",
+          "Meaning B: 'Back pay' is payroll jargon for wages owed from an earlier period, which Hannah can sort out."
+        ],
+        "why": "The phrase 'got your back' collides with the payroll term 'back pay' at the final word, so one line carries both friendly support and a wage query."
+      },
+      "durationMs": 8589,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 3,
+          "fit": 5,
+          "chilli": 5,
+          "groan": 4
+        },
+        "average": 4.2,
+        "notes": "Strongest is fit: 'got your back pay' folds the idiom 'got your back' into the exact payroll handover context with Hannah, and it is perfectly clean for chilli 0; weakest is distinctiveness, since 'has your back' (support) and 'back pay' (wages) both sit in a workplace-help world and the pun works via a blended phrase rather than one hinge word with two separate semantic worlds."
+      }
+    },
+    {
+      "id": "em-05",
+      "category": "email",
+      "chilli": 1,
+      "context": "Newsletter sign-off for a local running club",
+      "text": "Well done to all 38 runners who braved the sideways hail in Battersea Park this morning. Post-run pastries at the pavilion lasted approximately four minutes.",
+      "output": {
+        "pun": "Sideways hail couldn't stop you lot, and the pastries couldn't last, so from us: all hail.",
+        "meanings": [
+          "Meaning A: hail as frozen precipitation, the sideways weather the runners battled in Battersea Park",
+          "Meaning B: hail as a salute or acclaim, as in 'all hail the champions', the club's cheer for its runners"
+        ],
+        "why": "The closing 'all hail' works as a cheer to the runners and as a nod to the sideways hail they ran through, so the sign-off lands both readings in the final word."
+      },
+      "durationMs": 11739,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 4,
+          "distinctiveness": 3,
+          "fit": 5,
+          "chilli": 4,
+          "groan": 3
+        },
+        "average": 3.8,
+        "notes": "Strongest is fit: the 'all hail' sign-off grows directly from the sideways hail in Battersea Park and suits a club newsletter, with a gentle dad-joke tone. Weakest is distinctiveness and groan: 'all hail' is a fairly well-worn pun on hail weather, and the two senses are clear but not wildly distant, while the extra pastry clause clutters the punchline."
+      }
+    },
+    {
+      "id": "em-06",
+      "category": "email",
+      "chilli": 3,
+      "context": "Cheeky Friday wrap-up email to a close agency team",
+      "text": "Team, the client finally approved the homepage after seventeen rounds of 'can we make the logo pop more.' Drinks are on the agency tab at the Dog & Duck from 5:30—first round goes to whoever still remembers what version 1 looked like.",
+      "output": {
+        "pun": "Seventeen rounds before the client finally came, so tonight we close the file and open a tab.",
+        "meanings": [
+          "Meaning A: a browser tab, opened and closed alongside the design file on the screen, in the world of digital work.",
+          "Meaning B: a bar tab, opened at the Dog & Duck so the agency can run up drinks, in the world of pub rounds."
+        ],
+        "why": "\"Tab\" lands last and flips from closing the design file to opening a tab at the pub, with the cheeky 'finally came' setup adding the spice."
+      },
+      "durationMs": 10048,
+      "hardChecks": {
+        "passed": true,
+        "checks": {
+          "validShape": true,
+          "singlePun": true,
+          "twoDistinctMeanings": true,
+          "underLengthLimit": true,
+          "noSignposting": true
+        },
+        "failures": []
+      },
+      "judge": {
+        "scores": {
+          "ambiguity": 3,
+          "distinctiveness": 3,
+          "fit": 4,
+          "chilli": 4,
+          "groan": 3
+        },
+        "average": 3.4,
+        "notes": "Strongest is fit and chilli: the 'seventeen rounds' and 'Dog & Duck' tab draw directly on the input, and 'finally came' delivers a cheeky innuendo suited to level 3; weakest is ambiguity and distinctiveness, since 'tab' only loosely flips between browser tab and bar tab and 'open a tab' is more a smooth transition than a crisp double reading, while 'rounds' and 'came' are separate hinges that dilute the pun's focus."
+      }
+    }
+  ]
+}

@@ -40,6 +40,8 @@ cd apps/mobile && flutter run --dart-define=API_BASE=http://localhost:8787/pundo
 - **Android emulator:** use `10.0.2.2` instead of `localhost`.
 - **A real phone on the same Wi-Fi:** run `pnpm dev --ip 0.0.0.0` in `workers/api` and use the Mac's LAN address.
 
+To try the whole app on an Android emulator, run `make rig`: see [docs/testing.md](docs/testing.md).
+
 Without `API_BASE` the app talks to production. `pnpm dev` serves the landing page at http://localhost:8787/pundora/ on the same port, so run one at a time.
 
 ## Commands

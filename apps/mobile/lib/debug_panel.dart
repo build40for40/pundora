@@ -13,9 +13,10 @@ const clockSteps = [
 ];
 
 class DebugButton extends StatelessWidget {
-  const DebugButton({super.key, required this.clock});
+  const DebugButton({super.key, required this.clock, this.actions = const []});
 
   final Clock clock;
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +29,7 @@ class DebugButton extends StatelessWidget {
         context: context,
         isScrollControlled: true,
         showDragHandle: true,
-        builder: (_) => DebugPanel(clock: clock),
+        builder: (_) => DebugPanel(clock: clock, actions: actions),
       ),
     );
   }
@@ -62,9 +63,10 @@ class TestClockBanner extends StatelessWidget {
 }
 
 class DebugPanel extends StatelessWidget {
-  const DebugPanel({super.key, required this.clock});
+  const DebugPanel({super.key, required this.clock, this.actions = const []});
 
   final Clock clock;
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -102,6 +104,7 @@ class DebugPanel extends StatelessWidget {
                     onPressed: skew == Duration.zero ? null : clock.reset,
                     child: const Text('Reset'),
                   ),
+                  ...actions,
                 ],
               ),
             ],
