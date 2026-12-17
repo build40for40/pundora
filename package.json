@@ -7,11 +7,11 @@
   "packageManager": "pnpm@12.6.0",
   "scripts": {
     "dev": "pnpm --filter landing dev",
-    "dev:api": "pnpm --filter pundora-api dev",
-    "deploy": "pnpm --filter landing run deploy",
-    "deploy:api": "pnpm --filter pundora-api run deploy",
-    "test": "pnpm --filter pundora-api test",
-    "eval": "pnpm --filter pundora-api run eval",
-    "eval:grade": "pnpm --filter pundora-api run eval:grade"
+    "dev:api": "pnpm --filter @pundora/api dev",
+    "test:api": "pnpm --filter @pundora/api test",
+    "typecheck:api": "pnpm --filter @pundora/api typecheck",
+    "eval": "pnpm --filter @pundora/api run eval",
+    "eval:grade": "pnpm --filter @pundora/api run eval:grade",
+    "deploy": "pnpm --filter landing run deploy"
   }
 }

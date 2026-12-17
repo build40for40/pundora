@@ -1,0 +1,558 @@
+{
+  "version": "1.0",
+  "name": {
+    "app": "Pundora",
+    "direction": "Pull the Other One"
+  },
+  "frame": {
+    "who": "Anyone in a group chat: friends, family, flatmates, work teams. They share their chat in, and share the story back to the same people.",
+    "what": "A pun engine. A chat goes in and comes back as a Wrapped style story: daft numbers, real quotes and terrible puns.",
+    "where": "On a phone, opened from the share sheet, then passed round the group as a link.",
+    "when": "Any time a chat needs a laugh, and above all at the end of a year, a trip or a project.",
+    "why": "Humour pulls you out of tunnel vision and helps things stick. A pun says: hey, I heard you.",
+    "feeling": "A laugh you're slightly ashamed of. Ironic, warm, so bad it's good."
+  },
+  "idea": {
+    "metaphor": "A Christmas cracker, pulled by a graphic designer",
+    "summary": "The cracker gives us the bang, the paper crown and the awful joke. The design gives it a straight face: flat blocks of colour, tidy layouts, black and white photo cut-outs, and one huge slanted punchline. The sillier the joke, the more seriously it's set. Festive at heart, but it works in July.",
+    "tagline": "You said it. We made it punderful.",
+    "subline": "Your group chat's year, in terrible puns.",
+    "never": [
+      "A kids' app: no crayons, googly eyes, cartoon mascots or bouncy rainbow colours",
+      "Christmas overload: no snowflakes, holly, baubles, Santa or red and green together",
+      "Fake craft: no felt, glitter, stitching, washi tape or paper texture behind things",
+      "A soft pastel scrapbook: no florals, lace or handwriting",
+      "A tasteful beige app: no cream backgrounds, thin serifs or burnt orange"
+    ]
+  },
+  "principles": {
+    "items": [
+      "One joke per card. The number sets it up, the pun lands it",
+      "Straight face, silly words: the layout never winks, the copy does all the winking",
+      "Flat blocks of colour, then one daft cut-out on top",
+      "The chat is the star: quote what people really said, and count what really happened",
+      "If it needs explaining, cut it. If it gets a groan, ship it",
+      "Laugh with the group, never at one person"
+    ]
+  },
+  "logo": {
+    "summary": "Seven letters from seven scraps of print, set almost straight. It's the only place the letters are mixed up.",
+    "files": [
+      {
+        "file": "logo/pundora-on-white.svg",
+        "use": "On Paper or Tissue"
+      },
+      {
+        "file": "logo/pundora-on-green.svg",
+        "use": "On Baize"
+      },
+      {
+        "file": "logo/pundora-on-lilac.svg",
+        "use": "On Parma Violet"
+      },
+      {
+        "file": "logo/pundora-on-yellow.svg",
+        "use": "On Custard"
+      },
+      {
+        "file": "logo/pundora-on-maroon.svg",
+        "use": "On Port"
+      }
+    ],
+    "rules": [
+      "Pick the file that matches the background, so no scrap ever disappears into it",
+      "At least 96px wide, with one scrap of clear space all round",
+      "Never retype it, recolour it, straighten it or put it on a photo",
+      "In a sentence the name is just Pundora, in the same font as the words around it"
+    ]
+  },
+  "colour": {
+    "palette": [
+      {
+        "group": "base",
+        "name": "Paper",
+        "token": "paper",
+        "hex": "#FFFFFF",
+        "use": "App screens, the summary card, text on Baize and Port"
+      },
+      {
+        "group": "base",
+        "name": "Tissue",
+        "token": "tissue",
+        "hex": "#E9ECEF",
+        "use": "Quiet panels, inputs, disabled buttons"
+      },
+      {
+        "group": "anchor",
+        "name": "Port",
+        "token": "port",
+        "hex": "#5C0F2C",
+        "use": "All text, main buttons, chart bars, the dark card. We use it instead of black"
+      },
+      {
+        "group": "anchor",
+        "name": "Faded Port",
+        "token": "port-faded",
+        "hex": "#7F4A5C",
+        "use": "Placeholders and disabled labels only"
+      },
+      {
+        "group": "accent",
+        "name": "Baize",
+        "token": "baize",
+        "hex": "#00804D",
+        "use": "The lead colour: first card, covers, the one bar that matters in a chart"
+      },
+      {
+        "group": "accent",
+        "name": "Custard",
+        "token": "custard",
+        "hex": "#FFE14D",
+        "use": "Circles and blocks behind cut-outs, numbers on Port, warnings"
+      },
+      {
+        "group": "accent",
+        "name": "Parma Violet",
+        "token": "violet",
+        "hex": "#C3AEFF",
+        "use": "Whole cards and second blocks, the cool one that stops it looking like Christmas"
+      }
+    ],
+    "proportions": {
+      "base": 40,
+      "anchor": 20,
+      "accent": 40,
+      "note": "Measured across a whole story, not one card. App screens outside the story are calmer: mostly Paper, with one block of colour."
+    },
+    "rules": [
+      "Every card has one main colour, and no two cards in a row share it",
+      "Two or three flat blocks per card at most, with hard edges",
+      "The blue of the crown and the present lives in the photos only. It's never a colour for type, buttons or panels"
+    ],
+    "never": [
+      "Black text or black backgrounds",
+      "Gradients, shadows, glows or see-through colours",
+      "White text on Custard or Parma Violet",
+      "Port text on Baize",
+      "Baize on Port (except in the logo), or red anywhere near Baize",
+      "Colour as the only way to tell things apart: add a label"
+    ],
+    "contrast": [
+      {
+        "text": "Port",
+        "on": "Paper",
+        "ratio": 13.4,
+        "result": "AA",
+        "use": "Text everywhere"
+      },
+      {
+        "text": "Paper",
+        "on": "Port",
+        "ratio": 13.4,
+        "result": "AA",
+        "use": "Buttons, the dark card"
+      },
+      {
+        "text": "Port",
+        "on": "Custard",
+        "ratio": 10.3,
+        "result": "AA",
+        "use": "Text on yellow cards"
+      },
+      {
+        "text": "Custard",
+        "on": "Port",
+        "ratio": 10.3,
+        "result": "AA",
+        "use": "Numbers on the dark card"
+      },
+      {
+        "text": "Port",
+        "on": "Tissue",
+        "ratio": 11.3,
+        "result": "AA",
+        "use": "Text in panels and inputs"
+      },
+      {
+        "text": "Port",
+        "on": "Violet",
+        "ratio": 6.9,
+        "result": "AA",
+        "use": "Text on lilac cards"
+      },
+      {
+        "text": "Violet",
+        "on": "Port",
+        "ratio": 6.9,
+        "result": "AA",
+        "use": "Small labels on the dark card"
+      },
+      {
+        "text": "Paper",
+        "on": "Baize",
+        "ratio": 5.0,
+        "result": "AA",
+        "use": "Text on green cards"
+      },
+      {
+        "text": "Faded",
+        "on": "Tissue",
+        "ratio": 5.8,
+        "result": "AA",
+        "use": "Placeholders, disabled labels"
+      },
+      {
+        "text": "Custard",
+        "on": "Baize",
+        "ratio": 3.8,
+        "result": "Large text only, 24px and up",
+        "use": "Big numbers, logo letters"
+      },
+      {
+        "text": "Port",
+        "on": "Baize",
+        "ratio": 2.6,
+        "result": "Never for text",
+        "use": "Shapes only"
+      },
+      {
+        "text": "Paper",
+        "on": "Violet",
+        "ratio": 1.9,
+        "result": "Never for text",
+        "use": "Shapes only"
+      },
+      {
+        "text": "Paper",
+        "on": "Custard",
+        "ratio": 1.3,
+        "result": "Never for text",
+        "use": "Shapes only"
+      }
+    ]
+  },
+  "typography": {
+    "faces": [
+      {
+        "role": "Display",
+        "family": "Shrikhand",
+        "weights": [
+          400
+        ],
+        "source": "https://fonts.google.com/specimen/Shrikhand",
+        "use": "Numbers, puns and headlines. Fat, slanted and far too pleased with itself"
+      },
+      {
+        "role": "Everything else",
+        "family": "Figtree",
+        "weights": [
+          500,
+          600,
+          700
+        ],
+        "source": "https://fonts.google.com/specimen/Figtree",
+        "use": "Labels, body, buttons, quotes. The straight man of the double act"
+      }
+    ],
+    "scale": [
+      {
+        "name": "Number",
+        "family": "Shrikhand",
+        "weight": 400,
+        "size": 104,
+        "lineHeight": 0.9,
+        "tracking": "-0.03em",
+        "sample": "500"
+      },
+      {
+        "name": "Headline",
+        "family": "Shrikhand",
+        "weight": 400,
+        "size": 40,
+        "lineHeight": 1.06,
+        "tracking": "-0.01em",
+        "sample": "2026 is pun and done."
+      },
+      {
+        "name": "Pun",
+        "family": "Shrikhand",
+        "weight": 400,
+        "size": 28,
+        "lineHeight": 1.06,
+        "tracking": "-0.01em",
+        "sample": "You lot are seriously gif-ted."
+      },
+      {
+        "name": "Label",
+        "family": "Figtree",
+        "weight": 600,
+        "size": 19,
+        "lineHeight": 1.2,
+        "tracking": "0",
+        "sample": "GIFs shared. That's more than one a day."
+      },
+      {
+        "name": "Button",
+        "family": "Figtree",
+        "weight": 600,
+        "size": 17,
+        "lineHeight": 1,
+        "tracking": "0",
+        "sample": "Pull your own cracker"
+      },
+      {
+        "name": "Body",
+        "family": "Figtree",
+        "weight": 500,
+        "size": 16,
+        "lineHeight": 1.45,
+        "tracking": "0",
+        "sample": "Share a chat in and we'll find the jokes."
+      },
+      {
+        "name": "Note",
+        "family": "Figtree",
+        "weight": 500,
+        "size": 13,
+        "lineHeight": 1.35,
+        "tracking": "0",
+        "sample": "One bubble for every welcome message"
+      }
+    ],
+    "rules": [
+      "Sizes are for a 390px wide phone. Scale Shrikhand up on bigger screens, keep Figtree close to these",
+      "Shrikhand never goes under 24px, and never runs past four lines",
+      "Shrikhand has one weight: never fake a bold, never set it in capitals, never straighten it",
+      "Puns are 12 words or fewer. If it doesn't fit, rewrite the pun before you shrink the type",
+      "Keep a hyphenated pun on one line: gif-ted, never gif- then ted",
+      "Always left aligned. Centre only the link at the bottom of the last card"
+    ]
+  },
+  "imagery": {
+    "summary": "Deadpan 1950s style photographs of people and hands in black and white, plus one daft object in full colour. Cut out cleanly and dropped on flat colour.",
+    "rules": [
+      "People, hands and animals are always black and white. Food and objects are always full colour",
+      "One cut-out per card, big enough to be funny, breaking out of its colour block",
+      "The picture is the pun's straight man: an owl for night owls, a thumb for the chattiest person",
+      "Clean scissor edges, no white outline, no shadow, no tilt",
+      "Every person is invented. Never use or copy a photo of anybody in the chat, or a real public figure"
+    ],
+    "set": [
+      {
+        "file": "imagery/man.webp",
+        "what": "Man laughing",
+        "use": "Cover and landing page"
+      },
+      {
+        "file": "imagery/woman.webp",
+        "what": "Woman groaning into her palm",
+        "use": "After an especially bad pun"
+      },
+      {
+        "file": "imagery/wave.webp",
+        "what": "Doorman waving",
+        "use": "New people joining"
+      },
+      {
+        "file": "imagery/hands.webp",
+        "what": "Hands pulling a cracker",
+        "use": "Opening and loading"
+      },
+      {
+        "file": "imagery/owl.webp",
+        "what": "Barn owl",
+        "use": "Late night messages"
+      },
+      {
+        "file": "imagery/thumb.webp",
+        "what": "Giant thumb",
+        "use": "Who types the most"
+      },
+      {
+        "file": "imagery/loaf.webp",
+        "what": "Loaf in a paper crown",
+        "use": "Quote cards about food"
+      },
+      {
+        "file": "imagery/gift.webp",
+        "what": "Badly wrapped present",
+        "use": "GIFs and things shared"
+      },
+      {
+        "file": "imagery/pint.webp",
+        "what": "Pint",
+        "use": "Plans that never happened"
+      },
+      {
+        "file": "imagery/ginger.webp",
+        "what": "Unimpressed gingerbread man",
+        "use": "Errors and empty screens"
+      }
+    ],
+    "makeMore": "brand/imagery/generate.py holds the prompts. Add a subject and keep the rest of the prompt, so the set stays consistent. Aim for about 30.",
+    "referenceOnly": [
+      "The Collage Kit Vol. 2 cover: bold blocks, photo cut-outs, odd lettering",
+      "Granola: black and white objects on flat colour",
+      "Spotify Wrapped: one stat per card, made to be shared",
+      "For mood only. Never copy their pictures, lettering, logos or layouts"
+    ]
+  },
+  "components": {
+    "shapes": "Colour blocks and cards have square corners. Buttons are full pills. Circles only go behind a cut-out. No shadows or outlines.",
+    "items": [
+      {
+        "name": "Primary button",
+        "spec": "52px tall full pill (never under 48px), Port with Paper text, Figtree 600 at 17px. One per screen. On Port it flips to Custard with Port text"
+      },
+      {
+        "name": "Secondary button",
+        "spec": "Same size, see-through, 2px Port border and Port text. On Port or Baize the border and text are Paper"
+      },
+      {
+        "name": "Button states",
+        "spec": "Pressed: shrinks to 97%. Focus: 3px ring in the text colour of the card, with a 3px gap. Disabled: Tissue with Faded Port text. Loading: keeps its width and says Finding the puns"
+      },
+      {
+        "name": "Input",
+        "spec": "At least 52px tall, Tissue, square corners, Port text, Faded Port placeholder, label above. Focus: 3px Port ring. Error: Custard panel below, with what went wrong and how to fix it"
+      },
+      {
+        "name": "Stat card",
+        "spec": "9:16. Logo top left, number, label, one simple chart, pun, small note. The chart is countable things (51 bubbles, 37 pints) or plain bars"
+      },
+      {
+        "name": "Quote card",
+        "spec": "9:16. Cut-out on colour on top, pun under it on Paper, then who said what and when, word for word"
+      },
+      {
+        "name": "Summary card",
+        "spec": "Always last. Headline, five tiles in the palette, and the button to make your own"
+      },
+      {
+        "name": "Progress bar",
+        "spec": "One 4px segment per card along the top. Seen is solid, still to come is the same colour at 35%"
+      },
+      {
+        "name": "Chilli level",
+        "spec": "Four choices from 0 to 3, each at least 48px, always with a word as well as the chillies. The chosen one is Port with Paper text"
+      },
+      {
+        "name": "Icons",
+        "spec": "Simple 2px lines with round ends, in Port or Paper. Lucide is a good free set. No emoji in the design itself"
+      }
+    ]
+  },
+  "layout": {
+    "spacing": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64
+    ],
+    "radii": {
+      "block": "0",
+      "pill": "999px"
+    },
+    "rules": [
+      "Phone first: everything works at 390px wide with 24px side margins",
+      "Stories are 9:16, 360 by 640, exported at 1080 by 1920",
+      "Every stat card reads in the same order: number, label, chart, pun",
+      "Keep the top 64px and bottom 24px of a story clear, apart from the logo and progress bar",
+      "Alternate stat cards and quote cards, and finish on the summary. Eight to twelve cards a story"
+    ]
+  },
+  "motion": {
+    "rules": [
+      "Cards snap like a cracker: the block lands first, the cut-out drops on it, the pun comes last",
+      "200 to 300ms each, ease out, one small overshoot on the cut-out only",
+      "Hold the pun back for about half a second. Timing is the joke",
+      "With reduced motion on, everything simply appears"
+    ]
+  },
+  "voice": {
+    "rules": [
+      "Deadpan. Say the pun as if it's a perfectly normal sentence",
+      "Never point at the joke: no 'pun intended', no 'get it?', no exclamation marks, no crying laughing emoji",
+      "Short and British. Plain words around the pun, so the pun stands out",
+      "Facts stay facts: the number and the quote are always true, only the pun is silly",
+      "Never joke about someone's looks, health, money, grief or love life, whatever the chilli level",
+      "40 for 40 house rules: no corporate language, no dashes mid-sentence, times in UK time"
+    ],
+    "samples": [
+      "You said it. We made it punderful.",
+      "All 51 got a hello. That's proper hi fidelity.",
+      "Dave never brought the bread. He's been loafing ever since.",
+      "19,248 messages. You do have jobs, right?"
+    ],
+    "buttons": [
+      "Pull the cracker",
+      "Next groan",
+      "Pull your own cracker"
+    ],
+    "insteadOf": [
+      [
+        "Generate your AI-powered insights",
+        "Pull the cracker"
+      ],
+      [
+        "Oops! Something went wrong",
+        "That one was a dud. Try pulling it again."
+      ],
+      [
+        "You have no stories yet",
+        "Nothing to groan at yet. Share a chat in."
+      ]
+    ]
+  },
+  "audiences": {
+    "views": [
+      "One view for everybody. There's no admin or business view",
+      "A work chat gets the same look with a lower chilli level and gentler puns"
+    ]
+  },
+  "references": {
+    "liked": [
+      {
+        "ref": "Collage Kit Vol. 2 cover",
+        "why": "Professional graphic design with a sense of humour: strong blocks, cut-outs, characterful lettering"
+      },
+      {
+        "ref": "Granola",
+        "why": "Objects on flat colour, arty without being precious"
+      },
+      {
+        "ref": "Charity shop mix of green, lilac, yellow and maroon",
+        "why": "Colours that shouldn't work together and do. Festive without being Christmas"
+      },
+      {
+        "ref": "Spotify Wrapped",
+        "why": "Your own numbers, told as a story you want to share"
+      }
+    ],
+    "disliked": [
+      {
+        "ref": "Soft craft scrapbook, gingerbread and icing pastels",
+        "why": "Tried first: too soft, and it left half the audience out"
+      },
+      {
+        "ref": "Cream, serif and burnt orange",
+        "why": "Tried second: looked like every other AI made page"
+      },
+      {
+        "ref": "Bricolage Grotesque headlines",
+        "why": "Right colours, wrong font. Too polite for a bad joke"
+      }
+    ]
+  },
+  "openQuestions": {
+    "items": [
+      "The app icon: not designed yet. The P scrap is the obvious start",
+      "What each chilli level is called",
+      "The other 20 or so cut-outs, once we know which stories come up most"
+    ]
+  }
+}

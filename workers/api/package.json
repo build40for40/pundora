@@ -1,23 +1,23 @@
 {
-  "name": "pundora-api",
+  "name": "@pundora/api",
   "version": "0.0.0",
   "private": true,
-  "description": "Cloudflare Worker API for Pundora's pun engine.",
+  "description": "The pundora api Worker.",
   "type": "module",
   "scripts": {
-    "dev": "pnpm wrangler dev --port 8788",
-    "deploy": "pnpm wrangler deploy",
-    "typecheck": "tsc --noEmit",
-    "types": "pnpm wrangler types",
+    "dev": "pnpm wrangler dev",
     "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "types": "wrangler types --env-interface Env",
     "eval": "tsx evals/run.ts",
     "eval:grade": "tsx evals/grade-server.ts",
     "wrangler": "env -u CLOUDFLARE_API_KEY -u CLOUDFLARE_EMAIL wrangler --profile 40for40"
   },
   "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.6.0",
     "tsx": "^4.19.3",
-    "typescript": "^5.8.2",
-    "vitest": "^3.1.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0",
     "wrangler": "^4.158.0"
   }
 }

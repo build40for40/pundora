@@ -1,0 +1,40 @@
+/* Made by brand/build.py from brand/brand.json. Change that, not this. */
+:root {
+  --paper: #ffffff;
+  --tissue: #e9ecef;
+  --port: #5c0f2c;
+  --port-faded: #7f4a5c;
+  --baize: #00804d;
+  --custard: #ffe14d;
+  --violet: #c3aeff;
+
+  --font-display: "Shrikhand", "Georgia", serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+
+  --text-number: 400 6.5rem/0.9 var(--font-display);
+  --tracking-number: -0.03em;
+  --text-headline: 400 2.5rem/1.06 var(--font-display);
+  --tracking-headline: -0.01em;
+  --text-pun: 400 1.75rem/1.06 var(--font-display);
+  --tracking-pun: -0.01em;
+  --text-label: 600 1.1875rem/1.2 var(--font-body);
+  --tracking-label: 0;
+  --text-button: 600 1.0625rem/1 var(--font-body);
+  --tracking-button: 0;
+  --text-body: 500 1rem/1.45 var(--font-body);
+  --tracking-body: 0;
+  --text-note: 500 0.8125rem/1.35 var(--font-body);
+  --tracking-note: 0;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-block: 0;
+  --radius-pill: 999px;
+}

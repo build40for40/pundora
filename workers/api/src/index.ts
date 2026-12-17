@@ -10,6 +10,8 @@ import {
   type PunRequest,
 } from "./types.js";
 
+const BASE_PATH = "/pundora/api/v1";
+
 const CORS_HEADERS: Record<string, string> = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, POST, OPTIONS",
@@ -111,9 +113,20 @@ export async function handleRequest(
     return new Response(null, { status: 204, headers: CORS_HEADERS });
   }
 
-  if (path === "/pundora/api/v1/health") {
+  if (path === `${BASE_PATH}/greeting`) {
     if (request.method !== "GET") {
-      return jsonResponse({ error: "Method not allowed." }, 405);
+      return jsonResponse({ error: "method_not_allowed" }, 405, {
+        Allow: "GET",
+      });
+    }
+    return jsonResponse({ message: "The Worker says hi" }, 200);
+  }
+
+  if (path === `${BASE_PATH}/health`) {
+    if (request.method !== "GET") {
+      return jsonResponse({ error: "method_not_allowed" }, 405, {
+        Allow: "GET",
+      });
     }
     return jsonResponse(
       {
@@ -126,9 +139,11 @@ export async function handleRequest(
     );
   }
 
-  if (path === "/pundora/api/v1/pun") {
+  if (path === `${BASE_PATH}/pun`) {
     if (request.method !== "POST") {
-      return jsonResponse({ error: "Method not allowed. Use POST." }, 405);
+      return jsonResponse({ error: "Method not allowed. Use POST." }, 405, {
+        Allow: "POST",
+      });
     }
 
     let rawBody: unknown;
@@ -204,11 +219,11 @@ export async function handleRequest(
     }
   }
 
-  return jsonResponse({ error: "Not found." }, 404);
+  return jsonResponse({ error: "not_found" }, 404);
 }
 
 export default {
-  async fetch(request: Request, env: ApiEnv): Promise<Response> {
+  async fetch(request, env): Promise<Response> {
     return handleRequest(request, env);
   },
-};
+} satisfies ExportedHandler<Env>;
