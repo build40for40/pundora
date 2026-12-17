@@ -1,4 +1,5 @@
 import { generatePunWithClaude, ModelUpstreamError } from "./claude.js";
+import { mockPun } from "./mock.js";
 import { PROMPT_VERSION } from "./prompt.js";
 import {
   DEFAULT_ANTHROPIC_MODEL,
@@ -134,6 +135,7 @@ export async function handleRequest(
         service: "pundora-api",
         promptVersion: PROMPT_VERSION,
         configured: Boolean(env.ANTHROPIC_API_KEY?.trim()),
+        engine: env.ENGINE === "mock" ? "mock" : "claude",
       },
       200
     );
@@ -156,6 +158,12 @@ export async function handleRequest(
     const validation = validatePunRequest(rawBody);
     if (!validation.ok) {
       return jsonResponse({ error: validation.error }, 400);
+    }
+
+    if (env.ENGINE === "mock") {
+      return jsonResponse(mockPun(validation.data), 200, {
+        "x-pundora-prompt-version": "mock",
+      });
     }
 
     const apiKey = env.ANTHROPIC_API_KEY?.trim();

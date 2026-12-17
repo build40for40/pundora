@@ -141,6 +141,19 @@ describe("POST /pundora/api/v1/pun", () => {
     expect(badChilli.status).toBe(400);
   });
 
+  it("returns a canned pun from the mock engine with no key", async () => {
+    const res = await handleRequest(
+      makeRequest("/pundora/api/v1/pun", {
+        body: { text: "Our deploy pipeline broke right before lunch.", chilli: 1 },
+      }),
+      { ENGINE: "mock" }
+    );
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { pun: string; meanings: string[] };
+    expect(body.pun.length).toBeGreaterThan(0);
+    expect(body.meanings).toHaveLength(2);
+  });
+
   it("returns 503 when ANTHROPIC_API_KEY is not configured", async () => {
     const res = await handleRequest(
       makeRequest("/pundora/api/v1/pun", {
