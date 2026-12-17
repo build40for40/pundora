@@ -21,6 +21,8 @@ export interface ApiEnv {
   PUBLIC_BASE?: string;
   /** The recap store. Missing in production until the bucket exists. */
   RECAPS?: R2Bucket;
+  /** The viewer's pictures, logos and fonts (workers/api/public). */
+  ASSETS?: Fetcher;
 }
 
 export const MAX_TEXT_LENGTH = 1000;

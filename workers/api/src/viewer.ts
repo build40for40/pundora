@@ -10,6 +10,11 @@ const TOKENS = `:root{--paper:#ffffff;--tissue:#e9ecef;--port:#5c0f2c;--port-fad
 --text-label:600 1.1875rem/1.2 var(--font-body);--text-button:600 1.0625rem/1 var(--font-body);--text-body:500 1rem/1.45 var(--font-body);--text-note:500 .8125rem/1.35 var(--font-body);
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--radius-block:0;--radius-pill:999px}`;
 
+// The Worker serves these itself (workers/api/public, from scripts/sync-viewer-assets.sh).
+const ASSET = "/pundora/api/v1/viewer";
+const FONTS = `@font-face{font-family:"Figtree";src:url(${ASSET}/fonts/Figtree.ttf) format("truetype");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Shrikhand";src:url(${ASSET}/fonts/Shrikhand-Regular.ttf) format("truetype");font-weight:400;font-display:swap}`;
+
 // Text colour per card colour, only the pairs the brand allows.
 const INK: Record<CardColour, string> = {
   baize: "var(--paper)",
@@ -26,10 +31,10 @@ const LOGO: Record<CardColour, string> = {
   paper: "pundora-on-white.svg",
 };
 const SITE = "https://build40for40.com/pundora";
-const IMAGES = new Set(["man", "woman", "hands"]);
+const IMAGES = new Set(["man", "woman", "hands", "pint", "loaf", "owl", "thumb", "wave", "gift", "ginger"]);
 
 function cardHtml(c: Card, i: number, total: number): string {
-  const img = c.image && IMAGES.has(c.image) ? `<img class="cut" src="${SITE}/img/${c.image}.webp" alt="">` : "";
+  const img = c.image && IMAGES.has(c.image) ? `<img class="cut" src="${ASSET}/img/${c.image}.webp" alt="">` : "";
   let body = "";
   if (c.kind === "cover") {
     body = `<p class="num">${esc(c.number)}</p><p class="label">${esc(c.label)}</p><h2 class="head">${esc(c.title)}</h2>`;
@@ -42,7 +47,7 @@ function cardHtml(c: Card, i: number, total: number): string {
     const tiles = (c.tiles ?? []).map((t) => `<li><b>${esc(t.value)}</b> ${esc(t.label)}</li>`).join("");
     body = `<h2 class="head">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul><p class="end"><a class="pill" href="${SITE}/">Pull your own cracker</a></p><p class="end"><a class="plain" href="${SITE}/">build40for40.com/pundora</a></p>`;
   }
-  return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" aria-label="${esc(c.alt)}" data-i="${i}"><img class="logo" src="${SITE}/img/${LOGO[c.colour]}" alt="Pundora" width="96">${img}${body}<span class="n">${i + 1}/${total}</span></section>`;
+  return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" aria-label="${esc(c.alt)}" data-i="${i}"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Pundora" width="96">${img}${body}<span class="n">${i + 1}/${total}</span></section>`;
 }
 
 const PAGE_CSS = `
@@ -66,13 +71,13 @@ footer{background:var(--port);padding:var(--space-5)}
 `;
 
 const HEAD = (title: string) =>
-  `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Shrikhand&display=swap" rel="stylesheet"><style>${TOKENS}${PAGE_CSS}</style></head>`;
+  `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title><style>${FONTS}${TOKENS}${PAGE_CSS}</style></head>`;
 
 export function viewerPage(chatName: string, cards: Card[]): string {
   const rail = cards.map((c, i) => cardHtml(c, i, cards.length)).join("");
   return `${HEAD(`${chatName} on Pundora`)}<body><main><div class="rail" id="rail">${rail}</div>
 <div class="bar"><button class="btn" id="next">Next groan</button><button class="btn sec" id="back" disabled>Go back</button></div></main>
-<footer><img src="${SITE}/img/pundora-on-maroon.svg" alt="Pundora" width="96"></footer>
+<footer><img src="${ASSET}/img/pundora-on-maroon.svg" alt="Pundora" width="96"></footer>
 <script>
 const rail=document.getElementById('rail'),cs=[...rail.children],next=document.getElementById('next'),back=document.getElementById('back');
 let i=0;const go=n=>{i=Math.max(0,Math.min(cs.length-1,n));rail.scrollTo({left:cs[i].offsetLeft-rail.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
