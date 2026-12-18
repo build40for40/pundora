@@ -1,11 +1,11 @@
-import { generatePunWithOpenAI, ModelUpstreamError } from "./claude.js";
+import { generatePunWithClaude, ModelUpstreamError } from "./claude.js";
 import { mockPun } from "./mock.js";
 import { handleWraps } from "./wraps.js";
 import { handleRecap } from "./recap/routes.ts";
 import { handleWrappedRequest, type WrappedEnv } from "./wrapped/routes.js";
 import { PROMPT_VERSION } from "./prompt.js";
 import {
-  DEFAULT_OPENAI_MODEL,
+  DEFAULT_ANTHROPIC_MODEL,
   DEFAULT_CHILLI,
   MAX_CONTEXT_LENGTH,
   MAX_TEXT_LENGTH,
@@ -144,8 +144,8 @@ export async function handleRequest(
         ok: true,
         service: "pundora-api",
         promptVersion: PROMPT_VERSION,
-        configured: Boolean(env.OPENAI_API_KEY?.trim()),
-        engine: env.ENGINE === "mock" ? "mock" : "openai",
+        configured: Boolean(env.ANTHROPIC_API_KEY?.trim()),
+        engine: env.ENGINE === "mock" ? "mock" : "claude",
       },
       200
     );
@@ -176,28 +176,28 @@ export async function handleRequest(
       });
     }
 
-    const apiKey = env.OPENAI_API_KEY?.trim();
+    const apiKey = env.ANTHROPIC_API_KEY?.trim();
     if (!apiKey) {
       console.log(
         JSON.stringify({
           event: "pun_unavailable",
-          reason: "missing_openai_api_key",
+          reason: "missing_anthropic_api_key",
         })
       );
       return jsonResponse(
         {
           error:
-            "Pun engine is not configured yet (OPENAI_API_KEY secret is not set).",
+            "Pun engine is not configured yet (ANTHROPIC_API_KEY secret is not set).",
         },
         503
       );
     }
 
-    const model = env.OPENAI_MODEL?.trim() || DEFAULT_OPENAI_MODEL;
+    const model = env.ANTHROPIC_MODEL?.trim() || DEFAULT_ANTHROPIC_MODEL;
     const startedAt = Date.now();
 
     try {
-      const result = await generatePunWithOpenAI({
+      const result = await generatePunWithClaude({
         apiKey,
         model,
         request: validation.data,

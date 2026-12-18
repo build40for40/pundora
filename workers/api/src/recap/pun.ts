@@ -1,8 +1,8 @@
-import { generatePunWithOpenAI } from "../claude.js";
+import { generatePunWithClaude } from "../claude.js";
 import { mockPun } from "../mock.js";
 import { buildSinglePunSystemPrompt } from "../prompt-v03.js";
 import judgePrompt from "../prompts/pun-judge.md";
-import { DEFAULT_OPENAI_MODEL, MAX_CONTEXT_LENGTH, MAX_TEXT_LENGTH } from "../types.js";
+import { DEFAULT_ANTHROPIC_MODEL, MAX_CONTEXT_LENGTH, MAX_TEXT_LENGTH } from "../types.js";
 import { callJson, type ModelClient } from "./model.ts";
 import { type Licence, PunJudgement, PunResult } from "./types.ts";
 
@@ -89,7 +89,7 @@ export class Card614PunClient implements PunClient {
 
   constructor(options: Card614PunClientOptions) {
     this.apiKey = options.apiKey;
-    this.model = options.model ?? DEFAULT_OPENAI_MODEL;
+    this.model = options.model ?? DEFAULT_ANTHROPIC_MODEL;
     this.fetchImpl = options.fetchImpl;
   }
 
@@ -98,7 +98,7 @@ export class Card614PunClient implements PunClient {
     if (!text) return null;
     const context = buildCard614Context(req.context);
 
-    const out = await generatePunWithOpenAI({
+    const out = await generatePunWithClaude({
       apiKey: this.apiKey,
       model: this.model,
       request: { text, chilli: req.chilli, context },

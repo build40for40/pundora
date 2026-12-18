@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { DEFAULT_OPENAI_MODEL, MAX_CONTEXT_LENGTH, MAX_TEXT_LENGTH } from "../types.js";
+import { DEFAULT_ANTHROPIC_MODEL, MAX_CONTEXT_LENGTH, MAX_TEXT_LENGTH } from "../types.js";
 import { Card614PunClient, MockCard614PunClient } from "./pun.ts";
 
 function extractTag(content: string, tag: string): string | null {
@@ -8,22 +8,21 @@ function extractTag(content: string, tag: string): string | null {
 }
 
 describe("Card614PunClient", () => {
-  it("calls OpenAI via generatePunWithOpenAI and returns { pun, meanings, why }", async () => {
+  it("calls Anthropic via generatePunWithClaude and returns { pun, meanings, why }", async () => {
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
       new Response(
         JSON.stringify({
-          choices: [
+          content: [
             {
-              message: {
-                content: JSON.stringify({
-                  pun: "Everyone argued about the bins, so Sam had to refuse.",
-                  meanings: [
-                    "Refuse: household rubbish",
-                    "Refuse: to decline to take the bins out",
-                  ],
-                  why: "'Refuse' bridges both the bin waste and Sam declining the chore.",
-                }),
-              },
+              type: "text",
+              text: JSON.stringify({
+                pun: "Everyone argued about the bins, so Sam had to refuse.",
+                meanings: [
+                  "Refuse: household rubbish",
+                  "Refuse: to decline to take the bins out",
+                ],
+                why: "'Refuse' bridges both the bin waste and Sam declining the chore.",
+              }),
             },
           ],
         }),
@@ -54,16 +53,16 @@ describe("Card614PunClient", () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, init] = fetchMock.mock.calls[0]!;
-    expect(url).toBe("https://api.openai.com/v1/chat/completions");
+    expect(url).toBe("https://api.anthropic.com/v1/messages");
     expect(init?.method).toBe("POST");
-    expect((init?.headers as Record<string, string>).authorization).toBe("Bearer test-key");
+    expect((init?.headers as Record<string, string>)["x-api-key"]).toBe("test-key");
 
     const body = JSON.parse(String(init?.body)) as {
       model: string;
       messages: Array<{ role: string; content: string }>;
     };
-    expect(body.model).toBe(DEFAULT_OPENAI_MODEL);
-    const userPrompt = body.messages[1]!.content;
+    expect(body.model).toBe(DEFAULT_ANTHROPIC_MODEL);
+    const userPrompt = body.messages[0]!.content;
     expect(extractTag(userPrompt, "chilli_level")).toContain("2 - Playful & Cheeky");
     expect(extractTag(userPrompt, "room_context")).toBe("Housemates group chat.");
     const inputText = extractTag(userPrompt, "input_text");
@@ -76,15 +75,14 @@ describe("Card614PunClient", () => {
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
       new Response(
         JSON.stringify({
-          choices: [
+          content: [
             {
-              message: {
-                content: JSON.stringify({
-                  pun: "The sourdough debate had a lot of dough to prove.",
-                  meanings: ["Prove: bread rising", "Prove: win an argument"],
-                  why: "'Prove' works for both baking and arguing.",
-                }),
-              },
+              type: "text",
+              text: JSON.stringify({
+                pun: "The sourdough debate had a lot of dough to prove.",
+                meanings: ["Prove: bread rising", "Prove: win an argument"],
+                why: "'Prove' works for both baking and arguing.",
+              }),
             },
           ],
         }),
@@ -94,7 +92,7 @@ describe("Card614PunClient", () => {
 
     const client = new Card614PunClient({
       apiKey: "test-key",
-      model: "gpt-custom-test",
+      model: "claude-custom-test",
       fetchImpl: fetchMock,
     });
 
@@ -109,23 +107,22 @@ describe("Card614PunClient", () => {
       model: string;
       messages: Array<{ role: string; content: string }>;
     };
-    expect(body.model).toBe("gpt-custom-test");
-    expect(extractTag(body.messages[1]!.content, "room_context")).toBeNull();
+    expect(body.model).toBe("claude-custom-test");
+    expect(extractTag(body.messages[0]!.content, "room_context")).toBeNull();
   });
 
   it("truncates long text, quotes, and context safely to MAX_TEXT_LENGTH and MAX_CONTEXT_LENGTH", async () => {
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
       new Response(
         JSON.stringify({
-          choices: [
+          content: [
             {
-              message: {
-                content: JSON.stringify({
-                  pun: "Long story short, it was a tall tale.",
-                  meanings: ["Tall: physically high", "Tall tale: exaggerated story"],
-                  why: "'Tall' plays on both length and exaggeration.",
-                }),
-              },
+              type: "text",
+              text: JSON.stringify({
+                pun: "Long story short, it was a tall tale.",
+                meanings: ["Tall: physically high", "Tall tale: exaggerated story"],
+                why: "'Tall' plays on both length and exaggeration.",
+              }),
             },
           ],
         }),
@@ -152,7 +149,7 @@ describe("Card614PunClient", () => {
     const body = JSON.parse(String(init?.body)) as {
       messages: Array<{ role: string; content: string }>;
     };
-    const userPrompt = body.messages[1]!.content;
+    const userPrompt = body.messages[0]!.content;
     const sentText = extractTag(userPrompt, "input_text");
     const sentContext = extractTag(userPrompt, "room_context");
 

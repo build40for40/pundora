@@ -29,7 +29,7 @@ export async function handleRecap(request: Request, path: string, base: string, 
 }
 
 async function startRecap(request: Request, env: Env): Promise<Response> {
-  if (env.RECAP_MODEL !== "fake" && !env.OPENAI_API_KEY) return Response.json({ error: "not_configured" }, { status: 503 });
+  if (env.RECAP_MODEL !== "fake" && !env.ANTHROPIC_API_KEY) return Response.json({ error: "not_configured" }, { status: 503 });
   const tooBig = () => Response.json({ error: "too_large", limit_bytes: MAX_EXPORT_BYTES }, { status: 413 });
   // A little headroom for the multipart wrapping and the other fields.
   if (Number(request.headers.get("content-length") ?? 0) > MAX_EXPORT_BYTES + 64 * 1024) return tooBig();

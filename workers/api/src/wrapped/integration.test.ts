@@ -39,25 +39,24 @@ const SAMPLE_WHATSAPP_CHAT = [
 describe("Wrapped end-to-end integration (Card 616 ingest + Card 614 pun engine + R2 + Card 615 renderer)", () => {
   it("wires POST /wrapped directly to Card 614 ClaudePunClient and persists to R2 RECAPS", async () => {
     const r2 = createMockR2Bucket();
-    const openaiFetch = vi.fn<typeof fetch>().mockImplementation(async (input) => {
-      expect(String(input)).toBe("https://api.openai.com/v1/chat/completions");
+    const anthropicFetch = vi.fn<typeof fetch>().mockImplementation(async (input) => {
+      expect(String(input)).toBe("https://api.anthropic.com/v1/messages");
       return Response.json({
-        choices: [
+        content: [
           {
-            message: {
-              content: JSON.stringify({
-                pun: "We shipped so fast we left the dock in our wake.",
-                meanings: ["Shipping software", "Launching a boat from a dock"],
-                why: "Plays on 'shipped' as both software deployment and sailing.",
-              }),
-            },
+            type: "text",
+            text: JSON.stringify({
+              pun: "We shipped so fast we left the dock in our wake.",
+              meanings: ["Shipping software", "Launching a boat from a dock"],
+              why: "Plays on 'shipped' as both software deployment and sailing.",
+            }),
           },
         ],
       });
     });
 
     const env: ApiEnv = {
-      OPENAI_API_KEY: "test-key",
+      ANTHROPIC_API_KEY: "test-key",
       RECAPS: r2 as unknown as R2Bucket,
       PUBLIC_BASE: "https://wrapsody.lol/api/v1",
     };
@@ -85,7 +84,7 @@ describe("Wrapped end-to-end integration (Card 616 ingest + Card 614 pun engine 
         }),
       }),
       env,
-      { fetchImpl: openaiFetch },
+      { fetchImpl: anthropicFetch },
     );
 
     expect(postRes.status).toBe(201);
@@ -98,14 +97,14 @@ describe("Wrapped end-to-end integration (Card 616 ingest + Card 614 pun engine 
     expect(created.punStats.requested).toBe(2);
     expect(created.punStats.succeeded).toBe(2);
     expect(created.punStats.fallback).toBe(0);
-    expect(openaiFetch).toHaveBeenCalledTimes(2);
+    expect(anthropicFetch).toHaveBeenCalledTimes(2);
     expect(r2.objects.has(`wrapped/${created.id}.json`)).toBe(true);
 
     // Fetch the rendered 9:16 story player from R2
     const htmlRes = await handleRequest(
       new Request(`https://wrapsody.lol/s/${created.id}`),
       env,
-      { fetchImpl: openaiFetch },
+      { fetchImpl: anthropicFetch },
     );
     expect(htmlRes.status).toBe(200);
     const html = await htmlRes.text();

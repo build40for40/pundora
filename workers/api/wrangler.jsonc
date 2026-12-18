@@ -5,9 +5,9 @@
   "compatibility_date": "2026-11-04",
   "main": "src/index.ts",
   "vars": {
-    "OPENAI_MODEL": "gpt-6.2-sol",
-    // The chat recap's model: "openai" calls OpenAI, "fake" answers from canned stories (tests and local dev).
-    "RECAP_MODEL": "openai",
+    "ANTHROPIC_MODEL": "claude-sonnet-5-5",
+    // The chat recap's model: "claude" calls Claude, "fake" answers from canned stories (tests and local dev).
+    "RECAP_MODEL": "claude",
     // "true" lets a recap upload ask for diagnostics. Only the local evals turn it on, in .dev.vars.
     "RECAP_DEBUG": "false"
   },
@@ -33,7 +33,7 @@
       "account_id": "9b4d3e616e55585a0ae844f424717b43",
       "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
       "r2_buckets": [{ "binding": "RECAPS", "bucket_name": "pundora-recaps-local" }],
-      "vars": { "OPENAI_MODEL": "gpt-6.2-sol", "RECAP_MODEL": "fake", "RECAP_DEBUG": "true" },
+      "vars": { "ANTHROPIC_MODEL": "claude-sonnet-5-5", "RECAP_MODEL": "fake", "RECAP_DEBUG": "true" },
       "durable_objects": {
         "bindings": [{ "name": "RECAP_JOB", "class_name": "RecapJob" }]
       }
