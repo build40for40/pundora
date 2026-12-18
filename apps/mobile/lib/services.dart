@@ -59,8 +59,10 @@ ChatSource? decodeExport(String name, Uint8List bytes) {
   if (files.isEmpty) return null;
   String read(ArchiveFile f) => utf8.decode(f.content, allowMalformed: true);
   if (files.length == 1) {
+    // An iPhone export names the chat _chat.txt, so the zip's own name is the group's.
+    final inner = friendlyName(files.first.name);
     return ChatSource(
-      name: friendlyName(files.first.name),
+      name: inner == '_chat' ? friendlyName(name) : inner,
       text: read(files.first),
     );
   }

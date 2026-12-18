@@ -37,6 +37,16 @@ void main() {
     expect(c.text, contains('A: hi'));
   });
 
+  test('decodeExport names an iPhone _chat.txt after its zip', () {
+    final text = utf8.encode('[12/11/2026, 09:07:00] A: hi');
+    final zip = ZipEncoder().encode(
+      Archive()..addFile(ArchiveFile('_chat.txt', text.length, text)),
+    );
+    final c = decodeExport('WhatsApp Chat - Flat 4B.zip', zip as dynamic)!;
+    expect(c.name, 'Flat 4B');
+    expect(c.text, contains('A: hi'));
+  });
+
   test('decodeExport returns null on corrupt zip bytes', () {
     final garbage = Uint8List.fromList([0x50, 0x4b, 0x03, 0x04, 0x00, 0xff]);
     expect(decodeExport('broken.zip', garbage), isNull);
