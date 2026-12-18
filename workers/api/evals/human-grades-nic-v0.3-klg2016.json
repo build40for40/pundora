@@ -1,0 +1,241 @@
+{
+  "updatedAt": "2026-12-17T16:20:56.185Z",
+  "runId": "run-2026-12-17T15-14-57-148Z",
+  "promptVersion": "v0.3-klg2016",
+  "grades": {
+    "gc-01": {
+      "verdict": "miss",
+      "scores": {
+        "ambiguity": 2,
+        "distinctiveness": 2,
+        "fit": 4,
+        "chilli": 2,
+        "groan": 1
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T15:19:26.617Z"
+    },
+    "gc-02": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 3,
+        "distinctiveness": 3,
+        "fit": 3,
+        "chilli": 4,
+        "groan": 3
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T15:20:23.450Z"
+    },
+    "gc-03": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 3,
+        "distinctiveness": 3,
+        "fit": 3,
+        "chilli": 3,
+        "groan": 3
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T15:20:26.334Z"
+    },
+    "gc-04": {
+      "verdict": "meh",
+      "scores": {
+        "ambiguity": 2,
+        "distinctiveness": 2,
+        "fit": 3,
+        "chilli": 5,
+        "groan": 1
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T15:21:24.550Z"
+    },
+    "gc-05": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 3,
+        "distinctiveness": 3,
+        "fit": 3,
+        "chilli": 4,
+        "groan": 3
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T15:35:54.583Z"
+    },
+    "gc-06": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 4,
+        "distinctiveness": 4,
+        "fit": 4,
+        "chilli": 4,
+        "groan": 4
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T15:37:49.216Z"
+    },
+    "ws-01": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 3,
+        "distinctiveness": 4,
+        "fit": 4,
+        "chilli": 5,
+        "groan": 3
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T15:38:38.115Z"
+    },
+    "ws-02": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 4,
+        "distinctiveness": 4,
+        "fit": 5,
+        "chilli": 5,
+        "groan": 4
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T15:41:58.315Z"
+    },
+    "ws-03": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 4,
+        "distinctiveness": 4,
+        "fit": 4,
+        "chilli": 4,
+        "groan": 3
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T15:42:53.649Z"
+    },
+    "ws-04": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 1,
+        "distinctiveness": 2,
+        "fit": 1,
+        "chilli": 5,
+        "groan": 1
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T16:05:42.987Z"
+    },
+    "ws-05": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 1,
+        "distinctiveness": 1,
+        "fit": 1,
+        "chilli": 5,
+        "groan": 1
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T16:08:16.722Z"
+    },
+    "ws-06": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 5,
+        "distinctiveness": 5,
+        "fit": 5,
+        "chilli": 4,
+        "groan": 5
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T16:13:09.606Z"
+    },
+    "mn-01": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 2,
+        "distinctiveness": 2,
+        "fit": 4,
+        "chilli": 5,
+        "groan": 1
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T16:16:15.390Z"
+    },
+    "mn-02": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 4,
+        "distinctiveness": 4,
+        "fit": 1,
+        "chilli": 1,
+        "groan": 2
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T16:17:30.457Z"
+    },
+    "mn-03": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 3,
+        "distinctiveness": 4,
+        "fit": 5,
+        "chilli": 1,
+        "groan": 3
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T16:18:46.891Z"
+    },
+    "mn-04": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 1,
+        "distinctiveness": 1,
+        "fit": 1,
+        "chilli": 5,
+        "groan": 1
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T16:19:36.374Z"
+    },
+    "mn-05": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 1,
+        "distinctiveness": 1,
+        "fit": 1,
+        "chilli": 1,
+        "groan": 1
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T16:20:12.975Z"
+    },
+    "mn-06": {
+      "verdict": "solid",
+      "scores": {
+        "ambiguity": 3,
+        "distinctiveness": 3,
+        "fit": 4,
+        "chilli": 2,
+        "groan": 2
+      },
+      "notes": "",
+      "suggestedPun": "",
+      "gradedAt": "2026-12-17T16:20:56.178Z"
+    }
+  }
+}
