@@ -1,15 +1,9 @@
-import type { Card as AppCard, CardColour } from "../types.ts";
+import type { Card as AppCard } from "../types.ts";
+import { ILLUSTRATION_COLOURS, storyIllustration } from "./illustrations.ts";
 import type { Beat, Licence, StoredRecap } from "./types.ts";
 
 export const STORY_ENGINE_VERSION = "story-engine-v2";
-const COLOURS: Record<Beat, CardColour> = {
-  big_picture: "baize",
-  moments: "custard",
-  people: "violet",
-  turn: "port",
-  look_ahead: "custard",
-};
-const IMAGES = ["man", "wave", "bubble", "thumb", "unwrap", "woman", "owl", "loaf"];
+const BEATS: Beat[] = ["big_picture", "moments", "people", "turn", "look_ahead"];
 
 const clean = (s: string) => s.replace(/\*\*/g, "").trim();
 const unique = (values: string[]) => [...new Set(values.map(clean).filter(Boolean))];
@@ -37,24 +31,30 @@ export function recapToCards(recap: StoredRecap): AppCard[] {
   const storyLimit = 10 - reservePoem - Math.ceil(toasts.length / 2);
   const chosen = new Set<number>();
   // Preserve the arc by taking one story per beat before filling spare slots.
-  for (const beat of Object.keys(COLOURS)) {
+  for (const beat of BEATS) {
     const index = recap.cards.findIndex((card) => card.beat === beat);
     if (index !== -1 && chosen.size < storyLimit) chosen.add(index);
   }
   for (let index = 0; index < recap.cards.length && chosen.size < storyLimit; index++) chosen.add(index);
 
-  const cards: AppCard[] = recap.cards.flatMap((card, index) => chosen.has(index) ? [{
-    id: `story-${index + 1}`,
-    kind: "story",
-    colour: COLOURS[card.beat],
-    image: IMAGES[index % IMAGES.length],
-    title: clean(card.title),
-    number: clean(card.big),
-    label: clean(card.label),
-    body: clean(card.body),
-    people: unique(card.people).filter((person) => participants.includes(person)),
-    alt: clean(card.title),
-  }] : []);
+  const cards: AppCard[] = [];
+  const used = new Set<ReturnType<typeof storyIllustration>["image"]>();
+  for (const [index, card] of recap.cards.entries()) {
+    if (!chosen.has(index)) continue;
+    const { image, colour } = storyIllustration(card, used, cards.at(-1)?.colour);
+    cards.push({
+      id: `story-${index + 1}`,
+      kind: "story",
+      colour,
+      image,
+      title: clean(card.title),
+      number: clean(card.big),
+      label: clean(card.label),
+      body: clean(card.body),
+      people: unique(card.people).filter((person) => participants.includes(person)),
+      alt: clean(card.title),
+    });
+  }
 
   for (let offset = 0; offset < toasts.length; offset += 2) {
     const pair = toasts.slice(offset, offset + 2);
@@ -63,11 +63,14 @@ export function recapToCards(recap: StoredRecap): AppCard[] {
       title: isGroup(toast.person) ? "Cheers, everyone" : `To ${clean(toast.person ?? "")}`,
       body: clean(toast.text),
     }));
+    const image = hasGroup ? "pint" : "clinking-mugs";
+    const colours = ILLUSTRATION_COLOURS[image];
+    const colour = colours.find((candidate) => candidate !== cards.at(-1)?.colour) ?? colours[0]!;
     cards.push({
       id: `toast-${offset / 2 + 1}`,
       kind: "toast",
-      colour: hasGroup ? "custard" : offset % 4 ? "violet" : "port",
-      image: "pint",
+      colour,
+      image,
       title: entries.map((toast) => toast.title).join(" · "),
       toasts: entries,
       people: hasGroup ? participants : [],
@@ -77,7 +80,7 @@ export function recapToCards(recap: StoredRecap): AppCard[] {
 
   if (verses.length) {
     const title = clean(recap.poem.title);
-    cards.push({ id: "poem", kind: "poem", colour: "port", title, verses, alt: title });
+    cards.push({ id: "poem", kind: "poem", colour: cards.at(-1)?.colour === "port" ? "violet" : "port", title, verses, alt: title });
   }
   return cards;
 }
