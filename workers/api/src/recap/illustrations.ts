@@ -26,31 +26,37 @@ export const ILLUSTRATION_COLOURS = {
 type Illustration = keyof typeof ILLUSTRATION_COLOURS;
 
 const SUBJECTS: [Illustration, RegExp][] = [
-  ["trophy", /\b(?:awards?|troph(?:y|ies)|medals?|won|winners?)\b/i],
+  ["trophy", /\b(?:awards?|troph(?:y|ies)|medals?|prizes?|first place)\b/i],
   ["key-ring", /\b(?:keys|house offer|moved (?:house|in)|new home|milestone)\b/i],
   ["film-camera", /\b(?:photos?|photographs?|photo dump|selfies?|snapshots?)\b/i],
-  ["rotary-phone", /\b(?:voice[- ]?notes?|voice[- ]?noting|phone calls?|video calls?|voicemails?|vns?)\b/i],
-  ["compass", /\b(?:trips?|holidays?|travel|travelling|flights?|road trip)\b/i],
+  ["rotary-phone", /\b(?:voice[- ]?notes?|voice[- ]?not(?:ed|ing)|phone calls?|video calls?|voicemails?|vns?)\b/i],
+  ["compass", /\b(?:trips?|holidays?|travel|travelling|flights?|road trip|outing|visits?|actually (?:went|going|made it))\b/i],
   ["folded-umbrella", /\b(?:rain(?:ed|ing)?|showers?|weather|plan b|washout|rained off)\b/i],
   ["desk-calendar", /\b(?:calendars?|diar(?:y|ies)|reschedul\w*|polls?|next date|booked)\b/i],
-  ["tortoise", /\b(?:quiet(?:est)?|lurker|slow repl\w*|silence|comeback)\b/i],
+  ["tortoise", /\b(?:quiet(?:est)? (?:one|person|member|contributor)|lurker|slow repl\w*|silence|comeback)\b/i],
+  ["wave", /\b(?:turned up|showed up|came along)\b/i],
   ["magnifying-glass", /\b(?:inside joke|running joke|catchphrase|mystery|clue|detective)\b/i],
 ];
 const BY_BEAT: Record<Beat, Illustration[]> = {
-  big_picture: ["man", "bubble", "rotary-phone"],
-  moments: ["woman", "film-camera", "unwrap"],
-  people: ["thumb", "wave", "tortoise"],
-  turn: ["loaf", "key-ring", "magnifying-glass"],
-  look_ahead: ["desk-calendar", "compass", "folded-umbrella"],
+  big_picture: ["man", "bubble", "unwrap"],
+  moments: ["woman", "unwrap", "bubble"],
+  people: ["thumb", "wave", "man"],
+  turn: ["unwrap", "woman", "bubble"],
+  look_ahead: ["unwrap", "wave", "bubble"],
 };
 
 export function storyIllustration(
   card: Card, used: Set<Illustration>, lastColour?: CardColour,
 ): { image: Illustration; colour: CardColour } {
-  const copy = `${card.title} ${card.label} ${card.body}`;
-  const subject = SUBJECTS.find(([, pattern]) => pattern.test(copy))?.[0];
-  const candidates = subject ? [subject, ...BY_BEAT[card.beat]] : BY_BEAT[card.beat];
-  const image = candidates.find((candidate) => !used.has(candidate)) ?? candidates[0]!;
+  // The headline and label describe the main story. Body copy can also mention
+  // things that only happened in passing, such as someone posting trip photos.
+  let subject: Illustration | undefined;
+  for (const text of [card.title, card.label, card.body]) {
+    subject = SUBJECTS.find(([, pattern]) => pattern.test(text))?.[0];
+    if (subject) break;
+  }
+  const fallbacks = BY_BEAT[card.beat];
+  const image = subject ?? fallbacks.find((candidate) => !used.has(candidate)) ?? fallbacks[0]!;
   const colours = ILLUSTRATION_COLOURS[image];
   const colour = colours.find((candidate) => candidate !== lastColour) ?? colours[0]!;
   used.add(image);

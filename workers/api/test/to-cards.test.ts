@@ -58,3 +58,34 @@ describe("recapToCards", () => {
     expect(cards.slice(1).every((card, index) => card.colour !== cards[index]!.colour)).toBe(true);
   });
 });
+
+describe("story illustrations", () => {
+  const examples = [
+    ["Sunday at eight", "Tuesday was the quietest day. The laughing emoji won the year.", "woman"],
+    ["The day everyone messaged", "Phyllis voice-noted from a sauna.", "rotary-phone"],
+    ["Our summer trip", "Everyone posted photos when we got there.", "compass"],
+    ["The photo dump", "There were more photos of the trip in the replies.", "film-camera"],
+    ["The award", "Someone posted photos afterward.", "trophy"],
+    ["Another trophy", "We all saw it on a video call.", "trophy"],
+    ["The house keys", "", "key-ring"],
+    ["We finally booked a date", "", "desk-calendar"],
+    ["Plan B in the rain", "", "folded-umbrella"],
+    ["Our running joke", "", "magnifying-glass"],
+    ["The quiet contributor", "", "tortoise"],
+  ] as const;
+
+  it.each(examples)("%s selects the right illustration", (title, body, image) => {
+    const card = recapToCards({
+      ...recap,
+      cards: [{ ...recap.cards[1]!, title, body, label: "" }],
+    })[0]!;
+    expect(card.image).toBe(image);
+  });
+
+  it("keeps an accurate image when the same subject comes up twice", () => {
+    const award = { ...recap.cards[1]!, title: "The award" };
+    const cards = recapToCards({ ...recap, cards: [award, award] });
+    expect(cards.slice(0, 2).map(({ image }) => image)).toEqual(["trophy", "trophy"]);
+    expect(cards[0]!.colour).not.toBe(cards[1]!.colour);
+  });
+});
