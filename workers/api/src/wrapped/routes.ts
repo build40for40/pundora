@@ -42,7 +42,7 @@ export interface RecapJobNamespaceLike {
   get(id: DurableObjectId): { status(): Promise<JobState | null> };
 }
 
-export interface WrappedEnv extends Partial<Pick<ApiEnv, "OPENAI_API_KEY" | "OPENAI_MODEL" | "ENGINE" | "PUBLIC_BASE">> {
+export interface WrappedEnv extends Partial<Pick<ApiEnv, "ANTHROPIC_API_KEY" | "ANTHROPIC_MODEL" | "ENGINE" | "PUBLIC_BASE">> {
   RECAPS_KV?: KvStoreLike;
   RECAPS?: R2BucketLike;
   RECAP_JOB?: RecapJobNamespaceLike;
@@ -84,11 +84,11 @@ function resolvePunClient(env: WrappedEnv, deps?: WrappedRouteDeps): PunClient {
   if (env.ENGINE === "mock") {
     return new MockEnginePunClient();
   }
-  const apiKey = env.OPENAI_API_KEY?.trim();
+  const apiKey = env.ANTHROPIC_API_KEY?.trim();
   if (apiKey) {
     return new ClaudePunClient({
       apiKey,
-      model: env.OPENAI_MODEL,
+      model: env.ANTHROPIC_MODEL,
       fetchImpl: deps?.fetchImpl,
     });
   }

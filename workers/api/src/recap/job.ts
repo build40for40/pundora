@@ -1,7 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { FakeModel } from "./fake-model.ts";
 import type { Ingested } from "./ingest.ts";
-import { OpenAIModel, type ModelClient } from "./model.ts";
+import { AnthropicModel, type ModelClient } from "./model.ts";
 import { runPipeline } from "./pipeline.ts";
 import { Trace, TracingModel, type TraceEvent } from "./trace.ts";
 import type { Licence, Stage, Stats, StoredRecap } from "./types.ts";
@@ -105,9 +105,7 @@ export class RecapJob extends DurableObject<Env> {
   }
 
   private model(): ModelClient {
-    return this.env.RECAP_MODEL === "fake"
-      ? new FakeModel()
-      : new OpenAIModel(this.env.OPENAI_API_KEY ?? "", this.env.OPENAI_MODEL);
+    return this.env.RECAP_MODEL === "fake" ? new FakeModel() : new AnthropicModel(this.env.ANTHROPIC_API_KEY ?? "");
   }
 
   private save(state: JobState) {

@@ -60,7 +60,7 @@ export async function handleWraps(
     if (typeof body.text !== "string") return json({ error: "'text' must be a string.", code: "empty" }, 400);
     if (body.text.length > MAX_CHAT_CHARS) return json({ error: "Too much chat.", code: "too_long" }, 400);
     const engine = pickEngine(env, deps.fetchImpl);
-    if (!engine) return json({ error: "Pun engine is not configured yet (OPENAI_API_KEY secret is not set)." }, 503);
+    if (!engine) return json({ error: "Pun engine is not configured yet (ANTHROPIC_API_KEY secret is not set)." }, 503);
     let chat;
     try {
       chat = parseAny(body.text);

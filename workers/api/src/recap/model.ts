@@ -1,7 +1,10 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import * as z from "zod/v4";
 
 /** The one place the engine names its model. */
-export const MODEL = "gpt-6.2-sol";
+export const MODEL = "claude-opus-5-5";
+const ACCESS_FALLBACK_MODEL = "claude-opus-5";
 
 export type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 
@@ -73,72 +76,44 @@ export function renderInput(input: Record<string, unknown>): string {
     .join("\n\n");
 }
 
-const OPENAI_API_URL = "https://api.openai.com/v1/chat/completions";
+/** Claude through the Anthropic SDK. Streams, because the composer's output is long. */
+export class AnthropicModel implements ModelClient {
+  private readonly client: Anthropic;
+  private model = MODEL;
 
-interface OpenAIChatResponse {
-  choices?: Array<{
-    message?: { content?: string | null; refusal?: string | null };
-    finish_reason?: string | null;
-  }>;
-  error?: { message?: string };
-}
-
-/** OpenAI Chat Completions client for the recap pipeline. */
-export class OpenAIModel implements ModelClient {
-  private readonly apiKey: string;
-  private readonly model: string;
-
-  constructor(apiKey: string, model?: string) {
-    this.apiKey = apiKey;
-    this.model = model?.trim() || MODEL;
+  constructor(apiKey: string) {
+    this.client = new Anthropic({ apiKey, maxRetries: 2 });
   }
 
   async complete(req: ModelRequest): Promise<string> {
+    try {
+      return await this.completeWith(req, this.model);
+    } catch (error) {
+      if (this.model !== MODEL || !(error instanceof Anthropic.PermissionDeniedError) || !/model/i.test(error.message)) throw error;
+      // A key without access to the preferred model can still finish this recap.
+      this.model = ACCESS_FALLBACK_MODEL;
+      return this.completeWith(req, this.model);
+    }
+  }
+
+  private async completeWith(req: ModelRequest, model: string): Promise<string> {
     let user = renderInput(req.input);
     if (req.previousError) {
       user += `\n\nYour last answer failed validation:\n${req.previousError}\nReturn corrected JSON only.`;
     }
-    const effort = req.effort === "max" ? "xhigh" : req.effort;
-    const response = await fetch(OPENAI_API_URL, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${this.apiKey}`,
-      },
-      body: JSON.stringify({
-        model: this.model,
-        max_completion_tokens: 16_384,
-        reasoning_effort: effort,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: req.system },
-          { role: "user", content: user },
-        ],
-      }),
+    const stream = this.client.beta.messages.stream({
+      model,
+      max_tokens: 64_000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      thinking: { type: "adaptive" },
+      output_config: { effort: req.effort, format: zodOutputFormat(req.schema) },
+      system: req.system,
+      messages: [{ role: "user", content: user }],
     });
-    if (!response.ok) {
-      let detail = `OpenAI API returned ${response.status}`;
-      try {
-        const err = (await response.json()) as OpenAIChatResponse;
-        if (err.error?.message) detail = `OpenAI API error (${response.status}): ${err.error.message}`;
-      } catch {
-        // Ignore parse failures
-      }
-      throw new ModelOutputError(req.stage, detail);
-    }
-    const data = (await response.json()) as OpenAIChatResponse;
-    const choice = data.choices?.[0];
-    if (choice?.message?.refusal || choice?.finish_reason === "content_filter") {
-      throw new ModelOutputError(req.stage, "the model declined");
-    }
-    if (choice?.finish_reason === "length") {
-      throw new ModelOutputError(req.stage, "ran out of tokens");
-    }
-    const content = choice?.message?.content;
-    if (!content) throw new ModelOutputError(req.stage, "empty response");
-    return content;
+    const message = await stream.finalMessage();
+    if (message.stop_reason === "refusal") throw new ModelOutputError(req.stage, "the model declined");
+    if (message.stop_reason === "max_tokens") throw new ModelOutputError(req.stage, "ran out of tokens");
+    return message.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
   }
 }
-
-/** Backwards-compatible alias. */
-export const AnthropicModel = OpenAIModel;

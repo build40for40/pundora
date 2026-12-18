@@ -88,7 +88,7 @@ describe("prompt v0.2 (draft)", () => {
     let calls = 0;
     const fetchImpl = (async () => {
       calls++;
-      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(good) } }] }), { status: 200 });
+      return new Response(JSON.stringify({ content: [{ type: "text", text: JSON.stringify(good) }] }), { status: 200 });
     }) as unknown as typeof fetch;
     const r = await generateRecapWithClaude({
       apiKey: "test",

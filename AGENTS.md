@@ -53,7 +53,7 @@ Run wrangler as `pnpm --filter <package> wrangler <args>` (or `pnpm wrangler <ar
 - **On a push to `main`:** one `deploy` job, which never runs if any job failed. It deploys `workers/api` first, only when it changed, then the landing page last, so the page never calls a route that isn't live yet.
 - **`check`:** the last job, always runs and fails unless every other job succeeded or was skipped, so a job that failed, was cancelled or never got a runner blocks it. It's the one check `main` requires, so jobs skipped by the path filter never block a PR.
 
-Deploys use the `CLOUDFLARE_API_TOKEN` organisation secret. `OPENAI_API_KEY`, a repo secret, travels through CI to the API Worker as a Worker secret; if it isn't set, the Worker keeps whatever value it already has, and the story engine answers 503 until it has one.
+Deploys use the `CLOUDFLARE_API_TOKEN` organisation secret. `ANTHROPIC_API_KEY`, an organisation secret, travels through CI to the API Worker as a Worker secret; if it isn't set, the Worker keeps whatever value it already has, and the story engine answers 503 until it has one.
 
 `app-build.yml` runs on merges to `main` that touch `apps/mobile/` and publishes the Android release (see "How this repo works").
 

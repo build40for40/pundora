@@ -13,8 +13,8 @@ export interface PunResponse {
 }
 
 export interface ApiEnv {
-  OPENAI_API_KEY?: string;
-  OPENAI_MODEL?: string;
+  ANTHROPIC_API_KEY?: string;
+  ANTHROPIC_MODEL?: string;
   /** "mock" swaps the model for canned puns. Local dev only. */
   ENGINE?: string;
   /** Where share links point, when the request URL is not the public one (the local rig). */
@@ -28,8 +28,7 @@ export interface ApiEnv {
 export const MAX_TEXT_LENGTH = 1000;
 export const MAX_CONTEXT_LENGTH = 300;
 export const DEFAULT_CHILLI: ChilliLevel = 1;
-export const DEFAULT_OPENAI_MODEL = "gpt-6.2-sol";
-export const DEFAULT_ANTHROPIC_MODEL = DEFAULT_OPENAI_MODEL;
+export const DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5";
 
 export interface Dials {
   appetite: number;
