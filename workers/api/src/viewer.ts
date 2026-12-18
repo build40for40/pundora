@@ -1,3 +1,4 @@
+import { ILLUSTRATION_COLOURS } from "./recap/illustrations.ts";
 import { MUSIC_AUDIO, MUSIC_SCRIPT, musicButton } from "./wrap-music.ts";
 import type { Card, CardColour } from "./types.js";
 
@@ -32,7 +33,7 @@ const LOGO: Record<CardColour, string> = {
   paper: "wrapsody-on-white.svg",
 };
 const SITE = "https://wrapsody.lol";
-const IMAGES = new Set(["man", "woman", "unwrap", "pint", "loaf", "owl", "thumb", "wave", "bubble", "ginger"]);
+const IMAGES = new Set([...Object.keys(ILLUSTRATION_COLOURS), "ginger"]);
 // Stories shared before the new name can ask for pictures that have gone.
 const RENAMED: Record<string, string> = { hands: "unwrap", gift: "bubble" };
 

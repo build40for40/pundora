@@ -35,7 +35,7 @@ describe("recapToCards", () => {
     const toasts = cards.filter((c) => c.kind === "toast");
     expect(toasts.map(({ toasts: pair }) => pair!.length)).toEqual([2, 2, 2]);
     expect(toasts.at(-1)?.toasts?.at(-1)?.title).toBe("Cheers, everyone");
-    expect(toasts.every((c) => c.image === "pint")).toBe(true);
+    expect(toasts.map((c) => c.image)).toEqual(["clinking-mugs", "clinking-mugs", "pint"]);
     expect(cards.at(-1)).toMatchObject({ kind: "poem", title: "Ode", verses: ["Verse one."] });
     expect(checkCards(cards)).toEqual(cards);
   });
@@ -55,5 +55,6 @@ describe("recapToCards", () => {
     expect(toasts.every((c) => c.toasts!.length <= 2)).toBe(true);
     expect(toasts.at(-1)?.people).toEqual(roster);
     expect(cards.at(-1)?.kind).toBe("poem");
+    expect(cards.slice(1).every((card, index) => card.colour !== cards[index]!.colour)).toBe(true);
   });
 });

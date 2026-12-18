@@ -536,6 +536,106 @@
           "Custard",
           "Parma Violet"
         ]
+      },
+      {
+        "file": "imagery/rotary-phone.webp",
+        "what": "A wrapped burgundy rotary telephone",
+        "use": "Voice notes, calls and catching up",
+        "on": [
+          "Custard",
+          "Paper",
+          "Parma Violet"
+        ]
+      },
+      {
+        "file": "imagery/desk-calendar.webp",
+        "what": "A wrapped desk calendar with one circled date",
+        "use": "Polls, plans, dates and changed schedules",
+        "on": [
+          "Baize",
+          "Port",
+          "Paper"
+        ]
+      },
+      {
+        "file": "imagery/film-camera.webp",
+        "what": "A half-wrapped film camera",
+        "use": "Photo dumps, memory albums and snapshots",
+        "on": [
+          "Custard",
+          "Paper",
+          "Parma Violet"
+        ]
+      },
+      {
+        "file": "imagery/compass.webp",
+        "what": "A wrapped brass compass",
+        "use": "Trips, new directions and plans a long way from home",
+        "on": [
+          "Paper",
+          "Parma Violet",
+          "Custard"
+        ]
+      },
+      {
+        "file": "imagery/key-ring.webp",
+        "what": "Old brass keys on a gift ribbon",
+        "use": "Milestones, moving and getting the keys",
+        "on": [
+          "Baize",
+          "Port",
+          "Paper"
+        ]
+      },
+      {
+        "file": "imagery/trophy.webp",
+        "what": "A wrapped two-handled silver trophy",
+        "use": "Wins, awards and congratulations",
+        "on": [
+          "Baize",
+          "Paper",
+          "Port"
+        ]
+      },
+      {
+        "file": "imagery/clinking-mugs.webp",
+        "what": "Two wrapped mugs touching rims",
+        "use": "Paired toasts, good news and everyday celebrations",
+        "on": [
+          "Parma Violet",
+          "Paper",
+          "Custard"
+        ]
+      },
+      {
+        "file": "imagery/folded-umbrella.webp",
+        "what": "A wrapped folded umbrella",
+        "use": "Weather, plan B and changed plans",
+        "on": [
+          "Custard",
+          "Parma Violet",
+          "Paper"
+        ]
+      },
+      {
+        "file": "imagery/magnifying-glass.webp",
+        "what": "A wrapped magnifying glass",
+        "use": "Running jokes, recurring details and little mysteries",
+        "on": [
+          "Custard",
+          "Parma Violet",
+          "Paper"
+        ]
+      },
+      {
+        "file": "imagery/tortoise.webp",
+        "what": "A grayscale tortoise in a gift-wrapped shell",
+        "use": "Quiet contributors, slow replies and comebacks",
+        "on": [
+          "Baize",
+          "Custard",
+          "Paper"
+        ]
       }
     ],
     "makeMore": "brand/imagery/generate.py holds every prompt. Add a subject and keep the shared wording, so the set stays consistent. Aim for about 30.",
