@@ -82,7 +82,8 @@ async function readExport(file) {
   const isZip = /\.zip$/i.test(file.name) || (head[0] === 0x50 && head[1] === 0x4b);
   if (!isZip) {
     if (file.size > MAX_TEXT_BYTES) throw new Oops("That's a lot of chat. Try exporting a shorter one.");
-    return { name: friendlyName(file.name), text: utf8(new Uint8Array(await file.arrayBuffer())) };
+    const name = friendlyName(file.name);
+    return { name: name === "_chat" ? "Your chat" : name, text: utf8(new Uint8Array(await file.arrayBuffer())) };
   }
   const files = (await unzip(file)).filter((f) => !f.name.endsWith("/") && !f.name.includes("__MACOSX") && TEXT.test(f.name));
   if (!files.length) throw new Oops("There's no chat in that zip. Look for the .txt WhatsApp made.");
@@ -110,6 +111,7 @@ async function call(path, init) {
   if (json.code === "too_short") throw new Oops("Not enough to work with. Try a busier chat.");
   if (json.code === "too_long" || json.error === "too_large") throw new Oops("That's a lot of chat. Try exporting a shorter one.");
   if (json.error === "unreadable_export") throw new Oops("We couldn't read that one. Try exporting the chat again.");
+  if (json.error === "not_configured") throw new Oops("The wrapping room's shut for a bit. Try again later.");
   throw new Oops("That one came undone. Try wrapping it again.");
 }
 

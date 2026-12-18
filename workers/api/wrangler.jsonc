@@ -4,9 +4,6 @@
   "account_id": "9b4d3e616e55585a0ae844f424717b43",
   "compatibility_date": "2026-11-04",
   "main": "src/index.ts",
-  "secrets": {
-    "required": ["OPENAI_API_KEY"]
-  },
   "vars": {
     "OPENAI_MODEL": "gpt-6.2-sol",
     // The chat recap's model: "openai" calls OpenAI, "fake" answers from canned stories (tests and local dev).

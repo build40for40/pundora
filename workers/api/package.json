@@ -8,7 +8,7 @@
     "dev": "pnpm wrangler dev",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p evals/recap",
-    "types": "wrangler types --env-interface Env --strict-vars false",
+    "types": "wrangler types --env-interface Env --strict-vars false --env-file .dev.vars.example",
     "eval": "tsx evals/run.ts",
     "eval:grade": "tsx evals/grade-server.ts",
     "wrangler": "env -u CLOUDFLARE_API_KEY -u CLOUDFLARE_EMAIL wrangler --profile 40for40",

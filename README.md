@@ -81,7 +81,7 @@ Upload a WhatsApp export (`.txt` or `.zip`, iOS or Android) or a Slack export (c
 
 `ci.yml` runs on every PR and push to `main`. The landing page always gets a dry run and a preview link (only the landing page is previewed, so API calls fail on preview links). App changes get a format check, analyze, tests and Android and iOS builds; Worker changes get a typecheck and tests. Merging to `main` deploys the API Worker when it changed, then the landing page. The last job, `check`, fails if anything else did, and it's the one check `main` requires.
 
-Deploys use the `CLOUDFLARE_API_TOKEN` org secret, and pass the `ANTHROPIC_API_KEY` org secret to the API Worker when it exists, leaving it alone otherwise.
+Deploys use the `CLOUDFLARE_API_TOKEN` org secret, and pass the `OPENAI_API_KEY` repo secret to the API Worker when it exists, leaving it alone otherwise.
 
 `app-build.yml` runs on merges to `main` that touch `apps/mobile/` (or by hand): tests, then one release APK per ABI and an AAB. With the `ANDROID_KEYSTORE_*` secrets set it signs them with the release key and publishes the APKs as a GitHub Release tagged `v<version>-<run>`; without them it signs with debug keys and only keeps a 30 day workflow artifact. Started by hand, it also builds an unsigned iOS `Runner.app`.
 
