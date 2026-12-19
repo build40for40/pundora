@@ -116,11 +116,24 @@ describe("ingest", () => {
     expect(() => ingest(bytes('{"a":1}'), "x.json")).toThrow(UnreadableExport);
   });
 
-  it("keeps only the last 12 months", () => {
-    const chat = ["13/01/2025, 10:00 - Sam: ancient", "14/06/2026, 10:00 - Sam: recent", "15/06/2026, 10:00 - Al: also recent"].join("\n");
+  it("keeps only this year so far, from 1 January", () => {
+    const chat = [
+      "13/01/2025, 10:00 - Sam: ancient",
+      "31/12/2025, 23:59 - Al: last year, inside 12 months",
+      "01/01/2026, 00:00 - Sam: happy new year",
+      "14/06/2026, 10:00 - Sam: recent",
+      "18/12/2026, 10:00 - Al: also recent",
+    ].join("\n");
     const { chat: parsed, period } = ingest(bytes(chat));
-    expect(parsed.messages.map((m) => m.text)).toEqual(["recent", "also recent"]);
-    expect(period).toMatchObject({ start: "2026-06-14", end: "2026-06-15", full_year: false });
+    expect(parsed.messages.map((m) => m.text)).toEqual(["happy new year", "recent", "also recent"]);
+    expect(period).toMatchObject({ start: "2026-01-01", end: "2026-12-18", full_year: true, label: "your 2026" });
+  });
+
+  it("works for any year, and says so far before the year's out", () => {
+    const chat = ["20/11/2026, 10:00 - Sam: old", "02/02/2027, 10:00 - Sam: new", "20/05/2027, 10:00 - Al: newer"].join("\n");
+    const { chat: parsed, period } = ingest(bytes(chat));
+    expect(parsed.messages.map((m) => m.text)).toEqual(["new", "newer"]);
+    expect(period).toMatchObject({ start: "2027-02-02", end: "2027-05-20", full_year: false, label: "2027 so far" });
   });
 });
 
@@ -134,7 +147,8 @@ describe("first names", () => {
 describe("period labels", () => {
   const d = (s: string) => new Date(`${s}T00:00:00Z`);
   it("only a full year is your year", () => {
-    expect(periodFor(d("2025-12-20"), d("2026-12-15")).label).toBe("your year");
+    expect(periodFor(d("2026-01-01"), d("2026-12-15"), true).label).toBe("your 2026");
+    expect(periodFor(d("2026-01-03"), d("2026-12-15")).label).toBe("your 2026");
     expect(periodFor(d("2026-10-12"), d("2026-12-06")).label).toBe("the last eight weeks");
     expect(periodFor(d("2026-09-02"), d("2026-11-28")).label).toBe("your autumn");
     expect(periodFor(d("2026-03-02"), d("2026-12-01")).label).toBe("the last nine months");

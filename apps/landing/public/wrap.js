@@ -141,6 +141,80 @@ async function recap(chat, dials, onStage) {
   return call(`/recap/${id}/cards`);
 }
 
+/**
+ * The steps the person sees, the engine stages each covers and roughly how long each takes, in seconds
+ * (timed on production, December 2026: a 430 line chat took 5 minutes 44). The last step includes publishing.
+ */
+const STEPS = [
+  { stages: [], secs: 3 },
+  { stages: ["counting", "reading_the_room"], secs: 30 },
+  { stages: ["finding_stories", "writing_puns"], secs: 80 },
+  { stages: ["composing"], secs: 220 },
+  { stages: ["checking"], secs: 15 },
+];
+const TITLES = ["Reading your chat", "Getting to know the group", "Finding the good bits", "Writing your story", "A last look over it"];
+
+/** A WhatsApp line's date, author and text: "12/11/2026, 09:07 - Dougal: ..." or "[12/11/2026, 09:07:00] Dougal: ...". */
+const LINE = /^\u200e?\[?(\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4}),? [^\]-]*?(?:\] | - )([^:\n]{1,60}): (.*)$/gm;
+
+/**
+ * Roughly how many messages the engine will read: those in the year the chat ends in. Null if it isn't WhatsApp.
+ * An iPhone export credits notices ("Messages and calls are end-to-end encrypted") to the group, each marked with
+ * an invisible U+200E, so an author whose every line starts with one isn't a person.
+ */
+function countChat(text) {
+  const rows = [];
+  for (const m of text.matchAll(LINE)) {
+    const parts = m[1].split(/[/.-]/);
+    const year = parts.find((p) => p.length === 4) ?? `20${parts[2]}`;
+    rows.push({ year, who: m[2].trim(), notice: m[3].startsWith("\u200e") });
+  }
+  const people = new Set(rows.filter((r) => !r.notice).map((r) => r.who));
+  const year = rows.reduce((y, r) => (people.has(r.who) && r.year > y ? r.year : y), "");
+  const messages = rows.filter((r) => r.year === year && people.has(r.who)).length;
+  return messages >= 2 ? { messages, year } : null;
+}
+
+const mins = (s) => (s < 50 ? "Less than a minute to go" : `About ${Math.ceil(s / 60)} minute${s > 60 ? "s" : ""} to go`);
+
+/** Draws the progress panel: which step, how far along and roughly how long is left. Call tick() every second. */
+function progress($) {
+  const started = Date.now();
+  let step = 0, stepFrom = started;
+  const items = [...$("stages").children];
+  const total = STEPS.reduce((n, s) => n + s.secs, 0);
+  const tick = () => {
+    const now = Date.now();
+    const inStep = (now - stepFrom) / 1000;
+    const expected = STEPS[step].secs;
+    // Eases towards the end of its step and never quite gets there, so a slow step still creeps along.
+    const share = 1 - Math.exp(-inStep / expected);
+    const before = STEPS.slice(0, step).reduce((n, s) => n + s.secs, 0);
+    const pct = Math.min(97, ((before + share * expected) / total) * 100);
+    $("barfill").style.width = `${pct}%`;
+    $("bar").setAttribute("aria-valuenow", String(Math.round(pct)));
+    const left = Math.max(0, expected - inStep) + STEPS.slice(step + 1).reduce((n, s) => n + s.secs, 0);
+    $("eta").textContent = inStep > expected * 1.5 && step >= 3 ? "Nearly there. Busy chats take a little longer" : mins(left);
+    const secs = Math.floor((now - started) / 1000);
+    $("clock").textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+    items.forEach((li, i) => {
+      li.className = i < step ? "done" : i === step ? "now" : "";
+    });
+    $("busynow").textContent = TITLES[step];
+  };
+  return {
+    tick,
+    /** Moves on to the step that covers this engine stage. Never goes back. */
+    stage(name) {
+      const i = STEPS.findIndex((s) => s.stages.includes(name));
+      if (i > step) { step = i; stepFrom = Date.now(); tick(); }
+    },
+    counted(c) {
+      if (c) $("counted").textContent = `${c.messages.toLocaleString("en-GB")} messages in ${c.year}`;
+    },
+  };
+}
+
 if (typeof document !== "undefined") {
   const $ = (id) => document.getElementById(id);
   const form = $("wrapform"), input = $("file"), drop = $("drop"), go = $("go"), busy = $("busy"), oops = $("oops"), done = $("done");
@@ -178,15 +252,17 @@ if (typeof document !== "undefined") {
     show("");
     form.hidden = true;
     busy.hidden = false;
+    $("counted").textContent = "";
+    const bar = progress($);
+    bar.tick();
+    busy.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const timer = setInterval(bar.tick, 1000);
     try {
-      busy.textContent = "Reading your chat";
       const chat = await readExport(chosen);
       if (!chat.text.trim()) throw new Oops("That one's empty.");
       if (new Blob([chat.text]).size > MAX_CHAT_BYTES) throw new Oops("That's a lot of chat. Try exporting a shorter one.");
-      // The app's three steps: reading, finding stories, putting it together.
-      const g = await recap(chat, dials, (stage) => {
-        busy.textContent = { finding_stories: "Finding the good bits", writing_puns: "Finding the good bits", composing: "Wrapping it up", checking: "Wrapping it up" }[stage] ?? "Reading your chat";
-      });
+      bar.counted(countChat(chat.text));
+      const g = await recap(chat, dials, bar.stage);
       const p = await post("/publish", {
         cards: g.cards, chatName: g.chatName, dials, preset, path: "lucky",
         signals: { source: "web" }, promptVersion: g.promptVersion, engine: g.engine,
@@ -195,10 +271,12 @@ if (typeof document !== "undefined") {
       $("link").textContent = p.url;
       $("open").href = p.url;
       $("wa").href = `https://wa.me/?text=${encodeURIComponent(`${g.chatName}, wrapped: ${p.url}`)}`;
+      clearInterval(timer);
       busy.hidden = true;
       done.hidden = false;
       $("open").focus();
     } catch (err) {
+      clearInterval(timer);
       busy.hidden = true;
       form.hidden = false;
       show(err instanceof Oops ? err.message : "That one came undone. Try wrapping it again.");

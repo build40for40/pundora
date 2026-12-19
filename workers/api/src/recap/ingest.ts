@@ -10,7 +10,7 @@ export class UnreadableExport extends Error {}
 
 export type Ingested = { chat: Chat; period: Period; removed: string[] };
 
-/** Reads an export (.txt, .zip or Slack .json), keeps the last 12 months and cuts every name to a first name. */
+/** Reads an export (.txt, .zip or Slack .json), keeps this year so far (from 1 January) and cuts every name to a first name. */
 export function ingest(bytes: Uint8Array, filename = ""): Ingested {
   const { raw, source } = readExport(bytes, filename);
   return normalise(raw, source);
@@ -119,7 +119,7 @@ export function normalise(raw: RawMessage[], source: ChatSource): Ingested {
   return {
     chat: { source, messages, system },
     // The period is what the recap actually covers: first to last message in the window.
-    period: periodFor(new Date(messages[0].ts), new Date(last.ts)),
+    period: periodFor(new Date(messages[0].ts), new Date(last.ts), human[0].date < start),
     removed,
   };
 }

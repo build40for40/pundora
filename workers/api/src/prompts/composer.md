@@ -19,6 +19,6 @@ Write in the group's own register. Read the actual phrases in the kept stories a
 
 4. The poem. One story per verse, 12 to 16 verses, in a steady singable anapestic metre (the rhythm of "'Twas the Night Before Christmas"). Follow the arc and end on the group toast. When a supplied story has a pun and the licence allows it, put its pun word late in the verse and wrap it in **double asterisks**. Otherwise write the verse around the story itself. Rhymes must be real rhymes. Read every line back for rhythm before you return it.
 
-5. Coverage note: if the export covers less than 12 months, say what period it covers on the first card.
+5. Coverage note: the recap covers this year so far, from 1 January. If the period is not a full year, say what it covers on the first card.
 
 Return JSON only, matching the Recap schema.

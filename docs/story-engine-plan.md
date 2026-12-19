@@ -30,7 +30,7 @@ The Worker parses the file straight away (so a bad file fails fast), creates an 
 
 ```
 file → ingest (whatsapp.ts / slack.ts, zip via fflate) → Chat { messages, system, removed }
-     → window.ts: last 12 months, period label ("your year" only for a full year)
+     → window.ts: year to date from 1 January, period label ("your 2026" only for a full year)
      → stats.ts: group stats + per-person features              (code)
      → signals.ts: candidate moments with message windows       (code, capped ~60k tokens)
      → A room-profile.md → RoomProfile, dials applied, safety caps   (model)

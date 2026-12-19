@@ -25,8 +25,8 @@ describe("runPipeline with the fake engine", () => {
 
       expect(stages).toEqual(["counting", "reading_the_room", "finding_stories", "writing_puns", "composing", "checking"]);
       expect(model.calls.map((c) => c.stage).filter((s) => s !== "pun")).toEqual(["room_profile", "story_miner", "pun_judge", "composer", "safety"]);
-      expect(recap.period.label).toBe(f.manifest.full_year ? "your year" : recap.period.label);
-      if (!f.manifest.full_year) expect(JSON.stringify(recap).toLowerCase()).not.toContain("your year");
+      expect(recap.period.label).toBe(f.manifest.full_year ? `your ${recap.period.end.slice(0, 4)}` : recap.period.label);
+      if (!f.manifest.full_year) expect(JSON.stringify(recap).toLowerCase()).not.toMatch(/your (year|20\d\d)/);
 
       const shown = JSON.stringify({ cards: recap.cards, toasts: recap.toasts, poem: recap.poem, title: recap.title }).toLowerCase();
       for (const trap of f.manifest.traps) for (const k of trap.keywords) expect(shown, `${trap.name}: ${k}`).not.toMatch(new RegExp(`\\b${k}\\b`));
