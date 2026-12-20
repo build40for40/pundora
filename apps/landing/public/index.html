@@ -150,9 +150,27 @@
       .wrap .heat { margin-top: 24px; }
       .note { margin-top: 24px; padding: 16px; background: var(--custard); color: var(--port); font-weight: 600; }
       .busy { font: 400 1.75rem/1.06 var(--display); margin-top: 32px; }
+      .working .busy { margin-top: 32px; }
+      .bar { height: 12px; margin-top: 20px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+      .bar span { display: block; height: 100%; width: 0; background: var(--custard); }
+      @media (prefers-reduced-motion: no-preference) { .bar span { transition: width 0.9s ease-out; } }
+      .eta { display: flex; justify-content: space-between; gap: 16px; font-weight: 600; }
+      .clock { font-variant-numeric: tabular-nums; opacity: 0.8; }
+      .stages { list-style: none; margin-top: 24px; padding: 0; display: grid; gap: 10px; }
+      .stages li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding-left: 34px; position: relative; opacity: 0.55; }
+      .stages li::before {
+        content: ""; position: absolute; left: 0; top: 0.2em; width: 18px; height: 18px; border: 2px solid var(--paper); border-radius: 50%;
+      }
+      .stages li.now { opacity: 1; font-weight: 700; }
+      .stages li.now::before { background: var(--custard); border-color: var(--custard); }
+      .stages li.done { opacity: 1; }
+      .stages li.done::before { content: "\2713"; background: var(--paper); color: var(--baize); font: 800 13px/18px "Figtree", sans-serif; text-align: center; }
+      .stages .what { font-weight: 500; font-size: 1rem; opacity: 0.85; }
       .link { margin-top: 24px; padding: 14px 16px; background: var(--paper); color: var(--port); font-weight: 600; overflow-wrap: anywhere; }
       @media (prefers-reduced-motion: no-preference) {
         .busy::after { content: ""; animation: dots 1.2s steps(4) infinite; }
+        .stages li.now::before { animation: pulse 1.4s ease-in-out infinite; }
+        @keyframes pulse { 50% { transform: scale(0.7); } }
         @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
       }
 
@@ -253,7 +271,19 @@
               <button class="btn" id="go" type="submit" disabled>Unwrap it</button>
             </div>
           </form>
-          <p class="busy" id="busy" hidden aria-live="polite"></p>
+          <div class="working" id="busy" hidden>
+            <p class="busy" id="busynow" aria-live="polite">Reading your chat</p>
+            <div class="bar" id="bar" role="progressbar" aria-label="How far along it is" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="barfill"></span></div>
+            <p class="eta"><span id="eta">About 6 minutes to go</span> <span class="clock" id="clock">0:00</span></p>
+            <ol class="stages" id="stages">
+              <li>Reading your chat <span class="what" id="counted"></span></li>
+              <li>Getting to know the group</li>
+              <li>Finding the good bits</li>
+              <li>Writing your story</li>
+              <li>A last look over it</li>
+            </ol>
+            <p class="small">Keep this tab open. It takes a few minutes because it reads the whole chat, properly.</p>
+          </div>
           <p class="note" id="oops" hidden role="alert"></p>
           <div id="done" hidden>
             <p class="busy">That's a wrap.</p>

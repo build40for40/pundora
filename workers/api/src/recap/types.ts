@@ -44,7 +44,7 @@ export type Period = {
   end: string;
   days: number;
   full_year: boolean;
-  /** "your year", "your autumn", "the last eight weeks"… */
+  /** "your 2026", "2026 so far", "your autumn", "the last eight weeks"… */
   label: string;
 };
 

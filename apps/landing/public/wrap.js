@@ -120,9 +120,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * The story engine, as the app runs it (apps/mobile/lib/api.dart): start a recap job with the chat's text,
- * ask how it's getting on every two seconds, then take its cards. onStage hears the engine's stage names.
+ * ask how it's getting on every two seconds, then take its cards. onStage hears the engine's stage names,
+ * onReading how many messages it's reading.
  */
-async function recap(chat, dials, onStage) {
+async function recap(chat, dials, onStage, onReading) {
   const form = new FormData();
   form.append("group_name", chat.name);
   form.append("dials", JSON.stringify(dials));
@@ -135,10 +136,65 @@ async function recap(chat, dials, onStage) {
     if (b.status === "done") break;
     if (b.status === "failed") throw new Oops("That one came undone. Try wrapping it again.");
     if (b.stage) onStage(b.stage);
+    if (b.reading) onReading(b.reading);
     if (Date.now() > giveUp) throw new Oops("That took too long. Try wrapping it again.");
     await wait(2000);
   }
   return call(`/recap/${id}/cards`);
+}
+
+/**
+ * The steps the person sees, the engine stages each covers and roughly how long each takes, in seconds
+ * (timed on production, December 2026: a 430 line chat took 5 minutes 44). The last step includes publishing.
+ */
+const STEPS = [
+  { stages: [], secs: 3 },
+  { stages: ["counting", "reading_the_room"], secs: 30 },
+  { stages: ["finding_stories", "writing_puns"], secs: 80 },
+  { stages: ["composing"], secs: 220 },
+  { stages: ["checking"], secs: 15 },
+];
+const TITLES = ["Reading your chat", "Getting to know the group", "Finding the good bits", "Writing your story", "A last look over it"];
+
+const mins = (s) => (s < 50 ? "Less than a minute to go" : `About ${Math.ceil(s / 60)} minute${s > 60 ? "s" : ""} to go`);
+
+/** Draws the progress panel: which step, how far along and roughly how long is left. Call tick() every second. */
+function progress($) {
+  const started = Date.now();
+  let step = 0, stepFrom = started;
+  const items = [...$("stages").children];
+  const total = STEPS.reduce((n, s) => n + s.secs, 0);
+  const tick = () => {
+    const now = Date.now();
+    const inStep = (now - stepFrom) / 1000;
+    const expected = STEPS[step].secs;
+    // Eases towards the end of its step and never quite gets there, so a slow step still creeps along.
+    const share = 1 - Math.exp(-inStep / expected);
+    const before = STEPS.slice(0, step).reduce((n, s) => n + s.secs, 0);
+    const pct = Math.min(97, ((before + share * expected) / total) * 100);
+    $("barfill").style.width = `${pct}%`;
+    $("bar").setAttribute("aria-valuenow", String(Math.round(pct)));
+    const left = Math.max(0, expected - inStep) + STEPS.slice(step + 1).reduce((n, s) => n + s.secs, 0);
+    $("eta").textContent = inStep > expected * 1.5 && step >= 3 ? "Nearly there. Busy chats take a little longer" : mins(left);
+    const secs = Math.floor((now - started) / 1000);
+    $("clock").textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+    items.forEach((li, i) => {
+      li.className = i < step ? "done" : i === step ? "now" : "";
+    });
+    $("busynow").textContent = TITLES[step];
+  };
+  return {
+    tick,
+    /** Moves on to the step that covers this engine stage. Never goes back. */
+    stage(name) {
+      const i = STEPS.findIndex((s) => s.stages.includes(name));
+      if (i > step) { step = i; stepFrom = Date.now(); tick(); }
+    },
+    /** What the engine says it's reading: { messages, label }, label like "your 2026". */
+    reading(r) {
+      if (r && typeof r.messages === "number") $("counted").textContent = `${r.messages.toLocaleString("en-GB")} messages${r.label ? ` from ${r.label}` : ""}`;
+    },
+  };
 }
 
 if (typeof document !== "undefined") {
@@ -178,15 +234,16 @@ if (typeof document !== "undefined") {
     show("");
     form.hidden = true;
     busy.hidden = false;
+    $("counted").textContent = "";
+    const bar = progress($);
+    bar.tick();
+    busy.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const timer = setInterval(bar.tick, 1000);
     try {
-      busy.textContent = "Reading your chat";
       const chat = await readExport(chosen);
       if (!chat.text.trim()) throw new Oops("That one's empty.");
       if (new Blob([chat.text]).size > MAX_CHAT_BYTES) throw new Oops("That's a lot of chat. Try exporting a shorter one.");
-      // The app's three steps: reading, finding stories, putting it together.
-      const g = await recap(chat, dials, (stage) => {
-        busy.textContent = { finding_stories: "Finding the good bits", writing_puns: "Finding the good bits", composing: "Wrapping it up", checking: "Wrapping it up" }[stage] ?? "Reading your chat";
-      });
+      const g = await recap(chat, dials, bar.stage, bar.reading);
       const p = await post("/publish", {
         cards: g.cards, chatName: g.chatName, dials, preset, path: "lucky",
         signals: { source: "web" }, promptVersion: g.promptVersion, engine: g.engine,
@@ -195,10 +252,12 @@ if (typeof document !== "undefined") {
       $("link").textContent = p.url;
       $("open").href = p.url;
       $("wa").href = `https://wa.me/?text=${encodeURIComponent(`${g.chatName}, wrapped: ${p.url}`)}`;
+      clearInterval(timer);
       busy.hidden = true;
       done.hidden = false;
       $("open").focus();
     } catch (err) {
+      clearInterval(timer);
       busy.hidden = true;
       form.hidden = false;
       show(err instanceof Oops ? err.message : "That one came undone. Try wrapping it again.");
