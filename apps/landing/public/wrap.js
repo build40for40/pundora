@@ -120,9 +120,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * The story engine, as the app runs it (apps/mobile/lib/api.dart): start a recap job with the chat's text,
- * ask how it's getting on every two seconds, then take its cards. onStage hears the engine's stage names.
+ * ask how it's getting on every two seconds, then take its cards. onStage hears the engine's stage names,
+ * onReading how many messages it's reading.
  */
-async function recap(chat, dials, onStage) {
+async function recap(chat, dials, onStage, onReading) {
   const form = new FormData();
   form.append("group_name", chat.name);
   form.append("dials", JSON.stringify(dials));
@@ -135,6 +136,7 @@ async function recap(chat, dials, onStage) {
     if (b.status === "done") break;
     if (b.status === "failed") throw new Oops("That one came undone. Try wrapping it again.");
     if (b.stage) onStage(b.stage);
+    if (b.reading) onReading(b.reading);
     if (Date.now() > giveUp) throw new Oops("That took too long. Try wrapping it again.");
     await wait(2000);
   }
@@ -153,27 +155,6 @@ const STEPS = [
   { stages: ["checking"], secs: 15 },
 ];
 const TITLES = ["Reading your chat", "Getting to know the group", "Finding the good bits", "Writing your story", "A last look over it"];
-
-/** A WhatsApp line's date, author and text: "12/11/2026, 09:07 - Dougal: ..." or "[12/11/2026, 09:07:00] Dougal: ...". */
-const LINE = /^\u200e?\[?(\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4}),? [^\]-]*?(?:\] | - )([^:\n]{1,60}): (.*)$/gm;
-
-/**
- * Roughly how many messages the engine will read: those in the year the chat ends in. Null if it isn't WhatsApp.
- * An iPhone export credits notices ("Messages and calls are end-to-end encrypted") to the group, each marked with
- * an invisible U+200E, so an author whose every line starts with one isn't a person.
- */
-function countChat(text) {
-  const rows = [];
-  for (const m of text.matchAll(LINE)) {
-    const parts = m[1].split(/[/.-]/);
-    const year = parts.find((p) => p.length === 4) ?? `20${parts[2]}`;
-    rows.push({ year, who: m[2].trim(), notice: m[3].startsWith("\u200e") });
-  }
-  const people = new Set(rows.filter((r) => !r.notice).map((r) => r.who));
-  const year = rows.reduce((y, r) => (people.has(r.who) && r.year > y ? r.year : y), "");
-  const messages = rows.filter((r) => r.year === year && people.has(r.who)).length;
-  return messages >= 2 ? { messages, year } : null;
-}
 
 const mins = (s) => (s < 50 ? "Less than a minute to go" : `About ${Math.ceil(s / 60)} minute${s > 60 ? "s" : ""} to go`);
 
@@ -209,8 +190,9 @@ function progress($) {
       const i = STEPS.findIndex((s) => s.stages.includes(name));
       if (i > step) { step = i; stepFrom = Date.now(); tick(); }
     },
-    counted(c) {
-      if (c) $("counted").textContent = `${c.messages.toLocaleString("en-GB")} messages in ${c.year}`;
+    /** What the engine says it's reading: { messages, label }, label like "your 2026". */
+    reading(r) {
+      if (r && typeof r.messages === "number") $("counted").textContent = `${r.messages.toLocaleString("en-GB")} messages${r.label ? ` from ${r.label}` : ""}`;
     },
   };
 }
@@ -261,8 +243,7 @@ if (typeof document !== "undefined") {
       const chat = await readExport(chosen);
       if (!chat.text.trim()) throw new Oops("That one's empty.");
       if (new Blob([chat.text]).size > MAX_CHAT_BYTES) throw new Oops("That's a lot of chat. Try exporting a shorter one.");
-      bar.counted(countChat(chat.text));
-      const g = await recap(chat, dials, bar.stage);
+      const g = await recap(chat, dials, bar.stage, bar.reading);
       const p = await post("/publish", {
         cards: g.cards, chatName: g.chatName, dials, preset, path: "lucky",
         signals: { source: "web" }, promptVersion: g.promptVersion, engine: g.engine,

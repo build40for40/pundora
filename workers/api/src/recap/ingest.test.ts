@@ -129,6 +129,19 @@ describe("ingest", () => {
     expect(period).toMatchObject({ start: "2026-01-01", end: "2026-12-18", full_year: true, label: "your 2026" });
   });
 
+  it("still wraps the year before in early January", () => {
+    const chat = ["31/12/2025, 10:00 - Sam: too old", "03/02/2026, 10:00 - Sam: last year", "20/12/2026, 10:00 - Al: last year too", "10/01/2027, 10:00 - Sam: happy new year"].join("\n");
+    const { chat: parsed, period } = ingest(bytes(chat));
+    expect(parsed.messages.map((m) => m.text)).toEqual(["last year", "last year too"]);
+    expect(period).toMatchObject({ start: "2026-02-03", end: "2026-12-20", full_year: true, label: "your 2026" });
+    const late = ["20/12/2026, 10:00 - Al: last year", "15/01/2027, 10:00 - Sam: new", "16/01/2027, 10:00 - Al: newer"].join("\n");
+    expect(ingest(bytes(late)).chat.messages.map((m) => m.text)).toEqual(["new", "newer"]);
+    const gap = ["20/12/2024, 10:00 - Al: long ago", "05/01/2027, 10:00 - Sam: back", "06/01/2027, 10:00 - Al: hi"].join("\n");
+    expect(ingest(bytes(gap)).chat.messages.map((m) => m.text)).toEqual(["back", "hi"]);
+    const fresh = ["02/01/2027, 10:00 - Sam: new group", "03/01/2027, 10:00 - Al: hello"].join("\n");
+    expect(ingest(bytes(fresh)).period).toMatchObject({ start: "2027-01-02", end: "2027-01-03" });
+  });
+
   it("works for any year, and says so far before the year's out", () => {
     const chat = ["20/11/2026, 10:00 - Sam: old", "02/02/2027, 10:00 - Sam: new", "20/05/2027, 10:00 - Al: newer"].join("\n");
     const { chat: parsed, period } = ingest(bytes(chat));

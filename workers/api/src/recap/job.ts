@@ -16,6 +16,8 @@ export type JobInput = { ingested: Ingested; groupName?: string; dials?: Partial
 export type JobState = {
   status: "working" | "done" | "failed";
   stage?: Stage;
+  /** What it's reading, for the progress screen: the messages in the period, and the period's name. */
+  reading?: { messages: number; label: string };
   recap?: StoredRecap;
   stats?: Stats;
   error?: string;
@@ -32,7 +34,8 @@ export const DUD = "That one was a dud. Try pulling it again.";
 export class RecapJob extends DurableObject<Env> {
   async start(input: JobInput): Promise<void> {
     const now = Date.now();
-    await this.save({ status: "working", stage: "counting", createdAt: now, expiresAt: now + RECAP_TTL_MS });
+    const reading = { messages: input.ingested.chat.messages.length, label: input.ingested.period.label };
+    await this.save({ status: "working", stage: "counting", reading, createdAt: now, expiresAt: now + RECAP_TTL_MS });
     await this.ctx.storage.setAlarm(now + STALL_MS);
     // Not awaited: the caller gets its 202 while this keeps running. The object stays alive while it has work in flight.
     this.ctx.waitUntil(this.run(input));

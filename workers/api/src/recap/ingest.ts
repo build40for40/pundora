@@ -2,7 +2,7 @@ import { strFromU8, unzipSync } from "fflate";
 import { looksLikeSlack, parseSlack } from "./slack.ts";
 import type { Chat, ChatSource, Message, Period, SystemEvent } from "./types.ts";
 import { looksLikeWhatsApp, parseWhatsApp, type RawMessage } from "./whatsapp.ts";
-import { periodFor, windowStart } from "./window.ts";
+import { periodFor, yearWindow } from "./window.ts";
 
 export const MAX_EXPORT_BYTES = 20 * 1024 * 1024;
 
@@ -10,7 +10,7 @@ export class UnreadableExport extends Error {}
 
 export type Ingested = { chat: Chat; period: Period; removed: string[] };
 
-/** Reads an export (.txt, .zip or Slack .json), keeps this year so far (from 1 January) and cuts every name to a first name. */
+/** Reads an export (.txt, .zip or Slack .json), keeps this year so far (from 1 January; the year before in early January) and cuts every name to a first name. */
 export function ingest(bytes: Uint8Array, filename = ""): Ingested {
   const { raw, source } = readExport(bytes, filename);
   return normalise(raw, source);
@@ -70,8 +70,8 @@ export function normalise(raw: RawMessage[], source: ChatSource): Ingested {
   const human = timed.filter((r) => !r.system && r.author);
   if (human.length < 2) throw new UnreadableExport("empty");
 
-  const start = windowStart(human[0].date, human[human.length - 1].date);
-  const inWindow = timed.filter((r) => r.date >= start);
+  const { start, end } = yearWindow(human[0].date, human[human.length - 1].date, (from, to) => human.some((r) => r.date >= from && r.date < to));
+  const inWindow = timed.filter((r) => r.date >= start && r.date < end);
   const authors = [...new Set(timed.flatMap((r) => (r.author ? [r.author] : [])))];
   const firstName = firstNamer(authors);
   const aliases = new Map(authors.map((author) => [author.trim().replace(/^~\s*/, ""), firstName(author)]));

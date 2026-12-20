@@ -17,6 +17,7 @@ describe("recap", async () => {
       const body = (await (await call(`/api/v1/recap/${id}`)).json()) as {
         status: string;
         stage?: string;
+        reading?: { messages: number; label: string };
         recap?: Record<string, unknown>;
         url?: string;
       };
@@ -34,6 +35,8 @@ describe("recap", async () => {
     const done = await poll(id);
     expect(done.status).toBe("done");
     expect(done.url).toBe(`https://wrapsody.lol/api/v1/recap/${id}/view`);
+    expect(done.reading).toEqual({ messages: expect.any(Number), label: "the last eight weeks" });
+    expect(done.reading?.messages).toBeGreaterThan(100);
     expect(done.recap).toMatchObject({ group_name: "Thursday Five", period: { label: "the last eight weeks" } });
     expect((done.recap?.diagnostics as { licence: { cheek: number } }).licence.cheek).toBe(1);
 

@@ -6,13 +6,20 @@ const SEASONS = ["winter", "winter", "spring", "spring", "spring", "summer", "su
 
 export const words = (n: number) => WORDS[n] ?? String(n);
 
+/** Up to this day of January, a chat still wraps the year before: a few days of the new one isn't a year. */
+export const EARLY_JANUARY_DAYS = 14;
+
 /**
- * Year to date: from 1 January of the year of the chat's last message, or from its first message if it started later.
+ * The year to wrap: from 1 January of the year of the chat's last message, or from its first message if it
+ * started later. In early January it's the year before, if anyone wrote in it. end is exclusive.
  * Times are the chat's own wall clock, read as UTC, so 1 January is midnight where the chat was.
  */
-export function windowStart(first: Date, last: Date): Date {
-  const newYear = new Date(Date.UTC(last.getUTCFullYear(), 0, 1));
-  return first > newYear ? first : newYear;
+export function yearWindow(first: Date, last: Date, hadLastYear: (from: Date, to: Date) => boolean): { start: Date; end: Date } {
+  let year = last.getUTCFullYear();
+  const early = last.getUTCMonth() === 0 && last.getUTCDate() <= EARLY_JANUARY_DAYS;
+  if (early && hadLastYear(new Date(Date.UTC(year - 1, 0, 1)), new Date(Date.UTC(year, 0, 1)))) year -= 1;
+  const newYear = new Date(Date.UTC(year, 0, 1));
+  return { start: first > newYear ? first : newYear, end: new Date(Date.UTC(year + 1, 0, 1)) };
 }
 
 /**
