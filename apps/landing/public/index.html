@@ -151,6 +151,11 @@
       .note { margin-top: 24px; padding: 16px; background: var(--custard); color: var(--port); font-weight: 600; }
       .busy { font: 400 1.75rem/1.06 var(--display); margin-top: 32px; }
       .working .busy { margin-top: 32px; }
+      .peek { margin-top: 24px; border-top: 2px solid rgba(255, 255, 255, 0.35); padding-top: 16px; }
+      .peekhead { font-weight: 600; margin: 0 0 8px; }
+      .vibe { margin: 0 0 12px; font-style: italic; }
+      .nums { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+      .nums b { font-weight: 700; }
       .bar { height: 12px; margin-top: 20px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
       .bar span { display: block; height: 100%; width: 0; background: var(--custard); }
       @media (prefers-reduced-motion: no-preference) { .bar span { transition: width 0.9s ease-out; } }
@@ -282,6 +287,11 @@
               <li>Writing your story</li>
               <li>A last look over it</li>
             </ol>
+            <div class="peek" id="peek" aria-live="polite" hidden>
+              <p class="peekhead">Here's what we've spotted so far</p>
+              <p class="vibe" id="peekvibe" hidden></p>
+              <ul class="nums" id="peeknums"></ul>
+            </div>
             <p class="small">Keep this tab open. It takes a few minutes because it reads the whole chat, properly.</p>
           </div>
           <p class="note" id="oops" hidden role="alert"></p>
