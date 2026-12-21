@@ -111,7 +111,7 @@ export async function runPipeline(input: PipelineInput): Promise<StoredRecap> {
   const composed = await callJson(model, {
     stage: "composer",
     system: composerPrompt,
-    effort: "high",
+    effort: "medium",
     schema: Recap,
     input: {
       group_name: input.groupName,
