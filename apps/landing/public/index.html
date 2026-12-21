@@ -156,6 +156,8 @@
       .vibe { margin: 0 0 12px; font-style: italic; }
       .nums { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
       .nums b { font-weight: 700; }
+      .found { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .found q { display: block; font-style: italic; opacity: 0.85; margin-top: 2px; }
       .bar { height: 12px; margin-top: 20px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
       .bar span { display: block; height: 100%; width: 0; background: var(--custard); }
       @media (prefers-reduced-motion: no-preference) { .bar span { transition: width 0.9s ease-out; } }
@@ -291,6 +293,8 @@
               <p class="peekhead">Here's what we've spotted so far</p>
               <p class="vibe" id="peekvibe" hidden></p>
               <ul class="nums" id="peeknums"></ul>
+              <p class="peekhead" id="peekfoundhead" hidden>Stories we've found so far</p>
+              <ul class="found" id="peekfound"></ul>
             </div>
             <p class="small">Keep this tab open. It takes a few minutes because it reads the whole chat, properly.</p>
           </div>

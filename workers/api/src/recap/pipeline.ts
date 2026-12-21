@@ -34,6 +34,7 @@ export type PipelineInput = {
   puns?: PunClient;
   onStage?: (stage: Stage) => Promise<void> | void;
   onStats?: (stats: Stats) => Promise<void> | void;
+  onStories?: (stories: Story[]) => Promise<void> | void;
   onProfile?: (profile: RoomProfile) => Promise<void> | void;
   debug?: boolean;
 };
@@ -96,6 +97,7 @@ export async function runPipeline(input: PipelineInput): Promise<StoredRecap> {
   });
   const said = packed.messages.map((m) => normaliseForMatch(m.text)).filter(Boolean);
   const kept = filterStories(mined.stories, { allowed, said, removed, known: new Set(chat.messages.map((m) => m.id)) });
+  await input.onStories?.(kept);
 
   // 5. Puns for the stories that stayed.
   let stories: StoryWithPun[] = kept;

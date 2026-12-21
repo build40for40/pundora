@@ -3,7 +3,7 @@ import { FakeModel } from "./fake-model.ts";
 import type { Ingested } from "./ingest.ts";
 import { AnthropicModel, type ModelClient } from "./model.ts";
 import { runPipeline } from "./pipeline.ts";
-import { numbersPreview, vibePreview, type Preview } from "./preview.ts";
+import { numbersPreview, storiesPreview, vibePreview, type Preview } from "./preview.ts";
 import { Trace, TracingModel, type TraceEvent } from "./trace.ts";
 import type { Licence, Stage, Stats, StoredRecap } from "./types.ts";
 
@@ -92,6 +92,7 @@ export class RecapJob extends DurableObject<Env> {
           await this.preview({ numbers: numbersPreview(computed, input.ingested.removed) });
         },
         onProfile: (profile) => this.preview({ vibe: vibePreview(profile) }),
+        onStories: (kept) => this.preview({ stories: storiesPreview(kept) }),
         onStage: async (stage) => {
           const state = await this.ctx.storage.get<JobState>("state");
           if (state?.status === "working") await this.save({ ...state, stage });
