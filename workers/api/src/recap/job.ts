@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
+import { cleanEmail, emailConfigured, sendWrapEmail } from "./email.ts";
 import { FakeModel } from "./fake-model.ts";
 import type { Ingested } from "./ingest.ts";
 import { AnthropicModel, type ModelClient } from "./model.ts";
@@ -54,6 +55,35 @@ export class RecapJob extends DurableObject<Env> {
     return state;
   }
 
+  /**
+   * Leave an address to email the link to once the recap is ready. If it already is, it goes now.
+   * The address is kept only until the email is sent.
+   */
+  async notify(address: string, link: string): Promise<"saved" | "sent" | "unavailable" | "gone" | "bad_email"> {
+    const email = cleanEmail(address);
+    if (!email) return "bad_email";
+    if (!emailConfigured(this.env)) return "unavailable";
+    const first = await this.status();
+    if (!first || first.status === "failed") return "gone";
+    // Hold it first, then look again: if the recap finished in between, it still goes out.
+    await this.ctx.storage.put("notify", { email, link });
+    const state = await this.status();
+    if (state?.status === "done") {
+      await this.deliver();
+      return "sent";
+    }
+    return "saved";
+  }
+
+  /** Sends the held email, if there is one, and forgets the address first so it can never go twice. */
+  private async deliver(): Promise<void> {
+    const held = await this.ctx.storage.get<{ email: string; link: string }>("notify");
+    if (!held) return;
+    await this.ctx.storage.delete("notify");
+    const state = await this.ctx.storage.get<JobState>("state");
+    await sendWrapEmail(this.env, held.email, state?.recap?.group_name || state?.recap?.title || "", held.link);
+  }
+
   /** Every recorded model call, in order. Empty unless the job ran with debug on. */
   async debugEvents(): Promise<TraceEvent[]> {
     const rows = await this.ctx.storage.list<TraceEvent>({ prefix: "trace:" });
@@ -67,7 +97,10 @@ export class RecapJob extends DurableObject<Env> {
       await this.ctx.storage.deleteAll();
       return;
     }
-    if (state.status === "working") await this.save({ ...state, status: "failed", stage: undefined, error: DUD });
+    if (state.status === "working") {
+      await this.save({ ...state, status: "failed", stage: undefined, error: DUD });
+      await this.ctx.storage.delete("notify");
+    }
     await this.ctx.storage.setAlarm(state.expiresAt);
   }
 
@@ -103,6 +136,7 @@ export class RecapJob extends DurableObject<Env> {
       if (!state) return;
       await this.save({ ...state, status: "done", stage: undefined, recap, stats });
       await this.ctx.storage.setAlarm(state.expiresAt);
+      await this.deliver();
     } catch (error) {
       console.error("recap failed", error instanceof Error ? error.message : error);
       if (trace) await Promise.all(trace.pending);
@@ -110,6 +144,7 @@ export class RecapJob extends DurableObject<Env> {
       if (!state) return;
       await this.save({ ...state, status: "failed", stage: undefined, error: DUD });
       await this.ctx.storage.setAlarm(state.expiresAt);
+      await this.ctx.storage.delete("notify");
     }
   }
 

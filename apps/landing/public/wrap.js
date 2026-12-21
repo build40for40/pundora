@@ -123,13 +123,14 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
  * ask how it's getting on every two seconds, then take its cards. onStage hears the engine's stage names,
  * onReading how many messages it's reading.
  */
-async function recap(chat, dials, onStage, onReading, onPreview) {
+async function recap(chat, dials, onStage, onReading, onPreview, onId) {
   const form = new FormData();
   form.append("group_name", chat.name);
   form.append("dials", JSON.stringify(dials));
   form.append("file", new Blob([chat.text], { type: "text/plain" }), "chat.txt");
   const { id } = await call("/recap", { method: "POST", body: form });
   if (typeof id !== "string") throw new Oops("That one came undone. Try wrapping it again.");
+  onId(id);
   const giveUp = Date.now() + 12 * 60 * 1000;
   for (;;) {
     const b = await call(`/recap/${id}`);
@@ -267,6 +268,29 @@ if (typeof document !== "undefined") {
   for (const t of ["dragleave", "drop"]) drop.addEventListener(t, () => drop.classList.remove("over"));
   drop.addEventListener("drop", (e) => { e.preventDefault(); pick(e.dataTransfer.files[0]); });
 
+  // "Don't want to wait?": leave an address and the link is emailed when the wrap is ready.
+  const mail = $("mail");
+  let jobId = null;
+  let emailed = false;
+  const sync = () => { $("mailgo").disabled = !jobId || emailed || !$("email").value.trim(); };
+  $("email").addEventListener("input", sync);
+  mail.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("email").value.trim();
+    const note = $("mailnote");
+    if (!jobId || !email) return;
+    $("mailgo").disabled = true;
+    const res = await fetch(`${API}/recap/${jobId}/email`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email }) }).catch(() => null);
+    if (res?.ok) {
+      emailed = true;
+      note.textContent = `Done. We'll email ${email} when it's ready. You can close this tab.`;
+      $("keepopen").hidden = true;
+    } else if (res?.status === 400) note.textContent = "That email doesn't look right.";
+    else if (res?.status === 503) note.textContent = "Email isn't switched on yet. Keep this tab open instead.";
+    else note.textContent = "We couldn't save that just now. Keep this tab open, or try again.";
+    sync();
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!chosen) return;
@@ -274,6 +298,13 @@ if (typeof document !== "undefined") {
     show("");
     form.hidden = true;
     busy.hidden = false;
+    jobId = null;
+    emailed = false;
+    mail.hidden = false;
+    $("email").value = "";
+    $("mailnote").textContent = "We keep your address only until we've sent the link.";
+    $("keepopen").hidden = false;
+    sync();
     $("counted").textContent = "";
     $("peek").hidden = true;
     $("peekvibe").hidden = true;
@@ -288,7 +319,7 @@ if (typeof document !== "undefined") {
       const chat = await readExport(chosen);
       if (!chat.text.trim()) throw new Oops("That one's empty.");
       if (new Blob([chat.text]).size > MAX_CHAT_BYTES) throw new Oops("That's a lot of chat. Try exporting a shorter one.");
-      const g = await recap(chat, dials, bar.stage, bar.reading, peek);
+      const g = await recap(chat, dials, bar.stage, bar.reading, peek, (id) => { jobId = id; sync(); });
       const p = await post("/publish", {
         cards: g.cards, chatName: g.chatName, dials, preset, path: "lucky",
         signals: { source: "web" }, promptVersion: g.promptVersion, engine: g.engine,

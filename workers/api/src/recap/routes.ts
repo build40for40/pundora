@@ -19,6 +19,10 @@ export async function handleRecap(request: Request, path: string, base: string, 
   }
   const job = path.startsWith(`${base}/recap/`) ? path.slice(base.length + "/recap/".length) : null;
   if (job !== null) {
+    if (job.endsWith("/email")) {
+      if (request.method !== "POST") return methodNotAllowed("POST");
+      return recapEmail(job.slice(0, -"/email".length), request, env);
+    }
     if (request.method !== "GET") return methodNotAllowed("GET");
     if (job.endsWith("/cards")) return recapCards(job.slice(0, -"/cards".length), env);
     if (job.endsWith("/view")) return recapView(job.slice(0, -"/view".length), env);
@@ -60,7 +64,27 @@ async function startRecap(request: Request, env: Env): Promise<Response> {
   const id = newId();
   const stub = env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id));
   await stub.start({ ingested, groupName, dials, debug });
+  const address = form.get("email");
+  if (typeof address === "string" && address.trim()) {
+    const email = await stub.notify(address, shareLink(request, id));
+    return Response.json({ id, email }, { status: 202 });
+  }
   return Response.json({ id }, { status: 202 });
+}
+
+/** Where the emailed link opens: the shared story page on the same site the upload came in on. */
+const shareLink = (request: Request, id: string) => `${new URL(request.url).origin}/s/${id}`;
+
+/** POST {base}/recap/:id/email {email}: emails the link when the recap is ready (now, if it already is). */
+async function recapEmail(id: string, request: Request, env: Env): Promise<Response> {
+  if (!/^[A-Za-z0-9_-]{22}$/.test(id)) return Response.json({ error: "not_found" }, { status: 404 });
+  const body = (await request.json().catch(() => null)) as { email?: unknown } | null;
+  const address = typeof body?.email === "string" ? body.email : "";
+  const result = await env.RECAP_JOB.get(env.RECAP_JOB.idFromName(id)).notify(address, shareLink(request, id));
+  if (result === "bad_email") return Response.json({ error: "bad_email" }, { status: 400 });
+  if (result === "gone") return Response.json({ error: "not_found" }, { status: 404 });
+  if (result === "unavailable") return Response.json({ error: "email_unavailable" }, { status: 503 });
+  return Response.json({ email: result }, { headers: { "Cache-Control": "no-store" } });
 }
 
 async function recapStatus(id: string, request: Request, env: Env): Promise<Response> {
