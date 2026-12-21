@@ -1470,6 +1470,15 @@ function buildPlayerScript(
 /**
  * Renders a complete, self-contained HTML5 9:16 Spotify Wrapped-style story player.
  */
+/** Where the landing page's share picture lives: the share link's own site, or wrapsody.lol. */
+function shareOrigin(shareUrl: string): string {
+  try {
+    return new URL(shareUrl).origin;
+  } catch {
+    return "https://wrapsody.lol";
+  }
+}
+
 export function renderWrappedHtml(
   deck: RendererDeck,
   shareUrl?: string,
@@ -1494,6 +1503,7 @@ export function renderWrappedHtml(
     deck.meta.titlePun?.text ||
     `${deck.meta.chatTitle} (${deck.meta.dateRange}) on Wrapsody.`;
   const resolvedShareUrl = shareUrl ?? "";
+  const shareImage = `${shareOrigin(resolvedShareUrl)}/img/share.jpg`;
 
   const progressHtml = cards
     .map(
@@ -1538,6 +1548,15 @@ export function renderWrappedHtml(
     resolvedShareUrl
       ? `<meta property="og:url" content="${escapeHtml(resolvedShareUrl)}">`
       : "",
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="Wrapsody">`,
+    `<meta property="og:image" content="${escapeHtml(shareImage)}">`,
+    `<meta property="og:image:type" content="image/jpeg">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="The Wrapsody logo beside a man laughing helplessly">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:image" content="${escapeHtml(shareImage)}">`,
     `<meta name="theme-color" content="#00804d">`,
     GOOGLE_FONTS_LINK,
     `<style>${PLAYER_CSS}</style>`,

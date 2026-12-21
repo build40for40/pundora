@@ -167,6 +167,13 @@ describe("charts", () => {
 });
 
 describe("renderer", () => {
+  it("gives link previews the share picture from the link's own site", () => {
+    const html = renderWrappedHtml(sampleDeck(), "https://wrapsody.lol/s/recap-demo-123");
+    expect(html).toContain('<meta property="og:image" content="https://wrapsody.lol/img/share.jpg">');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(renderWrappedHtml(sampleDeck())).toContain("https://wrapsody.lol/img/share.jpg");
+  });
+
   it("renders all 7 card types with Wrapsody brand tokens and player controls", () => {
     const html = renderWrappedHtml(
       sampleDeck(),
