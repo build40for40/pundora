@@ -55,6 +55,7 @@ const BODY = 0.5; // and of Figtree
 function cardHtml(c: Card, i: number, total: number): string {
   const image = RENAMED[c.image ?? ""] ?? c.image;
   const img = image && IMAGES.has(image) ? `<img src="${ASSET}/img/${image}.webp" alt="">` : "";
+  const stay = c.kind === "poem" ? " data-stay" : "";
   let body = "";
   if (c.kind === "cover") {
     const num = c.number ?? "";
@@ -80,12 +81,12 @@ function cardHtml(c: Card, i: number, total: number): string {
       body = `${title}${(c.verses ?? []).map((verse) => `<p class="prose verse">${esc(verse)}</p>`).join("")}`;
     }
     const callout = c.number ? `<div class="callout"><p class="num${c.number.length > 8 ? " xwide" : c.number.length > 5 ? " wide" : ""}">${esc(c.number)}</p><p class="label">${esc(c.label)}</p></div>` : "";
-    return `<section class="card story-deck" style="background:var(--${c.colour});color:${INK[c.colour]}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: ${esc(c.alt)}" data-i="${i}" data-bg="${c.colour}" data-ink="${INK[c.colour]}"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody">${img || callout ? `<div class="feature">${callout}<div class="art">${img}</div></div>` : ""}<div class="copy" role="region" aria-label="${esc(c.title)}" tabindex="0">${body}</div></div></section>`;
+    return `<section class="card story-deck" style="background:var(--${c.colour});color:${INK[c.colour]}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: ${esc(c.alt)}" data-i="${i}" data-bg="${c.colour}" data-ink="${INK[c.colour]}"${stay}><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody">${img || callout ? `<div class="feature">${callout}<div class="art">${img}</div></div>` : ""}<div class="copy" role="region" aria-label="${esc(c.title)}" tabindex="0">${body}</div></div></section>`;
   } else if (c.kind === "share") {
     const tiles = (c.tiles ?? []).map((t) => `<li><b>${esc(t.value)}</b> ${esc(t.label)}</li>`).join("");
     body = `<h2 class="head" style="font-size:${px(fit(c.title ?? "", 40, 24, 100, DISPLAY, 1.06))}">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul><p class="end"><a class="pill" href="${SITE}/">Wrap your own chat</a></p><p class="end"><a class="plain" href="${SITE}/">wrapsody.lol</a></p>`;
   }
-  return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: ${esc(c.alt)}" data-i="${i}" data-bg="${c.colour}" data-ink="${INK[c.colour]}"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody"><div class="pic">${img}</div><div class="txt">${body}</div></div></section>`;
+  return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: ${esc(c.alt)}" data-i="${i}" data-bg="${c.colour}" data-ink="${INK[c.colour]}"${stay}><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody"><div class="pic">${img}</div><div class="txt">${body}</div></div></section>`;
 }
 
 const PAGE_CSS = `
@@ -147,14 +148,15 @@ ${MUSIC_AUDIO}
 const seg=document.getElementById('seg'),playBtn=document.getElementById('play'),stage=document.getElementById('stage'),deck=document.getElementById('deck'),cs=[...deck.querySelectorAll('.card')],segs=[...seg.children],hint=document.getElementById('hint'),full=document.getElementById('full');
 ${MUSIC_SCRIPT}
 const BG={baize:'#00804d',custard:'#ffe14d',violet:'#c3aeff',port:'#5c0f2c',paper:'#ffffff'};
-// Slides move on by themselves, longer for the ones with more to read. Pause stops the clock and Play starts it again.
+// Slides move on by themselves, longer for the ones with more to read. The poem and the last slide stay until you tap. Pause stops the clock and Play starts it again.
 const dur=c=>Math.min(12000,Math.max(5000,3500+c.textContent.length*45));
+const can=()=>i<cs.length-1&&!('stay' in cs[i].dataset);
 let playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,i=0;
 const label=()=>{playBtn.textContent=playing?'Pause':'Play';playBtn.setAttribute('aria-pressed',String(!playing));seg.classList.toggle('held',!playing)};
-playBtn.onclick=()=>{playing=!playing;label();if(playing&&!seg.classList.contains('auto')&&i<cs.length-1){seg.style.setProperty('--d',dur(cs[i])+'ms');void seg.offsetWidth;seg.classList.add('auto')}};
-seg.addEventListener('animationend',()=>{if(playing&&i<cs.length-1)show(i+1)});
+playBtn.onclick=()=>{playing=!playing;label();if(playing&&!seg.classList.contains('auto')&&can()){seg.style.setProperty('--d',dur(cs[i])+'ms');void seg.offsetWidth;seg.classList.add('auto')}};
+seg.addEventListener('animationend',()=>{if(playing&&can())show(i+1)});
 document.addEventListener('visibilitychange',()=>{seg.classList.toggle('held',!playing||document.hidden)});
-const show=n=>{i=Math.max(0,Math.min(cs.length-1,n));cs.forEach((c,k)=>c.classList.toggle('on',k===i));segs.forEach((s,k)=>{s.className=k<i?'done':k===i?'now':''});seg.classList.remove('auto');void seg.offsetWidth;seg.style.setProperty('--d',dur(cs[i])+'ms');if(playing&&i<cs.length-1)seg.classList.add('auto');const c=cs[i];stage.style.background=BG[c.dataset.bg];stage.style.color=c.dataset.ink;if(i>0)hint.classList.add('off');history.replaceState(null,'','#'+(i+1))};
+const show=n=>{i=Math.max(0,Math.min(cs.length-1,n));cs.forEach((c,k)=>c.classList.toggle('on',k===i));segs.forEach((s,k)=>{s.className=k<i?'done':k===i?'now':''});seg.classList.remove('auto');void seg.offsetWidth;seg.style.setProperty('--d',dur(cs[i])+'ms');if(playing&&can())seg.classList.add('auto');const c=cs[i];stage.style.background=BG[c.dataset.bg];stage.style.color=c.dataset.ink;if(i>0)hint.classList.add('off');history.replaceState(null,'','#'+(i+1))};
 const step=d=>{if(d>0&&i===cs.length-1)show(0);else show(i+d)};
 document.getElementById('next').onclick=()=>step(1);document.getElementById('back').onclick=()=>step(-1);
 // Tap the right of the screen to go on and the left edge to go back. Links and buttons keep their own taps.
