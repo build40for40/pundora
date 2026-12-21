@@ -1,4 +1,5 @@
 import { MAX_EXPORT_BYTES, UnreadableExport, ingest } from "./ingest.ts";
+import { signup } from "./signup.ts";
 import { debugPage } from "./debug-page.ts";
 import { recapToCards, recapToGenerated } from "./to-cards.ts";
 import { viewerPage } from "../viewer.ts";
@@ -16,6 +17,10 @@ export async function handleRecap(request: Request, path: string, base: string, 
   if (path === `${base}/recap`) {
     if (request.method !== "POST") return methodNotAllowed("POST");
     return startRecap(request, env);
+  }
+  if (path === `${base}/signup`) {
+    if (request.method !== "POST") return methodNotAllowed("POST");
+    return signup(request, env);
   }
   const job = path.startsWith(`${base}/recap/`) ? path.slice(base.length + "/recap/".length) : null;
   if (job !== null) {

@@ -56,6 +56,10 @@ const BODY = 0.5; // and of Figtree
 const shareBlock = () =>
   `<p class="shareurl link" aria-live="polite"></p><div class="row2"><button class="pill" type="button" data-share>Share</button><button class="pill sec" type="button" data-copy>Copy link</button></div>`;
 
+/** The sign-up form: one address, kept for news of the next Wrapsody. The script posts it. */
+const signupBlock = () =>
+  `<form class="signup" novalidate><label class="label" for="su-email">Want the next one? Get news of the next Wrapsody.</label><div class="row2"><input id="su-email" class="field" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required><button class="pill" type="submit">Sign up</button></div><p class="said" role="status" aria-live="polite"></p></form>`;
+
 function cardHtml(c: Card, i: number, total: number): string {
   const image = RENAMED[c.image ?? ""] ?? c.image;
   const img = image && IMAGES.has(image) ? `<img src="${ASSET}/img/${image}.webp" alt="">` : "";
@@ -88,7 +92,7 @@ function cardHtml(c: Card, i: number, total: number): string {
     return `<section class="card story-deck" style="background:var(--${c.colour});color:${INK[c.colour]}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: ${esc(c.alt)}" data-i="${i}" data-bg="${c.colour}" data-ink="${INK[c.colour]}"${stay}><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody">${img || callout ? `<div class="feature">${callout}<div class="art">${img}</div></div>` : ""}<div class="copy" role="region" aria-label="${esc(c.title)}" tabindex="0">${body}</div></div></section>`;
   } else if (c.kind === "share") {
     const tiles = (c.tiles ?? []).map((t) => `<li><b>${esc(t.value)}</b> ${esc(t.label)}</li>`).join("");
-    body = `<h2 class="head" style="font-size:${px(fit(c.title ?? "", 40, 24, 100, DISPLAY, 1.06))}">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul>${shareBlock()}<p class="end"><a class="pill sec" href="${SITE}/">Wrap your own chat</a></p><p class="end"><a class="plain" href="${SITE}/">wrapsody.lol</a></p>`;
+    body = `<h2 class="head" style="font-size:${px(fit(c.title ?? "", 40, 24, 100, DISPLAY, 1.06))}">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul>${shareBlock()}${signupBlock()}<p class="end"><a class="pill sec" href="${SITE}/">Wrap your own chat</a></p><p class="end"><a class="plain" href="${SITE}/">wrapsody.lol</a></p>`;
   }
   return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: ${esc(c.alt)}" data-i="${i}" data-bg="${c.colour}" data-ink="${INK[c.colour]}"${stay}><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody"><div class="pic">${img}</div><div class="txt">${body}</div></div></section>`;
 }
@@ -120,7 +124,7 @@ const PAGE_CSS = `
 .toast{font-family:var(--font-body);font-weight:600;line-height:1.3;margin:0}
 .label{font:600 calc(19 * var(--u))/1.2 var(--font-body);margin:0}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tiles{list-style:none;margin:0;padding:0;display:grid;gap:calc(8 * var(--u))}.tiles li{background:var(--tissue);color:var(--port);padding:calc(12 * var(--u));font:600 calc(19 * var(--u))/1.2 var(--font-body)}
-.end{margin:0;text-align:center}.row2{display:flex;gap:calc(8 * var(--u))}.row2 .pill{flex:1;min-height:48px;width:auto}.pill.sec{background:var(--paper);color:var(--port)}.link{margin:0;font:600 calc(15 * var(--u))/1.3 var(--font-body);overflow-wrap:anywhere;opacity:.9}.intro .head{overflow-wrap:anywhere}.intro .txt{padding-bottom:calc(20 * var(--u))}.pill,.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:var(--radius-pill);font:var(--text-button);text-decoration:none;background:var(--port);color:var(--paper);border:2px solid var(--port);width:100%;cursor:pointer}
+.end{margin:0;text-align:center}.signup{display:grid;gap:calc(6 * var(--u));margin:0}.signup .field{flex:2;min-width:0;min-height:48px;border-radius:var(--radius-pill);border:2px solid currentColor;background:var(--paper);color:var(--port);padding:0 16px;font:500 16px/1 var(--font-body)}.signup .said{margin:0;min-height:1.2em;font:600 calc(14 * var(--u))/1.3 var(--font-body)}.signup .label{font-size:calc(15 * var(--u));margin:0}.row2{display:flex;gap:calc(8 * var(--u))}.row2 .pill{flex:1;min-height:48px;width:auto}.pill.sec{background:var(--paper);color:var(--port)}.link{margin:0;font:600 calc(15 * var(--u))/1.3 var(--font-body);overflow-wrap:anywhere;opacity:.9}.intro .head{overflow-wrap:anywhere}.intro .txt{padding-bottom:calc(20 * var(--u))}.pill,.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:var(--radius-pill);font:var(--text-button);text-decoration:none;background:var(--port);color:var(--paper);border:2px solid var(--port);width:100%;cursor:pointer}
 .btn.sec{background:var(--paper);color:var(--port)}.btn:disabled{background:var(--tissue);color:var(--port-faded);border-color:var(--tissue)}
 .plain{color:inherit;font:500 calc(13 * var(--u))/1.35 var(--font-body)}
 .story-deck .in{padding-top:calc(66 * var(--u))}
@@ -147,7 +151,7 @@ function introHtml(chatName: string, year: number, total: number): string {
 
 /** The closing slide, for wraps that don't end on a share card: send it on, or wrap another chat. */
 function outroHtml(i: number, total: number): string {
-  return `<section class="card outro" style="background:var(--baize);color:var(--paper)" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: Send it to the group" data-i="${i}" data-bg="baize" data-ink="var(--paper)"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO.baize}" alt="Wrapsody"><div class="pic"><img src="${ASSET}/img/bubble.webp" alt=""></div><div class="txt"><h2 class="head" style="font-size:${px(40)}">Send it to the group.</h2>${shareBlock()}<p class="end"><a class="pill sec" href="${SITE}/">Wrap another chat</a></p><p class="end"><a class="plain" href="${SITE}/">wrapsody.lol</a></p></div></div></section>`;
+  return `<section class="card outro" style="background:var(--baize);color:var(--paper)" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: Send it to the group" data-i="${i}" data-bg="baize" data-ink="var(--paper)"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO.baize}" alt="Wrapsody"><div class="pic"><img src="${ASSET}/img/bubble.webp" alt=""></div><div class="txt"><h2 class="head" style="font-size:${px(40)}">Send it to the group.</h2>${shareBlock()}${signupBlock()}<p class="end"><a class="pill sec" href="${SITE}/">Wrap another chat</a></p><p class="end"><a class="plain" href="${SITE}/">wrapsody.lol</a></p></div></div></section>`;
 }
 
 export function viewerPage(chatName: string, cards: Card[], year = new Date().getFullYear()): string {
@@ -201,6 +205,7 @@ const here=()=>location.origin+location.pathname;
 document.querySelectorAll('.shareurl').forEach(e=>{e.textContent=here().replace('https://','').replace('http://','')});
 document.querySelectorAll('[data-share]').forEach(b=>{b.onclick=async()=>{if(navigator.share){try{await navigator.share({title:document.title,url:here()})}catch(e){}}else{window.open('https://wa.me/?text='+encodeURIComponent(document.title+' '+here()),'_blank','noopener')}}});
 document.querySelectorAll('[data-copy]').forEach(b=>{b.onclick=async()=>{try{await navigator.clipboard.writeText(here());b.textContent='Copied'}catch(e){window.prompt('Copy this link',here())}}});
+document.querySelectorAll('.signup').forEach(f=>{f.addEventListener('submit',async e=>{e.preventDefault();const input=f.querySelector('input'),note=f.querySelector('.said'),btn=f.querySelector('button');const email=input.value.trim();if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)){note.textContent='That email does not look right.';input.focus();return}btn.disabled=true;note.textContent='';try{const r=await fetch('/api/v1/signup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email})});if(!r.ok)throw 0;input.value='';input.disabled=true;btn.textContent='Done';note.textContent='You are on the list. Thank you.'}catch(err){btn.disabled=false;note.textContent='Could not sign you up just now. Try again in a bit.'}})});
 label();const start=parseInt(location.hash.slice(1),10);show(start>0?start-1:0);
 </script></body></html>`;
 }

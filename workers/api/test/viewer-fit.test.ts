@@ -64,6 +64,14 @@ describe("viewer text fit", () => {
     expect(viewerPage("Lions U10s", [], 2026)).toContain("Wrapsody 2026");
     expect(html).toContain("data-share");
     expect(html).not.toContain("Send it to the group.");
+    // Both closing slides carry the sign-up form.
+    expect(poem).toContain('class="signup"');
+    expect(html).toContain('class="signup"');
+    expect(html).toContain("/api/v1/signup");
+    // The browser's copy of the email check (built inside a template string) must still accept a normal address.
+    const check = /\.test\(email\)/.exec(html) && /(\/\^\[\^\\s@\]\+@.*?\$\/)\.test\(email\)/.exec(html)![1]!;
+    expect(new Function(`return ${check}`)().test("pat.smith@example.com")).toBe(true);
+    expect(new Function(`return ${check}`)().test("nope")).toBe(false);
     expect(html).not.toContain("data-stay>");
     expect(html).toContain("prefers-reduced-motion:reduce");
   });
