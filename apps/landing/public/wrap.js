@@ -123,7 +123,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
  * ask how it's getting on every two seconds, then take its cards. onStage hears the engine's stage names,
  * onReading how many messages it's reading.
  */
-async function recap(chat, dials, onStage, onReading, onId) {
+async function recap(chat, dials, onStage, onReading, onPreview, onId) {
   const form = new FormData();
   form.append("group_name", chat.name);
   form.append("dials", JSON.stringify(dials));
@@ -138,10 +138,37 @@ async function recap(chat, dials, onStage, onReading, onId) {
     if (b.status === "failed") throw new Oops("That one came undone. Try wrapping it again.");
     if (b.stage) onStage(b.stage);
     if (b.reading) onReading(b.reading);
+    if (b.preview) onPreview(b.preview);
     if (Date.now() > giveUp) throw new Oops("That took too long. Try wrapping it again.");
     await wait(2000);
   }
   return call(`/recap/${id}/cards`);
+}
+
+/** The first things we spot in the chat, shown while the rest is still being written. Text only: names come from the chat. */
+function peek(p) {
+  const n = p.numbers;
+  if (!n && !p.vibe) return;
+  document.getElementById("peek").hidden = false;
+  const vibe = document.getElementById("peekvibe");
+  if (p.vibe?.line) { vibe.textContent = `“${p.vibe.line.replace(/\.$/, "")}.”`; vibe.hidden = false; }
+  if (!n) return;
+  const hour = n.busiestHour % 12 === 0 ? 12 : n.busiestHour % 12;
+  const day = new Date(`${n.busiestDay.date}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  const rows = [
+    [`${n.messages.toLocaleString("en-GB")}`, ` messages from ${n.people} people, about ${n.perDay} a day`],
+    [day, ` was the busiest, with ${n.busiestDay.count} messages`],
+    [`${hour}${n.busiestHour < 12 ? "am" : "pm"}`, ` is when you're most likely to be talking`],
+  ];
+  if (n.topTalkers.length) rows.push([n.topTalkers.map((t) => t.name).join(", "), " do most of the talking"]);
+  const list = document.getElementById("peeknums");
+  list.replaceChildren(...rows.map(([big, rest]) => {
+    const li = document.createElement("li");
+    const b = document.createElement("b");
+    b.textContent = big;
+    li.append(b, rest);
+    return li;
+  }));
 }
 
 /**
@@ -266,6 +293,9 @@ if (typeof document !== "undefined") {
     $("keepopen").hidden = false;
     sync();
     $("counted").textContent = "";
+    $("peek").hidden = true;
+    $("peekvibe").hidden = true;
+    $("peeknums").replaceChildren();
     const bar = progress($);
     bar.tick();
     busy.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -274,7 +304,7 @@ if (typeof document !== "undefined") {
       const chat = await readExport(chosen);
       if (!chat.text.trim()) throw new Oops("That one's empty.");
       if (new Blob([chat.text]).size > MAX_CHAT_BYTES) throw new Oops("That's a lot of chat. Try exporting a shorter one.");
-      const g = await recap(chat, dials, bar.stage, bar.reading, (id) => { jobId = id; sync(); });
+      const g = await recap(chat, dials, bar.stage, bar.reading, peek, (id) => { jobId = id; sync(); });
       const p = await post("/publish", {
         cards: g.cards, chatName: g.chatName, dials, preset, path: "lucky",
         signals: { source: "web" }, promptVersion: g.promptVersion, engine: g.engine,

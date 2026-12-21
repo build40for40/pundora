@@ -157,6 +157,11 @@
       .mailrow input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 12px 14px; border: 2px solid var(--paper); border-radius: 0; background: none; color: var(--paper); }
       .mailrow input::placeholder { color: var(--paper); opacity: 0.6; }
       .mailrow input:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
+      .peek { margin-top: 24px; border-top: 2px solid rgba(255, 255, 255, 0.35); padding-top: 16px; }
+      .peekhead { font-weight: 600; margin: 0 0 8px; }
+      .vibe { margin: 0 0 12px; font-style: italic; }
+      .nums { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+      .nums b { font-weight: 700; }
       .bar { height: 12px; margin-top: 20px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
       .bar span { display: block; height: 100%; width: 0; background: var(--custard); }
       @media (prefers-reduced-motion: no-preference) { .bar span { transition: width 0.9s ease-out; } }
@@ -288,6 +293,11 @@
               <li>Writing your story</li>
               <li>A last look over it</li>
             </ol>
+            <div class="peek" id="peek" aria-live="polite" hidden>
+              <p class="peekhead">Here's what we've spotted so far</p>
+              <p class="vibe" id="peekvibe" hidden></p>
+              <ul class="nums" id="peeknums"></ul>
+            </div>
             <p class="small" id="keepopen">Keep this tab open. It takes a few minutes because it reads the whole chat, properly.</p>
             <form class="mail" id="mail" novalidate>
               <label for="email">Don't want to wait? We'll email you the link.</label>

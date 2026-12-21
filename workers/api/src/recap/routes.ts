@@ -94,7 +94,7 @@ async function recapStatus(id: string, request: Request, env: Env): Promise<Resp
   const origin = new URL(request.url).origin;
   const url = state.status === "done" ? `${origin}/api/v1/recap/${id}/view` : undefined;
   return Response.json(
-    { status: state.status, stage: state.stage, reading: state.reading, recap: state.recap, url, error: state.error },
+    { status: state.status, stage: state.stage, reading: state.reading, preview: state.preview, recap: state.recap, url, error: state.error },
     { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
   );
 }

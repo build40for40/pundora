@@ -4,6 +4,7 @@ import { FakeModel } from "./fake-model.ts";
 import type { Ingested } from "./ingest.ts";
 import { AnthropicModel, type ModelClient } from "./model.ts";
 import { runPipeline } from "./pipeline.ts";
+import { numbersPreview, vibePreview, type Preview } from "./preview.ts";
 import { Trace, TracingModel, type TraceEvent } from "./trace.ts";
 import type { Licence, Stage, Stats, StoredRecap } from "./types.ts";
 
@@ -19,6 +20,8 @@ export type JobState = {
   stage?: Stage;
   /** What it's reading, for the progress screen: the messages in the period, and the period's name. */
   reading?: { messages: number; label: string };
+  /** What can be shown while it works: the numbers, then the read of the group. */
+  preview?: Preview;
   recap?: StoredRecap;
   stats?: Stats;
   error?: string;
@@ -117,9 +120,11 @@ export class RecapJob extends DurableObject<Env> {
         dials: input.dials,
         debug: input.debug,
         model,
-        onStats: (computed) => {
+        onStats: async (computed) => {
           stats = computed;
+          await this.preview({ numbers: numbersPreview(computed, input.ingested.removed) });
         },
+        onProfile: (profile) => this.preview({ vibe: vibePreview(profile) }),
         onStage: async (stage) => {
           const state = await this.ctx.storage.get<JobState>("state");
           if (state?.status === "working") await this.save({ ...state, stage });
@@ -140,6 +145,12 @@ export class RecapJob extends DurableObject<Env> {
       await this.ctx.storage.setAlarm(state.expiresAt);
       await this.ctx.storage.delete("notify");
     }
+  }
+
+  /** Adds to what the progress screen can show, as long as the job is still working. */
+  private async preview(part: Preview): Promise<void> {
+    const state = await this.ctx.storage.get<JobState>("state");
+    if (state?.status === "working") await this.save({ ...state, preview: { ...state.preview, ...part } });
   }
 
   private model(): ModelClient {

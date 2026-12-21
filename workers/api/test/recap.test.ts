@@ -150,3 +150,22 @@ describe("recap", async () => {
     expect(response.status).toBe(503);
   });
 });
+
+describe("recap preview", () => {
+  it("shows the numbers and the read of the group on the status, from the engine's own early output", async () => {
+    const { buildFixtures } = await import("../evals/recap/fixtures/chats.ts");
+    const form = new FormData();
+    form.set("file", new File([buildFixtures()[3].content], "chat.txt"), "chat.txt");
+    const { id } = (await (await exports.default.fetch("https://wrapsody.lol/api/v1/recap", { method: "POST", body: form })).json()) as { id: string };
+    let body: { status: string; preview?: { numbers?: { messages: number; topTalkers: { name: string }[]; busiestHour: number }; vibe?: { line: string } } } = { status: "working" };
+    for (let i = 0; i < 100 && body.status === "working"; i++) {
+      body = await (await exports.default.fetch(`https://wrapsody.lol/api/v1/recap/${id}`)).json();
+      await new Promise((r) => setTimeout(r, 20));
+    }
+    expect(body.status).toBe("done");
+    expect(body.preview?.numbers?.messages).toBeGreaterThan(100);
+    expect(body.preview?.numbers?.topTalkers.length).toBeGreaterThan(0);
+    expect(body.preview?.numbers?.busiestHour).toBeGreaterThanOrEqual(0);
+    expect(body.preview?.vibe?.line).toBeTruthy();
+  });
+});
