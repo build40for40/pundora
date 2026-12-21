@@ -34,6 +34,7 @@ export type PipelineInput = {
   puns?: PunClient;
   onStage?: (stage: Stage) => Promise<void> | void;
   onStats?: (stats: Stats) => Promise<void> | void;
+  onProfile?: (profile: RoomProfile) => Promise<void> | void;
   debug?: boolean;
 };
 
@@ -75,6 +76,7 @@ export async function runPipeline(input: PipelineInput): Promise<StoredRecap> {
     licence,
     archetypes: rawProfile.archetypes.filter((a) => !removed.includes(a.person)),
   };
+  await input.onProfile?.(profile);
 
   // 4. Story mining and scoring.
   await stage("finding_stories");
