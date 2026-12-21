@@ -1,6 +1,8 @@
-# Pundora: product requirements
+# Wrapsody: product requirements
 
-Status: v0.15, a working draft from Day 34. It is v0.10 (the brand integrated into the UX, sections 6 and 8) plus photos and videos from an export worked into the recap (US-36 to US-39), plus any text or Markdown file as an input, not just WhatsApp (US-34, US-35), plus no sign-in in v1 (US-32), plus several wraps on one phone (US-28 to US-31) and a live test rig (section 10), plus the feedback loop: one tap after sharing that feeds the evals (US-24 to US-27, screen 4b, sections 10 and 11). Anything marked **TBC** is waiting on a person or a decision. The team keeps the discussion copy and the swarm notes in its own tools, so this file is the part that belongs next to the code.
+Naming: the product is Wrapsody ("You said it. We wrapped it."). It started the day as Pundora, a pun engine, so the repo, the Workers, the API path (`/pundora/api/v1`) and the app ID still say `pundora`. Puns are now the seasoning in a recap of the group. Where this PRD talks about puns as the whole point, treat it as a draft that predates the rename.
+
+Status: v0.16, a working draft from Day 34. It is v0.10 (the brand integrated into the UX, sections 6 and 8) plus photos and videos from an export worked into the recap (US-36 to US-39), plus any text or Markdown file as an input, not just WhatsApp (US-34, US-35), plus no sign-in in v1 (US-32), plus several wraps on one phone (US-28 to US-31) and a live test rig (section 10), plus the feedback loop: one tap after sharing that feeds the evals (US-24 to US-27, screen 4b, sections 10 and 11). Anything marked **TBC** is waiting on a person or a decision. The team keeps the discussion copy and the swarm notes in its own tools, so this file is the part that belongs next to the code.
 
 Owners: Lawrence (branding), Nic (story evals and pun logic), Ben (pun quality evals), Samira (PRD and build).
 
@@ -29,7 +31,7 @@ Links: Wireframes (Figma): https://www.figma.com/design/84zmpuR86amgKSVSOL0GUQ .
 
 ## 1. One-liner
 
-Pundora is a mobile app that turns an exported WhatsApp chat into a Stories style recap full of terrible puns. Export a chat, set how spicy it gets, tap "I'm feeling lucky", and the link goes back to the group.
+Wrapsody is a mobile app that turns an exported WhatsApp chat into a Stories style recap full of terrible puns. Export a chat, set how spicy it gets, tap "I'm feeling lucky", and the link goes back to the group.
 
 ## 2. Goals and non-goals
 
@@ -50,7 +52,7 @@ Pundora is a mobile app that turns an exported WhatsApp chat into a Stories styl
 
 ## 3. Users and use cases
 
-**Hero use case: export a WhatsApp chat, share the recap back as a link.** A person exports a group chat from WhatsApp (Export chat, then share to Pundora), sets the dials, looks at the stories, and taps "I'm feeling lucky" to send the link into the same chat.
+**Hero use case: export a WhatsApp chat, share the recap back as a link.** A person exports a group chat from WhatsApp (Export chat, then share to Wrapsody), sets the dials, looks at the stories, and taps "I'm feeling lucky" to send the link into the same chat.
 
 - **The sharer (hero):** imports a chat and sends the recap link back to the group.
 - **The viewer (the group):** taps the link in WhatsApp, reads the recap in a phone browser with no install and no account, and may then want to make their own.
@@ -63,8 +65,8 @@ Pundora is a mobile app that turns an exported WhatsApp chat into a Stories styl
 
 **Publishing (proposal, TBC).** The finished recap has to live somewhere a browser can reach.
 
-- Storage: a Pundora-owned R2 bucket for the card data and rendered card images, keyed by an unguessable id. The shared `40for40` D1 database belongs to the site repo, so Pundora does not write to it.
-- Viewer page: a mobile-first page at a URL such as `wrapsody.lol/r/<id>` (path TBC), served by the Worker or the landing app. It works at 390px with no horizontal scroll and uses the brand tokens.
+- Storage: a Wrapsody-owned R2 bucket for the card data and rendered card images, keyed by an unguessable id. The shared `40for40` D1 database belongs to the site repo, so Wrapsody does not write to it.
+- Viewer page: a mobile-first page at a URL such as `wrapsody.lol/s/<id>`, served by the Worker or the landing app. It works at 390px with no horizontal scroll and uses the brand tokens.
 - The chat itself is never stored. Only the finished recap is published.
 - **One tap publishes.** "I'm feeling lucky" calls Publish straight after the cards are built, then opens the share sheet. Publish has to be fast and must not need a second screen.
 
@@ -132,7 +134,7 @@ Format: `US-n`, As a / I want / So that. Every story has an ID so wireframes and
 
 **Input**
 
-- US-1: As a user, I can export a WhatsApp chat and share it into Pundora (or paste text as a fallback), so that I can start without any setup.
+- US-1: As a user, I can export a WhatsApp chat and share it into Wrapsody (or paste text as a fallback), so that I can start without any setup.
 - US-2: As a user, I see a clear message if the file is too short, too long, empty or in an unsupported language. A file that isn't a WhatsApp export is not an error: it is read as a document (US-34).
 - US-3 **(changed)**: As a user, I can set five dials from 0 to 4 before I generate (appetite, cheek, innuendo, groan, reach), each with a plain English label and an example, so that the puns suit the people in the chat. A few presets set all five at once, and I can then change any dial. Any dial I set is used as I set it, except where the no-go rules forbid it. The app doesn't say when one was held back.
 
@@ -154,7 +156,7 @@ Format: `US-n`, As a / I want / So that. Every story has an ID so wireframes and
 **Share (changed)**
 
 - US-9: As a user, I can share a link to my recap into the group chat it came from, using the phone's share sheet (WhatsApp first), so that the group sees it. Saving the card images to my camera roll is a secondary option.
-- US-10: As a viewer, I can tell the recap comes from Pundora and find the app.
+- US-10: As a viewer, I can tell the recap comes from Wrapsody and find the app.
 
 **Viewer (new)**
 
@@ -364,7 +366,7 @@ Decision for the team: is video in or out of today's MVP? The earlier draft reco
 - **Lucky path checks (new):** one tap on "I'm feeling lucky" creates the link and opens the share sheet, with no other screen, sheet, tickbox or toast in between. The recap includes the persona card. The link opens on a second phone. If publishing fails, the sharer gets the same retry as US-5.
 - **Edit path checks (new):** "Review and edit" opens 3c, and every edit (regenerate, remove, reorder, change or hide persona, leave someone out) carries into the published recap.
 - **No explanatory copy (new):** screen 3 and the share flow contain none of the warnings, fine print, sublabels or instructions listed in section 6. Reviewers check each screen against the "doesn't explain itself" principle.
-- **Link checks:** the link opens in WhatsApp's in-app browser, Safari and Chrome on a phone that has never seen Pundora. The id can't be guessed or listed. Deleting a recap kills the link immediately. An expired link shows a friendly page. The page isn't indexed by search engines.
+- **Link checks:** the link opens in WhatsApp's in-app browser, Safari and Chrome on a phone that has never seen Wrapsody. The id can't be guessed or listed. Deleting a recap kills the link immediately. An expired link shows a friendly page. The page isn't indexed by search engines.
 - **Export checks:** card dimensions are 1080 x 1920, safe zones respected, alt text present, six cards per recap.
 - **Brand checks:** no hard-coded colours, fonts or radii in the app or the viewer page, only the token names. Text on each brand colour meets the contrast pairs in `brand.json` (and none of its "never" pairs). One primary button per screen, buttons at least 48px, Shrikhand never under 24px or past four lines, puns at 12 words or fewer, no two cards in a row in the same main colour, one cut-out per card, no black, shadows or gradients. Copy has no exclamation marks, emoji or dashes mid-sentence. Cards built from the brand match the sample cards. Reduced motion shows everything at once.
 - **No sign-in checks (new):** a fresh install on a phone with no accounts goes from import to link to Your wraps with no sign-in prompt, no account screen and no permission request other than the share sheet. The viewer page opens with no login. Nothing in the app imports an OAuth library.
@@ -401,7 +403,7 @@ What still holds, all of it invisible to the user:
 
 - **No accounts, no OAuth:** v1 has no visitor accounts and no sign-in, matching the non-goals. Ownership of a wrap is the delete token on the phone, and feedback de-duplication uses a random install id (TBC), neither of which identifies a person.
 - **Wrap list:** the list of wraps, with each link and its delete token, lives on the phone only. Losing the phone or reinstalling loses the list and the ability to delete, though links still expire after N days (TBC). That is accepted for v1.
-- **Feedback records:** the Worker keeps one record per recap in a Pundora-owned bucket, apart from the recap. It holds the published card text, the scores, the dials, the prompt version, the chat type and the signals, and never the raw chat. Deleting a recap strips the card text from its record and keeps only counts. No viewer or user identifiers beyond a random install id (TBC) so repeat taps from one phone aren't double counted.
+- **Feedback records:** the Worker keeps one record per recap in a Wrapsody-owned bucket, apart from the recap. It holds the published card text, the scores, the dials, the prompt version, the chat type and the signals, and never the raw chat. Deleting a recap strips the card text from its record and keeps only counts. No viewer or user identifiers beyond a random install id (TBC) so repeat taps from one phone aren't double counted.
 
 Accepted risks, for the record: the recap quotes people in the chat and can label one with an archetype, and the lucky path publishes without anyone checking. The team has chosen to carry that. If it causes harm after launch, the first levers are the persona card default and the no-go gate.
 
@@ -497,7 +499,7 @@ Accepted risks, for the record: the recap quotes people in the chat and can labe
 
 **From the link decision (team)**
 
-- Where to store recaps: an R2 bucket owned by Pundora is the proposal. Confirm.
+- Where to store recaps: an R2 bucket owned by Wrapsody is the proposal. Confirm.
 - Link lifetime (N days) and whether sharers can extend it.
 - The viewer page URL, and whether it lives on the landing Worker or the API Worker.
 - Does the link carry the full recap, or only a preview with "open in the app"? Proposal: the full recap, no install needed.
