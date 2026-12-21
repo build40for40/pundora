@@ -52,6 +52,10 @@ const px = (n: number) => `calc(${n} * var(--u))`;
 const DISPLAY = 0.62; // average character width of Shrikhand, in ems
 const BODY = 0.5; // and of Figtree
 
+/** Share and copy buttons for the link of the page being viewed. The script fills in the address and wires them up. */
+const shareBlock = () =>
+  `<p class="shareurl link" aria-live="polite"></p><div class="row2"><button class="pill" type="button" data-share>Share</button><button class="pill sec" type="button" data-copy>Copy link</button></div>`;
+
 function cardHtml(c: Card, i: number, total: number): string {
   const image = RENAMED[c.image ?? ""] ?? c.image;
   const img = image && IMAGES.has(image) ? `<img src="${ASSET}/img/${image}.webp" alt="">` : "";
@@ -84,7 +88,7 @@ function cardHtml(c: Card, i: number, total: number): string {
     return `<section class="card story-deck" style="background:var(--${c.colour});color:${INK[c.colour]}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: ${esc(c.alt)}" data-i="${i}" data-bg="${c.colour}" data-ink="${INK[c.colour]}"${stay}><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody">${img || callout ? `<div class="feature">${callout}<div class="art">${img}</div></div>` : ""}<div class="copy" role="region" aria-label="${esc(c.title)}" tabindex="0">${body}</div></div></section>`;
   } else if (c.kind === "share") {
     const tiles = (c.tiles ?? []).map((t) => `<li><b>${esc(t.value)}</b> ${esc(t.label)}</li>`).join("");
-    body = `<h2 class="head" style="font-size:${px(fit(c.title ?? "", 40, 24, 100, DISPLAY, 1.06))}">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul><p class="end"><a class="pill" href="${SITE}/">Wrap your own chat</a></p><p class="end"><a class="plain" href="${SITE}/">wrapsody.lol</a></p>`;
+    body = `<h2 class="head" style="font-size:${px(fit(c.title ?? "", 40, 24, 100, DISPLAY, 1.06))}">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul>${shareBlock()}<p class="end"><a class="pill sec" href="${SITE}/">Wrap your own chat</a></p><p class="end"><a class="plain" href="${SITE}/">wrapsody.lol</a></p>`;
   }
   return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: ${esc(c.alt)}" data-i="${i}" data-bg="${c.colour}" data-ink="${INK[c.colour]}"${stay}><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody"><div class="pic">${img}</div><div class="txt">${body}</div></div></section>`;
 }
@@ -101,8 +105,8 @@ const PAGE_CSS = `
 .seg b{position:absolute;inset:0;background:currentColor;transform:scaleX(0);transform-origin:left}.seg i.done b{transform:scaleX(1)}
 .seg i.now b{transform:scaleX(1)}.seg.auto i.now b{transform:scaleX(0);animation:fill var(--d,7s) linear forwards}.seg.held i.now b{animation-play-state:paused}
 @keyframes fill{to{transform:scaleX(1)}}
-.ctl{position:absolute;z-index:5;top:max(18px,calc(env(safe-area-inset-top) + 10px));right:12px;display:flex;gap:6px}
-.ctl .chip{min-height:32px;padding:0 12px;border-radius:var(--radius-pill);border:2px solid currentColor;background:transparent;color:inherit;font:600 12px/1 var(--font-body);cursor:pointer}
+.ctl{position:absolute;z-index:5;top:max(18px,calc(env(safe-area-inset-top) + 10px));right:12px;display:flex;gap:4px}
+.ctl .chip{min-height:32px;padding:0 9px;border-radius:var(--radius-pill);border:2px solid currentColor;background:transparent;color:inherit;font:600 11.5px/1 var(--font-body);cursor:pointer}
 .hint{position:absolute;z-index:5;left:0;right:0;bottom:max(6px,env(safe-area-inset-bottom));text-align:center;font:600 12px/1.2 var(--font-body);pointer-events:none;transition:opacity .4s}
 .hint.off{opacity:0}
 .stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.ctl,.seg,.hint{transition:opacity .2s}.deck.hold .ctl,.deck.hold .hint{opacity:0;pointer-events:none}
@@ -116,7 +120,7 @@ const PAGE_CSS = `
 .toast{font-family:var(--font-body);font-weight:600;line-height:1.3;margin:0}
 .label{font:600 calc(19 * var(--u))/1.2 var(--font-body);margin:0}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tiles{list-style:none;margin:0;padding:0;display:grid;gap:calc(8 * var(--u))}.tiles li{background:var(--tissue);color:var(--port);padding:calc(12 * var(--u));font:600 calc(19 * var(--u))/1.2 var(--font-body)}
-.end{margin:0;text-align:center}.pill,.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:var(--radius-pill);font:var(--text-button);text-decoration:none;background:var(--port);color:var(--paper);border:2px solid var(--port);width:100%;cursor:pointer}
+.end{margin:0;text-align:center}.row2{display:flex;gap:calc(8 * var(--u))}.row2 .pill{flex:1;min-height:48px;width:auto}.pill.sec{background:var(--paper);color:var(--port)}.link{margin:0;font:600 calc(15 * var(--u))/1.3 var(--font-body);overflow-wrap:anywhere;opacity:.9}.intro .head{overflow-wrap:anywhere}.intro .txt{padding-bottom:calc(20 * var(--u))}.pill,.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:var(--radius-pill);font:var(--text-button);text-decoration:none;background:var(--port);color:var(--paper);border:2px solid var(--port);width:100%;cursor:pointer}
 .btn.sec{background:var(--paper);color:var(--port)}.btn:disabled{background:var(--tissue);color:var(--port-faded);border-color:var(--tissue)}
 .plain{color:inherit;font:500 calc(13 * var(--u))/1.35 var(--font-body)}
 .story-deck .in{padding-top:calc(66 * var(--u))}
@@ -135,9 +139,22 @@ const PAGE_CSS = `
 const HEAD = (title: string) =>
   `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#5c0f2c"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title><style>${FONTS}${TOKENS}${PAGE_CSS}</style></head>`;
 
-export function viewerPage(chatName: string, cards: Card[]): string {
-  const slides = cards.map((c, i) => cardHtml(c, i, cards.length)).join("");
-  const segs = cards.map(() => "<i><b></b></i>").join("");
+/** The opening slide: what this is and whose chat it is, so nobody lands cold on a number. */
+function introHtml(chatName: string, year: number, total: number): string {
+  const size = fit(chatName, 56, 28, 230, DISPLAY, 1.06);
+  return `<section class="card intro" style="background:var(--custard);color:var(--port)" role="group" aria-roledescription="slide" aria-label="1 of ${total}: ${esc(chatName)}, wrapped" data-i="0" data-bg="custard" data-ink="var(--port)"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO.custard}" alt="Wrapsody"><div class="pic"><img src="${ASSET}/img/unwrap.webp" alt=""></div><div class="txt"><p class="label">Wrapsody ${year}</p><h1 class="head" style="font-size:${px(size)}">${esc(chatName)}</h1><p class="label">Your group chat, wrapped.</p></div></div></section>`;
+}
+
+/** The closing slide, for wraps that don't end on a share card: send it on, or wrap another chat. */
+function outroHtml(i: number, total: number): string {
+  return `<section class="card outro" style="background:var(--baize);color:var(--paper)" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: Send it to the group" data-i="${i}" data-bg="baize" data-ink="var(--paper)"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO.baize}" alt="Wrapsody"><div class="pic"><img src="${ASSET}/img/bubble.webp" alt=""></div><div class="txt"><h2 class="head" style="font-size:${px(40)}">Send it to the group.</h2>${shareBlock()}<p class="end"><a class="pill sec" href="${SITE}/">Wrap another chat</a></p><p class="end"><a class="plain" href="${SITE}/">wrapsody.lol</a></p></div></div></section>`;
+}
+
+export function viewerPage(chatName: string, cards: Card[], year = new Date().getFullYear()): string {
+  const hasShare = cards.some((c) => c.kind === "share");
+  const total = cards.length + 1 + (hasShare ? 0 : 1);
+  const slides = [introHtml(chatName, year, total), ...cards.map((c, i) => cardHtml(c, i + 1, total)), ...(hasShare ? [] : [outroHtml(total - 1, total)])].join("");
+  const segs = Array.from({ length: total }, () => "<i><b></b></i>").join("");
   return `${HEAD(`${chatName} on Wrapsody`)}<body><div class="stage" id="stage"><div class="deck" id="deck" role="region" aria-roledescription="slideshow" aria-label="${esc(chatName)}, wrapped">${slides}
 <div class="seg" id="seg" aria-hidden="true">${segs}</div>
 <div class="ctl"><button class="chip" id="play" type="button" aria-pressed="false">Pause</button>${musicButton("chip")}<button class="chip" id="full" type="button" hidden>Full screen</button></div>
@@ -179,6 +196,11 @@ const fs=()=>document.fullscreenElement||document.webkitFullscreenElement;
 if(document.fullscreenEnabled||document.webkitFullscreenEnabled){full.hidden=false;
 full.onclick=()=>{if(fs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(stage.requestFullscreen||stage.webkitRequestFullscreen).call(stage)};
 const flabel=()=>{full.textContent=fs()?'Exit full screen':'Full screen'};document.addEventListener('fullscreenchange',flabel);document.addEventListener('webkitfullscreenchange',flabel)}
+// Share the page's own address (without the slide number): the share sheet where the phone has one, else WhatsApp.
+const here=()=>location.origin+location.pathname;
+document.querySelectorAll('.shareurl').forEach(e=>{e.textContent=here().replace('https://','').replace('http://','')});
+document.querySelectorAll('[data-share]').forEach(b=>{b.onclick=async()=>{if(navigator.share){try{await navigator.share({title:document.title,url:here()})}catch(e){}}else{window.open('https://wa.me/?text='+encodeURIComponent(document.title+' '+here()),'_blank','noopener')}}});
+document.querySelectorAll('[data-copy]').forEach(b=>{b.onclick=async()=>{try{await navigator.clipboard.writeText(here());b.textContent='Copied'}catch(e){window.prompt('Copy this link',here())}}});
 label();const start=parseInt(location.hash.slice(1),10);show(start>0?start-1:0);
 </script></body></html>`;
 }
