@@ -96,7 +96,10 @@ const PAGE_CSS = `
 .card{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;container-type:inline-size}
 .card.on{opacity:1;visibility:visible}
 .seg{position:absolute;z-index:5;top:max(8px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px;pointer-events:none}
-.seg i{flex:1;height:3px;border-radius:2px;background:currentColor;opacity:.3;transition:opacity .2s}.seg i.done,.seg i.now{opacity:1}
+.seg i{flex:1;height:3px;border-radius:2px;position:relative;overflow:hidden}.seg i::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.3}
+.seg b{position:absolute;inset:0;background:currentColor;transform:scaleX(0);transform-origin:left}.seg i.done b{transform:scaleX(1)}
+.seg i.now b{transform:scaleX(1)}.seg.auto i.now b{transform:scaleX(0);animation:fill var(--d,7s) linear forwards}.seg.held i.now b{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
 .ctl{position:absolute;z-index:5;top:max(18px,calc(env(safe-area-inset-top) + 10px));right:12px;display:flex;gap:6px}
 .ctl .chip{min-height:32px;padding:0 12px;border-radius:var(--radius-pill);border:2px solid currentColor;background:transparent;color:inherit;font:600 12px/1 var(--font-body);cursor:pointer}
 .hint{position:absolute;z-index:5;left:0;right:0;bottom:max(6px,env(safe-area-inset-bottom));text-align:center;font:600 12px/1.2 var(--font-body);pointer-events:none;transition:opacity .4s}
@@ -132,20 +135,26 @@ const HEAD = (title: string) =>
 
 export function viewerPage(chatName: string, cards: Card[]): string {
   const slides = cards.map((c, i) => cardHtml(c, i, cards.length)).join("");
-  const segs = cards.map(() => "<i></i>").join("");
+  const segs = cards.map(() => "<i><b></b></i>").join("");
   return `${HEAD(`${chatName} on Wrapsody`)}<body><div class="stage" id="stage"><div class="deck" id="deck" role="region" aria-roledescription="slideshow" aria-label="${esc(chatName)}, wrapped">${slides}
 <div class="seg" id="seg" aria-hidden="true">${segs}</div>
-<div class="ctl">${musicButton("chip")}<button class="chip" id="full" type="button" hidden>Full screen</button></div>
+<div class="ctl"><button class="chip" id="play" type="button" aria-pressed="false">Pause</button>${musicButton("chip")}<button class="chip" id="full" type="button" hidden>Full screen</button></div>
 <p class="hint" id="hint" aria-hidden="true">Tap to keep going</p>
 <button class="sr" id="back" type="button">Go back</button><button class="sr" id="next" type="button">Keep unwrapping</button>
 </div></div>
 ${MUSIC_AUDIO}
 <script>
-const stage=document.getElementById('stage'),deck=document.getElementById('deck'),cs=[...deck.querySelectorAll('.card')],segs=[...document.getElementById('seg').children],hint=document.getElementById('hint'),full=document.getElementById('full');
+const seg=document.getElementById('seg'),playBtn=document.getElementById('play'),stage=document.getElementById('stage'),deck=document.getElementById('deck'),cs=[...deck.querySelectorAll('.card')],segs=[...seg.children],hint=document.getElementById('hint'),full=document.getElementById('full');
 ${MUSIC_SCRIPT}
 const BG={baize:'#00804d',custard:'#ffe14d',violet:'#c3aeff',port:'#5c0f2c',paper:'#ffffff'};
-let i=0;
-const show=n=>{i=Math.max(0,Math.min(cs.length-1,n));cs.forEach((c,k)=>c.classList.toggle('on',k===i));segs.forEach((s,k)=>{s.className=k<i?'done':k===i?'now':''});const c=cs[i];stage.style.background=BG[c.dataset.bg];stage.style.color=c.dataset.ink;if(i>0)hint.classList.add('off');history.replaceState(null,'','#'+(i+1))};
+// Slides move on by themselves, longer for the ones with more to read. Pause stops the clock and Play starts it again.
+const dur=c=>Math.min(12000,Math.max(5000,3500+c.textContent.length*45));
+let playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,i=0;
+const label=()=>{playBtn.textContent=playing?'Pause':'Play';playBtn.setAttribute('aria-pressed',String(!playing));seg.classList.toggle('held',!playing)};
+playBtn.onclick=()=>{playing=!playing;label();if(playing&&!seg.classList.contains('auto')&&i<cs.length-1){seg.style.setProperty('--d',dur(cs[i])+'ms');void seg.offsetWidth;seg.classList.add('auto')}};
+seg.addEventListener('animationend',()=>{if(playing&&i<cs.length-1)show(i+1)});
+document.addEventListener('visibilitychange',()=>{seg.classList.toggle('held',!playing||document.hidden)});
+const show=n=>{i=Math.max(0,Math.min(cs.length-1,n));cs.forEach((c,k)=>c.classList.toggle('on',k===i));segs.forEach((s,k)=>{s.className=k<i?'done':k===i?'now':''});seg.classList.remove('auto');void seg.offsetWidth;seg.style.setProperty('--d',dur(cs[i])+'ms');if(playing&&i<cs.length-1)seg.classList.add('auto');const c=cs[i];stage.style.background=BG[c.dataset.bg];stage.style.color=c.dataset.ink;if(i>0)hint.classList.add('off');history.replaceState(null,'','#'+(i+1))};
 const step=d=>{if(d>0&&i===cs.length-1)show(0);else show(i+d)};
 document.getElementById('next').onclick=()=>step(1);document.getElementById('back').onclick=()=>step(-1);
 // Tap the right of the screen to go on and the left edge to go back. Links and buttons keep their own taps.
@@ -158,8 +167,8 @@ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('b
 const fs=()=>document.fullscreenElement||document.webkitFullscreenElement;
 if(document.fullscreenEnabled||document.webkitFullscreenEnabled){full.hidden=false;
 full.onclick=()=>{if(fs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(stage.requestFullscreen||stage.webkitRequestFullscreen).call(stage)};
-const label=()=>{full.textContent=fs()?'Exit full screen':'Full screen'};document.addEventListener('fullscreenchange',label);document.addEventListener('webkitfullscreenchange',label)}
-const start=parseInt(location.hash.slice(1),10);show(start>0?start-1:0);
+const flabel=()=>{full.textContent=fs()?'Exit full screen':'Full screen'};document.addEventListener('fullscreenchange',flabel);document.addEventListener('webkitfullscreenchange',flabel)}
+label();const start=parseInt(location.hash.slice(1),10);show(start>0?start-1:0);
 </script></body></html>`;
 }
 
