@@ -30,12 +30,16 @@ describe("viewer text fit", () => {
     ]);
     expect(html).toContain('aria-roledescription="slideshow"');
     expect(html.match(/aria-roledescription="slide"/g)).toHaveLength(3);
-    expect(html.match(/<i><\/i>/g)).toHaveLength(3);
+    expect(html.match(/<i><b><\/b><\/i>/g)).toHaveLength(3);
     expect(html).toContain("viewport-fit=cover");
     expect(html).toContain("100dvh");
     expect(html).toContain("requestFullscreen");
     expect(html).toContain("Tap to keep going");
     expect(html).toContain("Keep unwrapping");
     expect(html).not.toContain('class="rail"');
+    // It moves on by itself, and a Pause button stops it.
+    expect(html).toContain('id="play"');
+    expect(html).toContain("animationend");
+    expect(html).toContain("prefers-reduced-motion:reduce");
   });
 });
