@@ -1,4 +1,5 @@
-import type { RoomProfile, Stats } from "./types.ts";
+import { isNoGo } from "../gate.ts";
+import type { RoomProfile, Stats, Story } from "./types.ts";
 
 /**
  * What the progress screen can show before the recap is done. Both parts are the engine's own early output,
@@ -19,6 +20,8 @@ export type Preview = {
     topEmoji?: string;
   };
   vibe?: { line: string; relationship: string };
+  /** The stories it has found so far, in the engine's words, before they are written up. */
+  stories?: { text: string; quote?: string; people: string[] }[];
 };
 
 export function numbersPreview(stats: Stats, removed: string[] = []): NonNullable<Preview["numbers"]> {
@@ -40,4 +43,24 @@ export function numbersPreview(stats: Stats, removed: string[] = []): NonNullabl
 
 export function vibePreview(profile: RoomProfile): NonNullable<Preview["vibe"]> {
   return { line: profile.one_liner.trim().slice(0, 240), relationship: profile.relationship.trim().slice(0, 80) };
+}
+
+const firstSentence = (text: string) => {
+  const t = text.replace(/\s+/g, " ").trim();
+  const end = t.search(/[.!?](\s|$)/);
+  const sentence = end > 20 ? t.slice(0, end + 1) : t;
+  return sentence.length > 140 ? `${sentence.slice(0, 137).trimEnd()}...` : sentence;
+};
+
+/** A few of the stories the engine kept: a line each and, where there is one, a real quote. */
+export function storiesPreview(stories: Story[]): NonNullable<Preview["stories"]> {
+  return stories
+    .filter((s) => s.beat !== "big_picture")
+    .map((s) => ({
+      text: firstSentence(s.story),
+      quote: s.quotes.find((q) => q.trim().length >= 8 && q.length <= 110)?.trim(),
+      people: s.people.map((p) => p.name).slice(0, 3),
+    }))
+    .filter((s) => s.text && !isNoGo(`${s.text} ${s.quote ?? ""}`))
+    .slice(0, 4);
 }

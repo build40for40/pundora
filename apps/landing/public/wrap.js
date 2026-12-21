@@ -147,10 +147,23 @@ async function recap(chat, dials, onStage, onReading, onPreview) {
 /** The first things we spot in the chat, shown while the rest is still being written. Text only: names come from the chat. */
 function peek(p) {
   const n = p.numbers;
-  if (!n && !p.vibe) return;
+  if (!n && !p.vibe && !p.stories) return;
   document.getElementById("peek").hidden = false;
   const vibe = document.getElementById("peekvibe");
   if (p.vibe?.line) { vibe.textContent = `“${p.vibe.line.replace(/\.$/, "")}.”`; vibe.hidden = false; }
+  if (p.stories?.length) {
+    document.getElementById("peekfoundhead").hidden = false;
+    document.getElementById("peekfound").replaceChildren(...p.stories.map((s) => {
+      const li = document.createElement("li");
+      li.append(s.text);
+      if (s.quote) {
+        const q = document.createElement("q");
+        q.textContent = s.quote.replace(/^["“']|["”']$/g, "");
+        li.append(q);
+      }
+      return li;
+    }));
+  }
   if (!n) return;
   const hour = n.busiestHour % 12 === 0 ? 12 : n.busiestHour % 12;
   const day = new Date(`${n.busiestDay.date}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
@@ -265,6 +278,8 @@ if (typeof document !== "undefined") {
     $("peek").hidden = true;
     $("peekvibe").hidden = true;
     $("peeknums").replaceChildren();
+    $("peekfoundhead").hidden = true;
+    $("peekfound").replaceChildren();
     const bar = progress($);
     bar.tick();
     busy.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
