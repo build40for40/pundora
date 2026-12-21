@@ -40,6 +40,10 @@ describe("viewer text fit", () => {
     // It moves on by itself, and a Pause button stops it.
     expect(html).toContain('id="play"');
     expect(html).toContain("animationend");
+    // Press and hold pauses, as on Instagram, and the tap that ends a hold does not turn the page.
+    expect(html).toContain("pointerdown");
+    expect(html).toContain("noTapUntil");
+    expect(html).toContain(".deck.hold .ctl");
     // The poem is too long to read in a few seconds, so it never advances on its own.
     const poem = viewerPage("Chat", [
       { id: "a", kind: "cover", colour: "baize", title: "One", number: "5", label: "x", alt: "a" },
