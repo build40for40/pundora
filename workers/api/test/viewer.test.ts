@@ -11,6 +11,13 @@ const cards: Card[] = [
 ] as Card[];
 
 describe("viewer page", () => {
+  it("gives chat apps a link preview with the share picture", () => {
+    const html = viewerPage("Flat 4B (fake)", cards);
+    expect(html).toContain('<meta property="og:title" content="Flat 4B (fake) on Wrapsody">');
+    expect(html).toContain('<meta property="og:image" content="https://wrapsody.lol/img/share.jpg">');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+  });
+
   it("needs nothing from outside: pictures, logos and fonts all come from the Worker", () => {
     const html = viewerPage("Flat 4B (fake)", cards);
     const loaded = [...html.matchAll(/(?:src|url)\(?=?"?(https?:\/\/[^"')\s>]+)/g)].map((m) => m[1]);
