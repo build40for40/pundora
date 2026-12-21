@@ -140,8 +140,26 @@ const PAGE_CSS = `
 @media (prefers-reduced-motion:reduce){.card,.stage,.hint{transition:none}}
 `;
 
-const HEAD = (title: string) =>
-  `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#5c0f2c"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title><style>${FONTS}${TOKENS}${PAGE_CSS}</style></head>`;
+/** What a chat app shows when the link is shared: a title, a line and the landing page's picture. */
+const SHARE_IMAGE = "https://wrapsody.lol/img/share.jpg";
+const preview = (title: string) =>
+  [
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="Wrapsody">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="You said it. We wrapped it.">`,
+    `<meta name="description" content="You said it. We wrapped it.">`,
+    `<meta property="og:image" content="${SHARE_IMAGE}">`,
+    `<meta property="og:image:type" content="image/jpeg">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="The Wrapsody logo beside a man laughing helplessly">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:image" content="${SHARE_IMAGE}">`,
+  ].join("");
+
+const HEAD = (title: string, shared = false) =>
+  `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#5c0f2c"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title>${shared ? preview(title) : ""}<style>${FONTS}${TOKENS}${PAGE_CSS}</style></head>`;
 
 /** The opening slide: what this is and whose chat it is, so nobody lands cold on a number. */
 function introHtml(chatName: string, year: number, total: number): string {
@@ -159,7 +177,7 @@ export function viewerPage(chatName: string, cards: Card[], year = new Date().ge
   const total = cards.length + 1 + (hasShare ? 0 : 1);
   const slides = [introHtml(chatName, year, total), ...cards.map((c, i) => cardHtml(c, i + 1, total)), ...(hasShare ? [] : [outroHtml(total - 1, total)])].join("");
   const segs = Array.from({ length: total }, () => "<i><b></b></i>").join("");
-  return `${HEAD(`${chatName} on Wrapsody`)}<body><div class="stage" id="stage"><div class="deck" id="deck" role="region" aria-roledescription="slideshow" aria-label="${esc(chatName)}, wrapped">${slides}
+  return `${HEAD(`${chatName} on Wrapsody`, true)}<body><div class="stage" id="stage"><div class="deck" id="deck" role="region" aria-roledescription="slideshow" aria-label="${esc(chatName)}, wrapped">${slides}
 <div class="seg" id="seg" aria-hidden="true">${segs}</div>
 <div class="ctl"><button class="chip" id="play" type="button" aria-pressed="false">Pause</button>${musicButton("chip")}<button class="chip" id="full" type="button" hidden>Full screen</button></div>
 <p class="hint" id="hint" aria-hidden="true">Tap to keep going</p>
