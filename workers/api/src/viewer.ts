@@ -105,6 +105,7 @@ const PAGE_CSS = `
 .ctl .chip{min-height:32px;padding:0 12px;border-radius:var(--radius-pill);border:2px solid currentColor;background:transparent;color:inherit;font:600 12px/1 var(--font-body);cursor:pointer}
 .hint{position:absolute;z-index:5;left:0;right:0;bottom:max(6px,env(safe-area-inset-bottom));text-align:center;font:600 12px/1.2 var(--font-body);pointer-events:none;transition:opacity .4s}
 .hint.off{opacity:0}
+.stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.ctl,.seg,.hint{transition:opacity .2s}.deck.hold .ctl,.deck.hold .hint{opacity:0;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.sr:focus{width:auto;height:auto;clip:auto;margin:0;z-index:6;top:40px;left:12px;padding:8px 12px;background:var(--paper);color:var(--port)}
 .in{--u:calc(100cqw / 360);position:absolute;inset:0;padding:calc(24 * var(--u));display:flex;flex-direction:column}
 .logo{position:absolute;top:calc(24 * var(--u));left:calc(24 * var(--u));width:calc(96 * var(--u))}
@@ -151,19 +152,27 @@ const BG={baize:'#00804d',custard:'#ffe14d',violet:'#c3aeff',port:'#5c0f2c',pape
 // Slides move on by themselves, longer for the ones with more to read. The poem and the last slide stay until you tap. Pause stops the clock and Play starts it again.
 const dur=c=>Math.min(12000,Math.max(5000,3500+c.textContent.length*45));
 const can=()=>i<cs.length-1&&!('stay' in cs[i].dataset);
+// Press and hold anywhere to pause, as on Instagram: let go and it carries on. The controls tuck away while you hold.
+let holding=false,didHold=false,holdT=0,noTapUntil=0;
+const halt=()=>seg.classList.toggle('held',!playing||document.hidden||holding);
 let playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,i=0;
-const label=()=>{playBtn.textContent=playing?'Pause':'Play';playBtn.setAttribute('aria-pressed',String(!playing));seg.classList.toggle('held',!playing)};
+const label=()=>{playBtn.textContent=playing?'Pause':'Play';playBtn.setAttribute('aria-pressed',String(!playing));halt()};
 playBtn.onclick=()=>{playing=!playing;label();if(playing&&!seg.classList.contains('auto')&&can()){seg.style.setProperty('--d',dur(cs[i])+'ms');void seg.offsetWidth;seg.classList.add('auto')}};
 seg.addEventListener('animationend',()=>{if(playing&&can())show(i+1)});
-document.addEventListener('visibilitychange',()=>{seg.classList.toggle('held',!playing||document.hidden)});
+document.addEventListener('visibilitychange',halt);
 const show=n=>{i=Math.max(0,Math.min(cs.length-1,n));cs.forEach((c,k)=>c.classList.toggle('on',k===i));segs.forEach((s,k)=>{s.className=k<i?'done':k===i?'now':''});seg.classList.remove('auto');void seg.offsetWidth;seg.style.setProperty('--d',dur(cs[i])+'ms');if(playing&&can())seg.classList.add('auto');const c=cs[i];stage.style.background=BG[c.dataset.bg];stage.style.color=c.dataset.ink;if(i>0)hint.classList.add('off');history.replaceState(null,'','#'+(i+1))};
 const step=d=>{if(d>0&&i===cs.length-1)show(0);else show(i+d)};
 document.getElementById('next').onclick=()=>step(1);document.getElementById('back').onclick=()=>step(-1);
 // Tap the right of the screen to go on and the left edge to go back. Links and buttons keep their own taps.
-stage.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=deck.getBoundingClientRect();step(e.clientX-r.left<r.width*.3?-1:1)});
+stage.addEventListener('click',e=>{if(e.target.closest('a,button')||Date.now()<noTapUntil)return;const r=deck.getBoundingClientRect();step(e.clientX-r.left<r.width*.3?-1:1)});
+const hold=on=>{holding=on;deck.classList.toggle('hold',on);halt();if(on)didHold=true};
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('a,button'))return;didHold=false;clearTimeout(holdT);holdT=setTimeout(()=>hold(true),250)});
+const letGo=()=>{clearTimeout(holdT);if(holding){hold(false);noTapUntil=Date.now()+350}};
+for(const t of['pointerup','pointercancel','pointerleave'])stage.addEventListener(t,letGo);
+stage.addEventListener('contextmenu',e=>{if(holding||didHold)e.preventDefault()});
 let x0=null,y0=null;
 stage.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-stage.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5){step(dx<0?1:-1);e.preventDefault()}});
+stage.addEventListener('touchend',e=>{if(x0===null)return;if(didHold){x0=null;didHold=false;return}const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5){step(dx<0?1:-1);e.preventDefault()}});
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button,a'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 // Full screen where the browser allows it. iPhone Safari does not, so there the page simply fills the screen it has.
 const fs=()=>document.fullscreenElement||document.webkitFullscreenElement;
