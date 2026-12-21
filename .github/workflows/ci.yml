@@ -133,6 +133,7 @@ jobs:
       cancel-in-progress: false
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      POSTMARK_SERVER_TOKEN: ${{ secrets.POSTMARK_SERVER_TOKEN }}
     steps:
       - uses: build40for40/actions/setup@v1
         id: setup
@@ -145,6 +146,7 @@ jobs:
           package-manager: ${{ steps.setup.outputs.package-manager }}
           secrets: |
             ANTHROPIC_API_KEY
+            POSTMARK_SERVER_TOKEN
       - name: Deploy the landing page
         uses: build40for40/actions/deploy-worker@v1
         with:

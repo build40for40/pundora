@@ -106,3 +106,10 @@ DEBUG=1 scripts/try-chat.sh local-chats/yourchat.txt "Group name"
 It prints a link like `http://localhost:8787/pundora/api/v1/recap/<id>/debug`. The page refreshes itself while the job works, and shows for each stage: its instructions, what it was given, what it answered, how long it took and whether it had to retry. Below that is what the code did (counts, candidate moments, kept and dropped stories, safety cuts) and the cards the app gets. `.../recap/<id>/trace` is the same data as JSON.
 
 It keeps the chat text, so it only works when `RECAP_DEBUG` is on and the job was started with debug. Production never has it on, and it answers 404 there.
+
+## Emailing the link
+
+While a chat is being wrapped, the page offers "Don't want to wait? We'll email you the link." The address goes to `POST /api/v1/recap/:id/email` (or an `email` field on the `POST /recap` upload). The job holds it until the recap is ready, sends one email through Postmark from `noreply@build40for40.com`, then drops it. The link is the `/s/:id` page, good for 30 days.
+
+- It needs the `POSTMARK_SERVER_TOKEN` Worker secret. Without it the route answers 503 and the page says email isn't switched on. CI passes it through when the repo secret is set; set the value yourself, never in the repo.
+- Tests mock Postmark, so they never send anything.

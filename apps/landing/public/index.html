@@ -151,6 +151,12 @@
       .note { margin-top: 24px; padding: 16px; background: var(--custard); color: var(--port); font-weight: 600; }
       .busy { font: 400 1.75rem/1.06 var(--display); margin-top: 32px; }
       .working .busy { margin-top: 32px; }
+      .mail { margin-top: 24px; }
+      .mail label { display: block; font-weight: 600; margin-bottom: 8px; }
+      .mailrow { display: flex; gap: 8px; flex-wrap: wrap; }
+      .mailrow input { flex: 1 1 200px; min-width: 0; font: inherit; padding: 12px 14px; border: 2px solid var(--paper); border-radius: 0; background: none; color: var(--paper); }
+      .mailrow input::placeholder { color: var(--paper); opacity: 0.6; }
+      .mailrow input:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
       .bar { height: 12px; margin-top: 20px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
       .bar span { display: block; height: 100%; width: 0; background: var(--custard); }
       @media (prefers-reduced-motion: no-preference) { .bar span { transition: width 0.9s ease-out; } }
@@ -282,7 +288,15 @@
               <li>Writing your story</li>
               <li>A last look over it</li>
             </ol>
-            <p class="small">Keep this tab open. It takes a few minutes because it reads the whole chat, properly.</p>
+            <p class="small" id="keepopen">Keep this tab open. It takes a few minutes because it reads the whole chat, properly.</p>
+            <form class="mail" id="mail" novalidate>
+              <label for="email">Don't want to wait? We'll email you the link.</label>
+              <div class="mailrow">
+                <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="254" />
+                <button class="btn quiet" id="mailgo" type="submit" disabled>Email me</button>
+              </div>
+              <p class="small" id="mailnote" aria-live="polite">We keep your address only until we've sent the link.</p>
+            </form>
           </div>
           <p class="note" id="oops" hidden role="alert"></p>
           <div id="done" hidden>
