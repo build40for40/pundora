@@ -40,6 +40,13 @@ describe("viewer text fit", () => {
     // It moves on by itself, and a Pause button stops it.
     expect(html).toContain('id="play"');
     expect(html).toContain("animationend");
+    // The poem is too long to read in a few seconds, so it never advances on its own.
+    const poem = viewerPage("Chat", [
+      { id: "a", kind: "cover", colour: "baize", title: "One", number: "5", label: "x", alt: "a" },
+      { id: "p", kind: "poem", colour: "port", title: "Ode", verses: ["Verse one."], alt: "p" },
+    ]);
+    expect(poem.match(/data-stay/g)).toHaveLength(1);
+    expect(html).not.toContain("data-stay>");
     expect(html).toContain("prefers-reduced-motion:reduce");
   });
 });
