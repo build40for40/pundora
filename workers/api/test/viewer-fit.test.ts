@@ -21,4 +21,21 @@ describe("viewer text fit", () => {
     expect(size * 5 * 0.62).toBeLessThanOrEqual(312);
     expect(html).not.toContain('class="note"');
   });
+
+  it("is a full screen slideshow: one slide at a time, a progress bar, a full screen button and a hint", () => {
+    const html = viewerPage("Chat", [
+      { id: "a", kind: "cover", colour: "baize", title: "One", number: "5", label: "x", alt: "a" },
+      { id: "b", kind: "pun", colour: "custard", punchline: "Fine, owl do it.", kicker: "Ben", alt: "b" },
+      { id: "c", kind: "share", colour: "port", title: "Chat", tiles: [], alt: "c" },
+    ]);
+    expect(html).toContain('aria-roledescription="slideshow"');
+    expect(html.match(/aria-roledescription="slide"/g)).toHaveLength(3);
+    expect(html.match(/<i><\/i>/g)).toHaveLength(3);
+    expect(html).toContain("viewport-fit=cover");
+    expect(html).toContain("100dvh");
+    expect(html).toContain("requestFullscreen");
+    expect(html).toContain("Tap to keep going");
+    expect(html).toContain("Keep unwrapping");
+    expect(html).not.toContain('class="rail"');
+  });
 });
