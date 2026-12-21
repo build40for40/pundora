@@ -79,21 +79,29 @@ function cardHtml(c: Card, i: number, total: number): string {
     } else {
       body = `${title}${(c.verses ?? []).map((verse) => `<p class="prose verse">${esc(verse)}</p>`).join("")}`;
     }
-    const callout = c.number ? `<div class="callout"><p class="num${c.number.length > 8 ? " wide" : ""}">${esc(c.number)}</p><p class="label">${esc(c.label)}</p></div>` : "";
-    return `<section class="card story-deck" style="background:var(--${c.colour});color:${INK[c.colour]}" aria-label="${esc(c.alt)}" data-i="${i}"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody"><span class="n">${i + 1}/${total}</span>${img || callout ? `<div class="feature">${callout}<div class="art">${img}</div></div>` : ""}<div class="copy" role="region" aria-label="${esc(c.title)}" tabindex="0">${body}</div></div></section>`;
+    const callout = c.number ? `<div class="callout"><p class="num${c.number.length > 8 ? " xwide" : c.number.length > 5 ? " wide" : ""}">${esc(c.number)}</p><p class="label">${esc(c.label)}</p></div>` : "";
+    return `<section class="card story-deck" style="background:var(--${c.colour});color:${INK[c.colour]}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: ${esc(c.alt)}" data-i="${i}" data-bg="${c.colour}" data-ink="${INK[c.colour]}"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody">${img || callout ? `<div class="feature">${callout}<div class="art">${img}</div></div>` : ""}<div class="copy" role="region" aria-label="${esc(c.title)}" tabindex="0">${body}</div></div></section>`;
   } else if (c.kind === "share") {
     const tiles = (c.tiles ?? []).map((t) => `<li><b>${esc(t.value)}</b> ${esc(t.label)}</li>`).join("");
     body = `<h2 class="head" style="font-size:${px(fit(c.title ?? "", 40, 24, 100, DISPLAY, 1.06))}">${esc(c.title)}</h2><ul class="tiles">${tiles}</ul><p class="end"><a class="pill" href="${SITE}/">Wrap your own chat</a></p><p class="end"><a class="plain" href="${SITE}/">wrapsody.lol</a></p>`;
   }
-  return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" aria-label="${esc(c.alt)}" data-i="${i}"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody"><span class="n">${i + 1}/${total}</span><div class="pic">${img}</div><div class="txt">${body}</div></div></section>`;
+  return `<section class="card" style="background:var(--${c.colour});color:${INK[c.colour]}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}: ${esc(c.alt)}" data-i="${i}" data-bg="${c.colour}" data-ink="${INK[c.colour]}"><div class="in"><img class="logo" src="${ASSET}/img/${LOGO[c.colour]}" alt="Wrapsody"><div class="pic">${img}</div><div class="txt">${body}</div></div></section>`;
 }
 
 const PAGE_CSS = `
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--port);font:var(--text-body);overflow-x:hidden}
-main{padding:var(--space-5)}
-.rail{display:flex;gap:var(--space-3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:var(--space-4)}
-.rail::-webkit-scrollbar{display:none}
-.card{position:relative;flex:0 0 78%;max-width:320px;aspect-ratio:9/16;scroll-snap-align:start;overflow:hidden;border-radius:var(--radius-block);container-type:inline-size}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--port);color:var(--port);font:var(--text-body);overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+/* The stage fills the screen and takes the colour of the slide, so a tall phone or a wide laptop has no empty bands. */
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;transition:background-color .3s}
+.deck{position:relative;width:min(100vw,calc(100dvh * 9 / 16));height:min(100dvh,calc(100vw * 16 / 9));overflow:hidden;touch-action:pan-y}
+.card{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;container-type:inline-size}
+.card.on{opacity:1;visibility:visible}
+.seg{position:absolute;z-index:5;top:max(8px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px;pointer-events:none}
+.seg i{flex:1;height:3px;border-radius:2px;background:currentColor;opacity:.3;transition:opacity .2s}.seg i.done,.seg i.now{opacity:1}
+.ctl{position:absolute;z-index:5;top:max(18px,calc(env(safe-area-inset-top) + 10px));right:12px;display:flex;gap:6px}
+.ctl .chip{min-height:32px;padding:0 12px;border-radius:var(--radius-pill);border:2px solid currentColor;background:transparent;color:inherit;font:600 12px/1 var(--font-body);cursor:pointer}
+.hint{position:absolute;z-index:5;left:0;right:0;bottom:max(6px,env(safe-area-inset-bottom));text-align:center;font:600 12px/1.2 var(--font-body);pointer-events:none;transition:opacity .4s}
+.hint.off{opacity:0}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.sr:focus{width:auto;height:auto;clip:auto;margin:0;z-index:6;top:40px;left:12px;padding:8px 12px;background:var(--paper);color:var(--port)}
 .in{--u:calc(100cqw / 360);position:absolute;inset:0;padding:calc(24 * var(--u));display:flex;flex-direction:column}
 .logo{position:absolute;top:calc(24 * var(--u));left:calc(24 * var(--u));width:calc(96 * var(--u))}
 .pic{flex:1 1 0;min-height:0;margin-top:calc(40 * var(--u));display:flex;justify-content:flex-end;align-items:flex-start}
@@ -101,16 +109,14 @@ main{padding:var(--space-5)}
 .txt{flex:none;margin-top:calc(12 * var(--u));display:flex;flex-direction:column;gap:calc(8 * var(--u))}
 .num{font-family:var(--font-display);font-weight:400;line-height:.9;margin:0;white-space:nowrap}.head{font-family:var(--font-display);font-weight:400;line-height:1.06;margin:0}.pun{font-family:var(--font-display);font-weight:400;line-height:1.06;margin:0}
 .toast{font-family:var(--font-body);font-weight:600;line-height:1.3;margin:0}
-.label{font:600 calc(19 * var(--u))/1.2 var(--font-body);margin:0}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.n{position:absolute;top:calc(24 * var(--u));right:calc(24 * var(--u));font:500 calc(13 * var(--u))/1.35 var(--font-body)}
+.label{font:600 calc(19 * var(--u))/1.2 var(--font-body);margin:0}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tiles{list-style:none;margin:0;padding:0;display:grid;gap:calc(8 * var(--u))}.tiles li{background:var(--tissue);color:var(--port);padding:calc(12 * var(--u));font:600 calc(19 * var(--u))/1.2 var(--font-body)}
 .end{margin:0;text-align:center}.pill,.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:var(--radius-pill);font:var(--text-button);text-decoration:none;background:var(--port);color:var(--paper);border:2px solid var(--port);width:100%;cursor:pointer}
 .btn.sec{background:var(--paper);color:var(--port)}.btn:disabled{background:var(--tissue);color:var(--port-faded);border-color:var(--tissue)}
 .plain{color:inherit;font:500 calc(13 * var(--u))/1.35 var(--font-body)}
-.bar{display:flex;flex-direction:column;gap:var(--space-3);margin-top:var(--space-4)}
-footer{background:var(--port);padding:var(--space-5)}
 .story-deck .in{padding-top:calc(66 * var(--u))}
 .story-deck .feature{height:calc(144 * var(--u));flex:none;display:flex;align-items:center;gap:calc(10 * var(--u))}
-.story-deck .callout{flex:1.4;min-width:0}.story-deck .num{font-size:calc(52 * var(--u));white-space:normal;overflow-wrap:anywhere}.story-deck .num.wide{font-size:calc(35 * var(--u))}
+.story-deck .callout{flex:1.4;min-width:0}.story-deck .num{font-size:calc(52 * var(--u));white-space:normal;overflow-wrap:anywhere}.story-deck .num.wide{font-size:calc(35 * var(--u))}.story-deck .num.xwide{font-size:calc(26 * var(--u))}
 .story-deck .art{height:100%;flex:1;min-width:0;text-align:right}.story-deck .art img{height:100%;max-width:100%;object-fit:contain}
 .story-deck .copy{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:calc(12 * var(--u)) calc(4 * var(--u)) calc(2 * var(--u))}
 .story-deck .head{font-size:calc(30 * var(--u));overflow-wrap:anywhere}
@@ -118,25 +124,42 @@ footer{background:var(--port);padding:var(--space-5)}
 .story-deck .names{font:600 calc(15 * var(--u))/1.3 var(--font-body);margin:calc(12 * var(--u)) 0 0}
 .story-deck .toast-entry+.toast-entry,.story-deck .verse+.verse{margin-top:calc(22 * var(--u))}
 .gone{background:var(--custard);padding:var(--space-5);min-height:60vh;display:flex;flex-direction:column;justify-content:flex-end}
-@media (prefers-reduced-motion:no-preference){.card{animation:pop .25s ease-out both}}@keyframes pop{from{transform:scale(.96);opacity:0}}
+@media (prefers-reduced-motion:reduce){.card,.stage,.hint{transition:none}}
 `;
 
 const HEAD = (title: string) =>
-  `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title><style>${FONTS}${TOKENS}${PAGE_CSS}</style></head>`;
+  `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#5c0f2c"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}</title><style>${FONTS}${TOKENS}${PAGE_CSS}</style></head>`;
 
 export function viewerPage(chatName: string, cards: Card[]): string {
-  const rail = cards.map((c, i) => cardHtml(c, i, cards.length)).join("");
-  return `${HEAD(`${chatName} on Wrapsody`)}<body><main><div class="rail" id="rail">${rail}</div>
+  const slides = cards.map((c, i) => cardHtml(c, i, cards.length)).join("");
+  const segs = cards.map(() => "<i></i>").join("");
+  return `${HEAD(`${chatName} on Wrapsody`)}<body><div class="stage" id="stage"><div class="deck" id="deck" role="region" aria-roledescription="slideshow" aria-label="${esc(chatName)}, wrapped">${slides}
+<div class="seg" id="seg" aria-hidden="true">${segs}</div>
+<div class="ctl">${musicButton("chip")}<button class="chip" id="full" type="button" hidden>Full screen</button></div>
+<p class="hint" id="hint" aria-hidden="true">Tap to keep going</p>
+<button class="sr" id="back" type="button">Go back</button><button class="sr" id="next" type="button">Keep unwrapping</button>
+</div></div>
 ${MUSIC_AUDIO}
-<div class="bar">${musicButton("btn sec")}<button class="btn" id="next">Keep unwrapping</button><button class="btn sec" id="back" disabled>Go back</button></div></main>
-<footer><img src="${ASSET}/img/wrapsody-on-maroon.svg" alt="Wrapsody" width="96"></footer>
 <script>
-const rail=document.getElementById('rail'),cs=[...rail.children],next=document.getElementById('next'),back=document.getElementById('back');
+const stage=document.getElementById('stage'),deck=document.getElementById('deck'),cs=[...deck.querySelectorAll('.card')],segs=[...document.getElementById('seg').children],hint=document.getElementById('hint'),full=document.getElementById('full');
 ${MUSIC_SCRIPT}
-let i=0;const go=n=>{i=Math.max(0,Math.min(cs.length-1,n));rail.scrollTo({left:cs[i].offsetLeft-rail.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-const sync=()=>{back.disabled=i===0;next.textContent=i===cs.length-1?'Start again':'Keep unwrapping'};
-next.onclick=()=>{go(i===cs.length-1?0:i+1);i=i;sync()};back.onclick=()=>{go(i-1)};
-rail.addEventListener('scroll',()=>{const w=cs[0].offsetWidth+12;i=Math.round(rail.scrollLeft/w);sync()});sync();
+const BG={baize:'#00804d',custard:'#ffe14d',violet:'#c3aeff',port:'#5c0f2c',paper:'#ffffff'};
+let i=0;
+const show=n=>{i=Math.max(0,Math.min(cs.length-1,n));cs.forEach((c,k)=>c.classList.toggle('on',k===i));segs.forEach((s,k)=>{s.className=k<i?'done':k===i?'now':''});const c=cs[i];stage.style.background=BG[c.dataset.bg];stage.style.color=c.dataset.ink;if(i>0)hint.classList.add('off');history.replaceState(null,'','#'+(i+1))};
+const step=d=>{if(d>0&&i===cs.length-1)show(0);else show(i+d)};
+document.getElementById('next').onclick=()=>step(1);document.getElementById('back').onclick=()=>step(-1);
+// Tap the right of the screen to go on and the left edge to go back. Links and buttons keep their own taps.
+stage.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=deck.getBoundingClientRect();step(e.clientX-r.left<r.width*.3?-1:1)});
+let x0=null,y0=null;
+stage.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5){step(dx<0?1:-1);e.preventDefault()}});
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button,a'))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+// Full screen where the browser allows it. iPhone Safari does not, so there the page simply fills the screen it has.
+const fs=()=>document.fullscreenElement||document.webkitFullscreenElement;
+if(document.fullscreenEnabled||document.webkitFullscreenEnabled){full.hidden=false;
+full.onclick=()=>{if(fs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(stage.requestFullscreen||stage.webkitRequestFullscreen).call(stage)};
+const label=()=>{full.textContent=fs()?'Exit full screen':'Full screen'};document.addEventListener('fullscreenchange',label);document.addEventListener('webkitfullscreenchange',label)}
+const start=parseInt(location.hash.slice(1),10);show(start>0?start-1:0);
 </script></body></html>`;
 }
 
